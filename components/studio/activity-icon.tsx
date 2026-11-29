@@ -16,6 +16,7 @@ import {
   TerminalIcon,
   WrenchIcon,
 } from "@/components/icons";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { ActivityState } from "@/shared/ipc";
 import type { ToolVerb } from "@/shared/providers";
@@ -37,15 +38,15 @@ const VERB_ICONS: ReadonlyMap<ToolVerb, Icon> = new Map<ToolVerb, Icon>([
 
 const ICONS: ReadonlyMap<string, Icon> = new Map<string, Icon>([
   ["Bash", TerminalIcon],
-  ["Edit", PencilIcon],
+  [t("Edit"), PencilIcon],
   ["ExitPlanMode", ClipboardCheckIcon],
   ["Glob", FolderSearchIcon],
   ["Grep", SearchIcon],
   ["MultiEdit", PencilIcon],
   ["NotebookEdit", NotebookPenIcon],
   ["NotebookRead", NotebookIcon],
-  ["Read", EyeIcon],
-  ["Task", BotIcon],
+  [t("Read"), EyeIcon],
+  [t("Task"), BotIcon],
   ["TaskCreate", ListTodoIcon],
   ["TaskGet", ListTodoIcon],
   ["TaskList", ListTodoIcon],
@@ -53,7 +54,7 @@ const ICONS: ReadonlyMap<string, Icon> = new Map<string, Icon>([
   ["TodoWrite", ListTodoIcon],
   ["WebFetch", GlobeIcon],
   ["WebSearch", GlobeIcon],
-  ["Write", FilePlusIcon],
+  [t("Write"), FilePlusIcon],
 ]);
 
 const STATES: Record<ActivityState, string> = {

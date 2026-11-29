@@ -1,5 +1,6 @@
 import type React from "react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { t } from "@/lib/i18n";
 
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,7 @@ function getCanvas(): CanvasRenderingContext2D {
     cachedCanvas = document.createElement("canvas");
     const ctx = cachedCanvas.getContext("2d");
     if (!ctx) {
-      throw new Error("Failed to get 2d context from canvas");
+      throw new Error(t("Failed to get 2d context from canvas"));
     }
     cachedCtx = ctx;
   }

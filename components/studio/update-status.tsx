@@ -12,13 +12,14 @@ import { Progress } from "@/components/ui/progress";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import type { Updates } from "@/hooks/use-updates";
+import { t, translateMessage } from "@/lib/i18n";
 import { downloadedLabel, downloadedShare } from "@/lib/studio/updates";
 import type { AppEnvironment } from "@/shared/ipc";
 import { useStudio } from "./studio-provider";
 
 const ENVIRONMENTS: Record<AppEnvironment, string> = {
-  development: "Development",
-  production: "Production",
+  development: t("Development"),
+  production: t("Production"),
 };
 
 export function UpdateStatus() {
@@ -38,12 +39,12 @@ export function UpdateStatus() {
       >
         {release === null ? <TagIcon /> : <CircleArrowUpIcon />}
         {release === null
-          ? `Version ${version ?? "—"}`
-          : `Update to ${release.version}`}
+          ? t("Version {0}", version ?? "—")
+          : t("Update to {0}", release.version)}
       </PopoverTrigger>
 
       <PopoverContent align="start" className="w-80 gap-3" side="top">
-        <PopoverTitle className="text-sm">Updates</PopoverTitle>
+        <PopoverTitle className="text-sm">{t("Updates")}</PopoverTitle>
         <UpdatesBody updates={updates} />
       </PopoverContent>
     </Popover>
@@ -59,9 +60,9 @@ export function UpdatesBody({ updates }: { updates: Updates }) {
       <p className="text-muted-foreground text-xs">{updateSummary(updates)}</p>
 
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-        <dt className="text-muted-foreground">Installed</dt>
+        <dt className="text-muted-foreground">{t("Installed")}</dt>
         <dd className="font-mono">{updates.version ?? "—"}</dd>
-        <dt className="text-muted-foreground">Build</dt>
+        <dt className="text-muted-foreground">{t("Build")}</dt>
         <dd className="font-mono">
           {updates.environment === null
             ? "—"
@@ -92,7 +93,7 @@ export function UpdatesBody({ updates }: { updates: Updates }) {
           }
           onClick={updates.check}
           size="xs"
-          title={updates.unavailable ?? "Ask GitHub for the newest release"}
+          title={updates.unavailable ?? t("Ask GitHub for the newest release")}
           variant="outline"
         >
           {updates.isChecking ? (
@@ -100,7 +101,7 @@ export function UpdatesBody({ updates }: { updates: Updates }) {
           ) : (
             <RefreshCwIcon data-icon="inline-start" />
           )}
-          Check now
+          {t("Check now")}{" "}
         </Button>
 
         {release === null ? null : (
@@ -110,19 +111,23 @@ export function UpdatesBody({ updates }: { updates: Updates }) {
             size="xs"
           >
             <CircleArrowUpIcon data-icon="inline-start" />
-            Install and restart
+            {t("Install and restart")}{" "}
           </Button>
         )}
       </div>
 
       {release !== null && hasRunningTurns && !updates.isInstalling ? (
         <p className="text-warning-foreground text-xs">
-          A turn is still running — installing restarts the app and stops it.
+          {t(
+            "A turn is still running — installing restarts the app and stops it."
+          )}{" "}
         </p>
       ) : null}
 
       {updates.error === null ? null : (
-        <p className="text-destructive text-xs">{updates.error}</p>
+        <p className="text-destructive text-xs">
+          {translateMessage(updates.error)}
+        </p>
       )}
     </>
   );
@@ -134,24 +139,24 @@ export function updateSummary(updates: Updates): string {
   }
 
   if (updates.download !== null) {
-    return "Downloading the new build — the app restarts when it lands";
+    return t("Downloading the new build — the app restarts when it lands");
   }
 
   if (updates.isChecking) {
-    return "Asking GitHub for the newest release";
+    return t("Asking GitHub for the newest release");
   }
 
   if (updates.release !== null) {
-    return `${updates.release.version} is out, and this build is older`;
+    return t("{0} is out, and this build is older", updates.release.version);
   }
 
   // A check that failed has checked nothing; the error under this line says
   // why.
   if (updates.error !== null) {
-    return "Could not tell whether a newer build is out";
+    return t("Could not tell whether a newer build is out");
   }
 
   return updates.hasChecked
-    ? "This is the newest release"
-    : "Not checked yet since the studio opened";
+    ? t("This is the newest release")
+    : t("Not checked yet since the studio opened");
 }

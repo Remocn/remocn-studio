@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { CANCELLED, type SidecarPhase } from "@/shared/ipc";
 import { baseName } from "./paths";
 
@@ -23,7 +24,10 @@ export function renderFailure(message: string): string {
   const asset = proxiedAsset(said);
 
   if (asset !== null) {
-    return `The frame could not be rendered: the video ${asset} would not load.`;
+    return t(
+      "The frame could not be rendered: the video {0} would not load.",
+      asset
+    );
   }
 
   return said.length === 0 ? message.trim() : said;
@@ -59,7 +63,7 @@ function named(encoded: string): string | null {
 // re-armed automatically, so this is what the pane says in the gap.
 export function previewFailure(message: string): string {
   return message.trim() === CANCELLED
-    ? "The preview stopped when the studio's helper restarted."
+    ? t("The preview stopped when the studio's helper restarted.")
     : message;
 }
 

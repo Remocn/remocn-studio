@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { commandLead } from "./commands";
 import { type DiffLine, diffLines } from "./diff";
 
@@ -41,7 +42,7 @@ const DIAGNOSTIC = /\berror(?:\s+TS\d+|:)|\bError:|MCP error|failed to/i;
 
 export function toolName(name: string): string {
   if (name === "shell") {
-    return "Command";
+    return t("Command");
   }
   if (!name.startsWith("mcp__")) {
     return name;

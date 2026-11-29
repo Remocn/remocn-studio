@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { StudioField } from "@/shared/studio-document";
 
 export type PropertyTab = "appearance" | "animation";
@@ -8,41 +9,41 @@ const MOTION_GROUP =
 const MOTION_FIELD =
   /^(entry|exit|spring|animation|transition)[A-Z_.-]|^(spring|easing|damping|stiffness|mass|words|delay|duration)$/;
 const LABELS: Record<string, string> = {
-  align: "Alignment",
-  damping: "Damping",
-  easing: "Easing",
-  end: "End time",
-  entryDistance: "Entry distance",
-  entryDuration: "Entry duration",
-  entryEasing: "Entry easing",
-  entryFrames: "Entry duration",
-  exitDuration: "Exit duration",
-  exitEasing: "Exit easing",
-  exitFrames: "Exit duration",
-  fill: "Background color",
-  fontSize: "Font size",
-  fontWeight: "Font weight",
-  height: "Height",
-  letterSpacing: "Letter spacing",
-  lineHeight: "Line height",
-  mass: "Mass",
-  opacity: "Opacity",
-  padding: "Padding",
-  radius: "Corner radius",
-  spring: "Use spring",
-  start: "Start time",
-  stiffness: "Stiffness",
-  width: "Width",
-  words: "Animate by word",
+  align: t("Alignment"),
+  damping: t("Damping"),
+  easing: t("Easing"),
+  end: t("End time"),
+  entryDistance: t("Entry distance"),
+  entryDuration: t("Entry duration"),
+  entryEasing: t("Entry easing"),
+  entryFrames: t("Entry duration"),
+  exitDuration: t("Exit duration"),
+  exitEasing: t("Exit easing"),
+  exitFrames: t("Exit duration"),
+  fill: t("Background color"),
+  fontSize: t("Font size"),
+  fontWeight: t("Font weight"),
+  height: t("Height"),
+  letterSpacing: t("Letter spacing"),
+  lineHeight: t("Line height"),
+  mass: t("Mass"),
+  opacity: t("Opacity"),
+  padding: t("Padding"),
+  radius: t("Corner radius"),
+  spring: t("Use spring"),
+  start: t("Start time"),
+  stiffness: t("Stiffness"),
+  width: t("Width"),
+  words: t("Animate by word"),
   x: "X",
   y: "Y",
 };
 const GROUPS: Record<string, string> = {
-  Fill: "Colors",
-  Layout: "Layout",
-  Motion: "Motion",
-  Properties: "Properties",
-  Typography: "Text",
+  Fill: t("Colors"),
+  Layout: t("Layout"),
+  Motion: t("Motion"),
+  Properties: t("Properties"),
+  Typography: t("Text"),
 };
 export function readableLabel(label: string): string {
   const words = label.replace(CAMEL, "$1 $2").replace(SEPARATORS, " ");
@@ -56,7 +57,9 @@ export function propertyLabel(
     return field.label;
   }
   if (field.id === "color") {
-    return fields.some((item) => item.id === "text") ? "Text color" : "Color";
+    return fields.some((item) => item.id === "text")
+      ? t("Text color")
+      : t("Color");
   }
   return LABELS[field.id] ?? readableLabel(field.label);
 }

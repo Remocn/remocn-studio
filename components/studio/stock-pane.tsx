@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import { type Stock, stockKeyOf, useStock } from "@/hooks/use-stock";
+import { t, translateMessage } from "@/lib/i18n";
 import { clipTime } from "@/lib/studio/time";
 import type { StockProgress } from "@/shared/ipc";
 import type { StockItem, StockKind } from "@/shared/library";
@@ -49,10 +50,10 @@ export function StockPane({
               />
             </InputGroupAddon>
             <InputGroupInput
-              aria-label="Search Pexels"
+              aria-label={t("Search Pexels")}
               onChange={stock.onQueryChange}
               placeholder={
-                kind === "photo" ? "Search photos…" : "Search videos…"
+                kind === "photo" ? t("Search photos…") : t("Search videos…")
               }
               type="search"
               value={stock.query}
@@ -72,11 +73,12 @@ function StockBody({ stock }: { stock: Stock }) {
       <Empty className="border-none px-4 py-8">
         <EmptyHeader>
           <EmptyTitle className="text-base">
-            Stock search is unavailable
+            {t("Stock search is unavailable")}{" "}
           </EmptyTitle>
           <EmptyDescription className="text-pretty">
-            This build has no Pexels key configured. Setting
-            REMOCN_STUDIO_PEXELS_KEY supplies one.
+            {t(
+              "This build has no Pexels key configured. Setting REMOCN_STUDIO_PEXELS_KEY supplies one."
+            )}{" "}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -86,7 +88,7 @@ function StockBody({ stock }: { stock: Stock }) {
   if (stock.error !== null) {
     return (
       <p className="break-words px-2 py-4 text-destructive text-sm">
-        {stock.error}
+        {translateMessage(stock.error)}
       </p>
     );
   }
@@ -95,10 +97,11 @@ function StockBody({ stock }: { stock: Stock }) {
     return (
       <Empty className="border-none px-4 py-8">
         <EmptyHeader>
-          <EmptyTitle className="text-base">Search the stock</EmptyTitle>
+          <EmptyTitle className="text-base">{t("Search the stock")}</EmptyTitle>
           <EmptyDescription className="text-pretty">
-            Pexels photos and clips land in the library with their license and
-            author remembered, ready to drop into any video.
+            {t(
+              "Pexels photos and clips land in the library with their license and author remembered, ready to drop into any video."
+            )}{" "}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -120,7 +123,8 @@ function StockBody({ stock }: { stock: Stock }) {
   if (stock.items.length === 0) {
     return (
       <p className="break-words px-2 py-4 text-muted-foreground text-sm">
-        Nothing on Pexels matches “{stock.query.trim()}”.
+        {t("Nothing on Pexels matches “")}
+        {stock.query.trim()}”.
       </p>
     );
   }
@@ -145,7 +149,7 @@ function StockBody({ stock }: { stock: Stock }) {
 
       {stock.hasMore ? (
         <Button onClick={stock.more} size="sm" variant="outline">
-          More results
+          {t("More results")}{" "}
         </Button>
       ) : null}
     </div>
@@ -173,7 +177,9 @@ function StockCard({
     <div className="flex min-w-0 flex-col gap-1">
       <button
         aria-label={
-          isSaved ? `${item.name} is in the library` : `Save ${item.name}`
+          isSaved
+            ? t("{0} is in the library", item.name)
+            : t("Save {0}", item.name)
         }
         className="group relative overflow-hidden rounded-md outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 active:translate-y-px disabled:cursor-default"
         disabled={isSaving || isSaved}

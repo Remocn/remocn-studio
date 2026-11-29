@@ -4,6 +4,7 @@ import { Effect, Fiber } from "effect";
 import { useEffect, useRef, useState } from "react";
 import { LoaderCircleIcon, UploadIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { isInside } from "@/lib/studio/drop";
 import { watchFileDrops } from "@/lib/studio/shell";
 import { SettingsGroup } from "./settings-group";
@@ -44,7 +45,7 @@ export function DesignDropZone({
                 paths.length !== 1 ||
                 !paths[0].toLowerCase().endsWith(".md")
               ) {
-                held.current.onError("Drop one Markdown (.md) file.");
+                held.current.onError(t("Drop one Markdown (.md) file."));
                 return;
               }
               held.current.onDrop(paths[0]);
@@ -64,7 +65,7 @@ export function DesignDropZone({
       <div className="flex flex-wrap items-center gap-3">
         <Button
           aria-busy={loading}
-          aria-label="Import DESIGN.md"
+          aria-label={t("Import DESIGN.md")}
           className="data-[over=true]:bg-accent"
           data-over={over}
           disabled={loading}
@@ -79,7 +80,7 @@ export function DesignDropZone({
           ) : (
             <UploadIcon />
           )}
-          {loading ? "Reading…" : "Import brand"}
+          {loading ? t("Reading…") : t("Import brand")}
         </Button>
         {filename ? (
           <span className="break-all text-muted-foreground text-xs">
@@ -91,13 +92,15 @@ export function DesignDropZone({
   }
   return (
     <SettingsGroup
-      description="Bring your colors, typography and design guidelines from DESIGN.md."
-      title="Design reference"
+      description={t(
+        "Bring your colors, typography and design guidelines from DESIGN.md."
+      )}
+      title={t("Design reference")}
     >
       <div>
         <button
           aria-busy={loading}
-          aria-label="Import DESIGN.md"
+          aria-label={t("Import DESIGN.md")}
           className="group flex min-h-[180px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-card px-5 py-6 text-center transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-64 data-[over=true]:bg-accent motion-reduce:transition-none"
           data-over={over}
           disabled={loading}
@@ -120,12 +123,12 @@ export function DesignDropZone({
             </span>
             <span className="text-muted-foreground text-sm">
               {filename
-                ? "Drop a new file or click to replace"
+                ? t("Drop a new file or click to replace")
                 : "or click anywhere here to choose a file"}
             </span>
           </span>
           <span className="pointer-events-none text-muted-foreground text-xs">
-            Markdown · up to 256 KB
+            {t("Markdown · up to 256 KB")}{" "}
           </span>
         </button>
       </div>
@@ -134,10 +137,10 @@ export function DesignDropZone({
 }
 function dropTitle(loading: boolean, over: boolean, filename?: string) {
   if (loading) {
-    return "Reading design reference…";
+    return t("Reading design reference…");
   }
   if (over) {
-    return "Drop DESIGN.md here";
+    return t("Drop DESIGN.md here");
   }
-  return filename ?? "Drop your DESIGN.md here";
+  return filename ?? t("Drop your DESIGN.md here");
 }

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { t } from "@/lib/i18n";
 import { previewUrl } from "@/lib/studio/attachments";
 
 export function useAudioPlayer(file: string | null) {
@@ -46,7 +47,9 @@ export function useAudioPlayer(file: string | null) {
     setPlaying(false);
     setUnavailable(true);
     setError(
-      "This audio file could not be loaded. It may have been moved or deleted."
+      t(
+        "This audio file could not be loaded. It may have been moved or deleted."
+      )
     );
   }, []);
   const onSeek = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -81,7 +84,7 @@ export function useAudioPlayer(file: string | null) {
     }
     const exit = await Effect.runPromiseExit(
       Effect.tryPromise({
-        catch: () => "Playback could not start. Press Play to try again.",
+        catch: () => t("Playback could not start. Press Play to try again."),
         try: () => audio.play(),
       })
     );
@@ -90,7 +93,7 @@ export function useAudioPlayer(file: string | null) {
       if (Exit.isFailure(exit)) {
         setError(
           (current) =>
-            current ?? "Playback could not start. Press Play to try again."
+            current ?? t("Playback could not start. Press Play to try again.")
         );
       }
     }

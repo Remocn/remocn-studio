@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
 import { FolderIcon } from "@/components/icons";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/shared/ipc";
 
@@ -19,7 +20,7 @@ export function ProjectItem({
       onClick={onSelect}
       title={
         project.missing
-          ? `${project.path} is missing — locate it in Project settings`
+          ? t("{0} is missing — locate it in Project settings", project.path)
           : project.path
       }
       type="button"
@@ -28,7 +29,7 @@ export function ProjectItem({
       <FolderIcon className="size-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate">{project.name}</span>
       {project.missing ? (
-        <span className="text-2xs text-muted-foreground">Missing</span>
+        <span className="text-2xs text-muted-foreground">{t("Missing")}</span>
       ) : null}
     </button>
   );

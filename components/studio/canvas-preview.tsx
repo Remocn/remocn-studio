@@ -29,6 +29,7 @@ import {
   useCameraView,
 } from "@/hooks/use-preview-camera";
 import type { Tools } from "@/hooks/use-tools";
+import { t, translateMessage } from "@/lib/i18n";
 import { formatShortcut, SHORTCUTS } from "@/lib/studio/command-registry";
 import type { LayerRow } from "@/lib/studio/layers";
 import { INSPECTOR_WIDTH } from "@/lib/studio/panes";
@@ -104,7 +105,7 @@ export function CanvasPreview({
 
   return (
     <section
-      aria-label="Canvas preview"
+      aria-label={t("Canvas preview")}
       className={cn(
         "relative isolate flex min-h-0 flex-1 overflow-hidden bg-background",
         watching && "fixed inset-0 z-50 bg-black",
@@ -120,7 +121,9 @@ export function CanvasPreview({
       }
     >
       <div
-        aria-label="Video canvas. Click to select; double-click text to edit; arrow keys nudge the selection. Space and drag to pan; pinch to zoom; Shift 1 fits, Shift 2 zooms to the selection; Shift R shows or hides the rulers; K to play; F to watch full screen."
+        aria-label={t(
+          "Video canvas. Click to select; double-click text to edit; arrow keys nudge the selection. Space and drag to pan; pinch to zoom; Shift 1 fits, Shift 2 zooms to the selection; Shift R shows or hides the rulers; K to play; F to watch full screen."
+        )}
         className="relative min-h-0 flex-1 touch-none overflow-clip outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:-outline-offset-2"
         ref={camera.viewport}
         role="application"
@@ -158,7 +161,9 @@ export function CanvasPreview({
 
         {watching ? (
           <div
-            aria-label="Video. Click, Space or K to play or pause; Esc or F leaves full screen."
+            aria-label={t(
+              "Video. Click, Space or K to play or pause; Esc or F leaves full screen."
+            )}
             className={cn(
               "absolute inset-0 z-[15] outline-none",
               viewing.controlsHidden && "cursor-none"
@@ -373,10 +378,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
     <div className="@container/canvas-toolbar flex min-w-0 flex-1 items-center">
       <div className="flex items-center gap-1 rounded-xl bg-control p-1">
         <HintTooltip
-          label="Pan tool — or hold"
+          label={t("Pan tool — or hold")}
           render={
             <Button
-              aria-label="Pan tool"
+              aria-label={t("Pan tool")}
               aria-pressed={camera.hand}
               onClick={camera.toggleHand}
               size="icon"
@@ -388,7 +393,7 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <HandIcon />
         </HintTooltip>
         <HintTooltip
-          label="Fit"
+          label={t("Fit")}
           render={
             <Button
               disabled={metadata === null}
@@ -399,13 +404,13 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           }
           shortcut="⇧1"
         >
-          Fit
+          {t("Fit")}{" "}
         </HintTooltip>
         <HintTooltip
-          label="Zoom to selection"
+          label={t("Zoom to selection")}
           render={
             <Button
-              aria-label="Zoom to selection"
+              aria-label={t("Zoom to selection")}
               className={NARROWER}
               disabled={!hasSelection}
               onClick={camera.zoomToSelection}
@@ -418,10 +423,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <FocusIcon />
         </HintTooltip>
         <HintTooltip
-          label="Zoom out"
+          label={t("Zoom out")}
           render={
             <Button
-              aria-label="Zoom out"
+              aria-label={t("Zoom out")}
               className={NARROW}
               onClick={camera.zoomOut}
               size="icon"
@@ -433,10 +438,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <MinusIcon />
         </HintTooltip>
         <HintTooltip
-          label="Zoom to 100%"
+          label={t("Zoom to 100%")}
           render={
             <Button
-              aria-label="Zoom to 100%"
+              aria-label={t("Zoom to 100%")}
               className="w-14 tabular-nums"
               onClick={camera.zoomReset}
               size="default"
@@ -448,10 +453,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <ZoomReadout camera={camera} />
         </HintTooltip>
         <HintTooltip
-          label="Zoom in"
+          label={t("Zoom in")}
           render={
             <Button
-              aria-label="Zoom in"
+              aria-label={t("Zoom in")}
               className={NARROW}
               onClick={camera.zoomIn}
               size="icon"
@@ -465,12 +470,12 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
         <HintTooltip
           label={
             dimmed
-              ? "Hide content outside the frame"
-              : "Show content outside the frame"
+              ? t("Hide content outside the frame")
+              : t("Show content outside the frame")
           }
           render={
             <Button
-              aria-label="Show content outside the frame"
+              aria-label={t("Show content outside the frame")}
               aria-pressed={dimmed}
               onClick={camera.toggleOutside}
               size="icon"
@@ -481,10 +486,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <SquareDashedIcon />
         </HintTooltip>
         <HintTooltip
-          label={rulers.shown ? "Hide rulers" : "Show rulers"}
+          label={rulers.shown ? t("Hide rulers") : t("Show rulers")}
           render={
             <Button
-              aria-label="Rulers"
+              aria-label={t("Rulers")}
               aria-pressed={rulers.shown}
               className={NARROWER}
               onClick={rulers.toggle}
@@ -497,10 +502,10 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <RulerIcon />
         </HintTooltip>
         <HintTooltip
-          label="Full screen"
+          label={t("Full screen")}
           render={
             <Button
-              aria-label="Full screen"
+              aria-label={t("Full screen")}
               className={NARROW}
               disabled={!viewing.canEnter}
               onClick={viewing.toggle}
@@ -513,11 +518,11 @@ function CanvasToolbar({ canvas }: { canvas: Canvas }) {
           <MaximizeIcon />
         </HintTooltip>
         <HintTooltip
-          label={snapshot.unavailable ?? "Capture the frame, or part of it"}
+          label={snapshot.unavailable ?? t("Capture the frame, or part of it")}
           render={
             <Button
               aria-disabled={!snapshot.canSnapshot}
-              aria-label="Snapshot"
+              aria-label={t("Snapshot")}
               aria-pressed={snapshot.isArmed}
               className="aria-disabled:opacity-50"
               onClick={snapshot.toggle}
@@ -545,12 +550,12 @@ export function InspectorToggle({ layers }: { layers: CanvasLayers }) {
     <HintTooltip
       label={
         layers.shown
-          ? "Hide layers and properties"
-          : "Show layers and properties"
+          ? t("Hide layers and properties")
+          : t("Show layers and properties")
       }
       render={
         <Button
-          aria-label="Inspector"
+          aria-label={t("Inspector")}
           aria-pressed={layers.shown}
           onClick={layers.toggle}
           size="icon"
@@ -578,7 +583,7 @@ export function InspectorPanel({
 }) {
   return (
     <aside
-      aria-label="Inspector"
+      aria-label={t("Inspector")}
       className={cn(
         "absolute inset-y-0 right-0 z-20 flex w-(--canvas-inspector-panel) flex-col overflow-hidden bg-muted",
         !layers.shown && "hidden",
@@ -624,10 +629,10 @@ function InspectorBar({
   hasSelection: boolean;
   layers: CanvasLayers;
 }) {
-  const firstView = layers.enabled ? "Layers" : "Video details";
+  const firstView = layers.enabled ? t("Layers") : t("Video details");
   return (
     <nav
-      aria-label="Inspector views"
+      aria-label={t("Inspector views")}
       className={cn(
         "box-content flex h-10 shrink-0 items-center gap-1 px-3",
         !layers.floating && "pt-2"
@@ -650,12 +655,12 @@ function InspectorBar({
       <HintTooltip
         label={
           hasSelection
-            ? "Inspect selection"
-            : "Select something on the canvas to inspect"
+            ? t("Inspect selection")
+            : t("Select something on the canvas to inspect")
         }
         render={
           <Button
-            aria-label="Inspect"
+            aria-label={t("Inspect")}
             aria-pressed={layers.active === "properties"}
             disabled={!hasSelection}
             onClick={layers.active === "properties" ? undefined : layers.onView}
@@ -666,7 +671,7 @@ function InspectorBar({
         }
       >
         <SlidersHorizontalIcon data-icon="inline-start" />
-        Inspect
+        {t("Inspect")}{" "}
       </HintTooltip>
     </nav>
   );
@@ -691,7 +696,7 @@ function VideoLayers({
         className="truncate px-4 pt-3 pb-2 font-medium"
         title={name ?? undefined}
       >
-        {name ?? "Video"}
+        {name ?? t("Video")}
       </h3>
       <div className="min-h-0 flex-1 overflow-auto px-2 pb-2">
         <LayerList layers={layers} />
@@ -709,7 +714,7 @@ function LayerList({ layers }: { layers: CanvasLayers }) {
   if (layers.error !== null) {
     return (
       <p className="px-2 py-1 text-destructive" role="alert">
-        {layers.error}
+        {translateMessage(layers.error)}
       </p>
     );
   }
@@ -718,13 +723,14 @@ function LayerList({ layers }: { layers: CanvasLayers }) {
       <LayerSkeleton />
     ) : (
       <p className="px-2 py-1 text-muted-foreground">
-        This video has no editable objects. Select an element on the canvas to
-        ask for changes to it.
+        {t(
+          "This video has no editable objects. Select an element on the canvas to ask for changes to it."
+        )}{" "}
       </p>
     );
   }
   return (
-    <ul aria-label="Objects in this video" className="flex flex-col">
+    <ul aria-label={t("Objects in this video")} className="flex flex-col">
       {layers.visible.map((row) => (
         <LayerItem key={row.id} layers={layers} row={row} />
       ))}
@@ -742,7 +748,11 @@ const SKELETON_ROWS = [
 
 function LayerSkeleton() {
   return (
-    <ul aria-busy="true" aria-label="Loading objects" className="flex flex-col">
+    <ul
+      aria-busy="true"
+      aria-label={t("Loading objects")}
+      className="flex flex-col"
+    >
       {SKELETON_ROWS.map((row) => (
         <li
           className="flex h-7 items-center px-1.5"
@@ -768,7 +778,7 @@ function LayerItem({ layers, row }: { layers: CanvasLayers; row: LayerRow }) {
       {row.hasChildren ? (
         <button
           aria-expanded={open}
-          aria-label={`${open ? "Collapse" : "Expand"} ${row.label}`}
+          aria-label={`${open ? t("Collapse") : t("Expand")} ${row.label}`}
           className="grid size-6 shrink-0 place-items-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:bg-accent"
           onClick={layers.onToggle}
           type="button"
@@ -797,7 +807,7 @@ function LayerItem({ layers, row }: { layers: CanvasLayers; row: LayerRow }) {
         onFocus={layers.onEnter}
         onPointerEnter={layers.onEnter}
         onPointerLeave={layers.onLeave}
-        title={present ? row.label : `${row.label} — not in this frame`}
+        title={present ? row.label : t("{0} — not in this frame", row.label)}
         type="button"
         value={row.id}
       >
@@ -826,25 +836,25 @@ function VideoDetails({
     <div className="flex min-h-0 flex-1 flex-col overflow-auto text-xs">
       <div className="p-4">
         <h3 className="truncate font-medium" title={name ?? undefined}>
-          {name ?? "Video"}
+          {name ?? t("Video")}
         </h3>
         {metadata === null ? null : (
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 tabular-nums">
-            <dt className="text-muted-foreground">Dimensions</dt>
+            <dt className="text-muted-foreground">{t("Dimensions")}</dt>
             <dd className="text-right">
               {metadata.width} × {metadata.height}
             </dd>
-            <dt className="text-muted-foreground">Frame rate</dt>
+            <dt className="text-muted-foreground">{t("Frame rate")}</dt>
             <dd className="text-right">{metadata.fps} fps</dd>
-            <dt className="text-muted-foreground">Duration</dt>
+            <dt className="text-muted-foreground">{t("Duration")}</dt>
             <dd className="text-right">{duration}</dd>
           </dl>
         )}
       </div>
       <p className="px-4 pb-4 text-muted-foreground">
         {metadata === null
-          ? "Select a video to see its properties."
-          : "Select an element on the canvas to edit its properties."}
+          ? t("Select a video to see its properties.")
+          : t("Select an element on the canvas to edit its properties.")}
       </p>
     </div>
   );
@@ -887,22 +897,25 @@ function CanvasNotices({
               {card.shown}
             </p>
             {canvas.building ? (
-              <Progress aria-label="Build progress" value={canvas.percent} />
+              <Progress
+                aria-label={t("Build progress")}
+                value={canvas.percent}
+              />
             ) : null}
           </div>
         ) : (
           <>
             <FailureText
               align="center"
-              fallback="The preview could not start."
+              fallback={t("The preview could not start.")}
               text={failure}
             />
             <div className="mt-3 flex justify-center gap-2">
               <Button onClick={canvas.native.retry} size="sm" variant="outline">
-                Try again
+                {t("Try again")}{" "}
               </Button>
               <Button onClick={restart} size="sm" variant="ghost">
-                Restart preview
+                {t("Restart preview")}{" "}
               </Button>
             </div>
           </>

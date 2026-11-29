@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { Data, Effect, Exit, Schema } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import {
   type AuthorizationKind,
   Catalogue,
@@ -14,8 +15,9 @@ export class IntegrationError extends Data.TaggedError("IntegrationError")<{
   message: string;
 }> {}
 
-const DECODE_FAILED =
-  "The studio answered about your connections in a shape it cannot read.";
+const DECODE_FAILED = t(
+  "The studio answered about your connections in a shape it cannot read."
+);
 
 const decodeCatalogue = Schema.decodeUnknownExit(Catalogue);
 const decodeConnection = Schema.decodeUnknownExit(Connection);

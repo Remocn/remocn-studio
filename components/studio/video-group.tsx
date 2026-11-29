@@ -26,6 +26,7 @@ import {
 import { useVideoRowMenu } from "@/hooks/use-row-menus";
 import { useVideoMenu, type VideoCommands } from "@/hooks/use-video-menu";
 import { useVisibleSessions } from "@/hooks/use-visible-sessions";
+import { t } from "@/lib/i18n";
 import type { Rollup as GroupRollup, PaneGroup } from "@/lib/studio/groups";
 import { cn } from "@/lib/utils";
 import { SessionItem } from "./session-item";
@@ -101,11 +102,17 @@ function VideoGroupBlock({
             <TooltipTrigger render={<span className="shrink-0" />}>
               <FileQuestionIcon className="size-3 text-muted-foreground" />
               <span className="sr-only">
-                Nothing in this project renders {video.compositionId} anymore
+                {t(
+                  "Nothing in this project renders {0} anymore",
+                  video.compositionId
+                )}
               </span>
             </TooltipTrigger>
             <TooltipContent side="bottom">
-              Nothing in this project renders {video.compositionId} anymore
+              {t(
+                "Nothing in this project renders {0} anymore",
+                video.compositionId
+              )}
             </TooltipContent>
           </Tooltip>
         ) : null}
@@ -128,7 +135,7 @@ function VideoGroupBlock({
             <TooltipTrigger
               render={
                 <Button
-                  aria-label={`New chat about ${video.name}`}
+                  aria-label={t("New chat about {0}", video.name)}
                   className="relative after:absolute after:-inset-y-1 after:right-0 after:-left-1"
                   data-row-action="new-chat"
                   disabled={video.missing}
@@ -141,7 +148,7 @@ function VideoGroupBlock({
             >
               <SquarePenIcon />
             </TooltipTrigger>
-            <TooltipContent side="bottom">New chat here</TooltipContent>
+            <TooltipContent side="bottom">{t("New chat here")}</TooltipContent>
           </Tooltip>
 
           <VideoMenu menu={menu} video={video} />
@@ -150,7 +157,11 @@ function VideoGroupBlock({
         <Button
           aria-controls={panelId}
           aria-expanded={isExpanded}
-          aria-label={`${isExpanded ? "Hide" : "Show"} the chats about ${video.name}`}
+          aria-label={t(
+            "{0} the chats about {1}",
+            isExpanded ? "Hide" : "Show",
+            video.name
+          )}
           className="relative text-muted-foreground/70 after:absolute after:-inset-1"
           onClick={onToggle}
           size="icon-xs"
@@ -192,7 +203,7 @@ function VideoGroupBlock({
 
           {group.rows.length === 0 ? (
             <SidebarMenuSubItem className="py-1.5 pr-2 pl-7 text-muted-foreground text-xs">
-              No chats yet
+              {t("No chats yet")}{" "}
             </SidebarMenuSubItem>
           ) : null}
 
@@ -204,7 +215,7 @@ function VideoGroupBlock({
                 size="sm"
                 variant="ghost"
               >
-                {hidden > 0 ? `Show ${hidden} more` : "Show less"}
+                {hidden > 0 ? t("Show {0} more", hidden) : t("Show less")}
               </Button>
             </SidebarMenuSubItem>
           ) : null}

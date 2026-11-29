@@ -2,8 +2,9 @@
 
 import { useCallback, useMemo } from "react";
 import { useFolderPicker } from "@/hooks/use-folder-picker";
+import { t } from "@/lib/i18n";
 
-const PICKER_TITLE = "Locate the project folder";
+const PICKER_TITLE = t("Locate the project folder");
 
 export interface LocateProject {
   locate: () => void;

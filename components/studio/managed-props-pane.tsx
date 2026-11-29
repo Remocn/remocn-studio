@@ -8,6 +8,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import type { DeletionTarget } from "@/hooks/use-deletion";
 import type { ManagedObjects } from "@/hooks/use-managed-objects";
 import type { PropGroups } from "@/hooks/use-prop-groups";
+import { t, translateMessage } from "@/lib/i18n";
 import { readableLabel } from "@/lib/studio/property-presentation";
 import { DeleteAction } from "./delete-action";
 import { DialKitSurface } from "./dialkit-surface";
@@ -40,18 +41,18 @@ export function ManagedPropsPane({
     },
     [objects.commit, objects.pending]
   );
-  let status = objects.canUndo ? "Saved" : "";
+  let status = objects.canUndo ? t("Saved") : "";
   if (objects.awaitingPreview) {
-    status = "Updating preview…";
+    status = t("Updating preview…");
   }
   if (objects.pending > 0) {
-    status = "Unsaved changes";
+    status = t("Unsaved changes");
   }
   if (objects.busy) {
-    status = "Saving…";
+    status = t("Saving…");
   }
   if (objects.loading) {
-    status = "Loading properties…";
+    status = t("Loading properties…");
   }
   return (
     <Pane className="managed-inspector property-inspector">
@@ -64,13 +65,13 @@ export function ManagedPropsPane({
           <div className="flex min-w-0 items-center justify-between gap-2">
             <DialKitSurface targetId="object-picker">
               <SelectControl
-                label="Element"
+                label={t("Element")}
                 onChange={objects.select}
                 options={objects.objects.map((object) => ({
                   label: readableLabel(object.label),
                   value: object.id,
                 }))}
-                value={objects.selected?.id ?? "Choose an element"}
+                value={objects.selected?.id ?? t("Choose an element")}
               />
             </DialKitSurface>
             <PaneActions>
@@ -81,27 +82,27 @@ export function ManagedPropsPane({
                   size="xs"
                   variant="ghost"
                 >
-                  Reset shader
+                  {t("Reset shader")}{" "}
                 </Button>
               ) : null}
               {onDelete === undefined ? null : (
                 <DeleteAction onDelete={onDelete} target={deletion} />
               )}
               <Button
-                aria-label="Undo last object change"
+                aria-label={t("Undo last object change")}
                 disabled={!objects.canUndo}
                 onClick={objects.undo}
                 size="icon-sm"
-                title="Undo last change"
+                title={t("Undo last change")}
                 variant="ghost"
               >
                 <RotateCcwIcon />
               </Button>
               <Button
-                aria-label="Clear selection"
+                aria-label={t("Clear selection")}
                 onClick={objects.close}
                 size="icon-sm"
-                title="Clear selection"
+                title={t("Clear selection")}
                 variant="ghost"
               >
                 <XIcon />
@@ -117,7 +118,7 @@ export function ManagedPropsPane({
             {objects.error ? (
               <div className="grid gap-2">
                 <p className="text-destructive text-xs" role="alert">
-                  {objects.error}
+                  {translateMessage(objects.error)}
                 </p>
                 <Button
                   disabled={objects.busy}
@@ -125,10 +126,10 @@ export function ManagedPropsPane({
                   size="sm"
                   variant="outline"
                 >
-                  Retry saving
+                  {t("Retry saving")}{" "}
                 </Button>
                 <Button onClick={objects.reload} size="sm" variant="outline">
-                  Reload properties
+                  {t("Reload properties")}{" "}
                 </Button>
               </div>
             ) : null}
@@ -139,12 +140,12 @@ export function ManagedPropsPane({
                 size="sm"
                 variant="outline"
               >
-                Discard unsaved changes
+                {t("Discard unsaved changes")}{" "}
               </Button>
             ) : null}
           </div>
           <TabsList
-            aria-label="Property category"
+            aria-label={t("Property category")}
             className="w-full"
             size="sm"
             variant="default"
@@ -153,13 +154,13 @@ export function ManagedPropsPane({
               className="focus-visible:ring-foreground/40"
               value="appearance"
             >
-              Appearance
+              {t("Appearance")}{" "}
             </TabsTab>
             <TabsTab
               className="focus-visible:ring-foreground/40"
               value="animation"
             >
-              Animation
+              {t("Animation")}{" "}
             </TabsTab>
           </TabsList>
         </PaneHeader>

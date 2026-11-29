@@ -5,6 +5,7 @@ import type { ChangeEvent, MouseEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toastManager } from "@/components/ui/toast";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import {
   saveStock,
   searchStock,
@@ -172,7 +173,7 @@ export function useStock(kind: StockKind, onSaved: () => void): Stock {
             Effect.sync(() => {
               toastManager.add({
                 description: causeMessage(cause) ?? item.name,
-                title: "The download failed",
+                title: t("The download failed"),
               });
             })
           ),

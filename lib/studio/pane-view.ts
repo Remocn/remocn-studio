@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { Asset } from "@/shared/library";
 import { MOTION_ROLES, type MotionRole, ROLE_LABELS } from "@/shared/motion";
 
@@ -42,14 +43,14 @@ export function filterAssets(
 }
 
 export const CATEGORY_ORDER = [
-  "Typography",
-  "Transitions",
-  "Shaders",
-  "Filters",
-  "Effects",
+  t("Typography"),
+  t("Transitions"),
+  t("Shaders"),
+  t("Filters"),
+  t("Effects"),
 ] as const;
 
-export const SAVED_LABEL = "Saved";
+export const SAVED_LABEL = t("Saved");
 
 export interface ComponentGroup {
   readonly assets: readonly Asset[];
@@ -114,16 +115,16 @@ export function captionSelectionUnavailable({
   waiting: boolean;
 }): string | null {
   if (!hasProject) {
-    return "Open a video to add a caption style.";
+    return t("Open a video to add a caption style.");
   }
   if (missing) {
-    return "Locate the project folder to add a caption style.";
+    return t("Locate the project folder to add a caption style.");
   }
   if (blocked) {
-    return "Complete the project setup to add a caption style.";
+    return t("Complete the project setup to add a caption style.");
   }
   if (waiting) {
-    return "Answer the request in chat to add a caption style.";
+    return t("Answer the request in chat to add a caption style.");
   }
   return null;
 }

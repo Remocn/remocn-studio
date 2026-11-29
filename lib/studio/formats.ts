@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { VideoSize } from "@/shared/ipc";
 
 export interface VideoFormat {
@@ -14,7 +15,7 @@ const LANDSCAPE: VideoFormat = {
   id: "landscape",
   label: "16:9",
   note: "YouTube",
-  title: "Landscape",
+  title: t("Landscape"),
   width: 1920,
 };
 
@@ -22,8 +23,8 @@ const VERTICAL: VideoFormat = {
   height: 1920,
   id: "vertical",
   label: "9:16",
-  note: "Shorts, TikTok, Reels",
-  title: "Vertical",
+  note: t("Shorts, TikTok, Reels"),
+  title: t("Vertical"),
   width: 1080,
 };
 
@@ -31,8 +32,8 @@ const SQUARE: VideoFormat = {
   height: 1080,
   id: "square",
   label: "1:1",
-  note: "Instagram feed",
-  title: "Square",
+  note: t("Instagram feed"),
+  title: t("Square"),
   width: 1080,
 };
 
@@ -40,8 +41,8 @@ const PORTRAIT: VideoFormat = {
   height: 1350,
   id: "portrait",
   label: "4:5",
-  note: "Instagram portrait",
-  title: "Portrait",
+  note: t("Instagram portrait"),
+  title: t("Portrait"),
   width: 1080,
 };
 

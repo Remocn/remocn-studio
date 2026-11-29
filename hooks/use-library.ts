@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toastManager } from "@/components/ui/toast";
 import { useBundledLibrary } from "@/hooks/use-bundled-library";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { previewUrl } from "@/lib/studio/attachments";
 import { type ClipboardError, saveImages } from "@/lib/studio/clipboard";
 import {
@@ -84,7 +85,7 @@ function takenStill(
 
   return url === null
     ? Effect.fail(
-        new ThumbnailError({ message: `${name} has no readable path.` })
+        new ThumbnailError({ message: t("{0} has no readable path.", name) })
       )
     : stillFor(type, url, name).pipe(
         Effect.flatMap((still) =>
@@ -94,7 +95,7 @@ function takenStill(
               return written === undefined
                 ? Effect.fail(
                     new ThumbnailError({
-                      message: `${name}'s still was not written.`,
+                      message: t("{0}'s still was not written.", name),
                     })
                   )
                 : Effect.succeed({
@@ -284,7 +285,7 @@ function proxied(asset: Asset) {
 
   if (url === null) {
     return Effect.fail(
-      new ProxyError({ message: `${asset.name} has no path.` })
+      new ProxyError({ message: t("{0} has no path.", asset.name) })
     );
   }
 
@@ -500,10 +501,10 @@ export function useLibrary(
       setAssets((current) => current.filter((row) => row.slug !== slug));
 
       const toastId = toastManager.add({
-        actionProps: { children: "Undo", onClick: () => undoRemove(slug) },
+        actionProps: { children: t("Undo"), onClick: () => undoRemove(slug) },
         description: asset.name,
         timeout: Duration.toMillis(undoWindow),
-        title: "Asset deleted",
+        title: t("Asset deleted"),
       });
 
       const fiber = Effect.runFork(

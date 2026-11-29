@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/hover-card";
 import { useClipFallback } from "@/hooks/use-hover-clip";
 import { usePreviewImage } from "@/hooks/use-preview-image";
+import { t } from "@/lib/i18n";
 import { previewUrl } from "@/lib/studio/attachments";
 import { clipTime } from "@/lib/studio/time";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,7 @@ export function AssetGrid({
   ];
   return (
     <ul
-      aria-label="Asset library"
+      aria-label={t("Asset library")}
       className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,160px),1fr))] items-start gap-3 px-1 pb-1"
     >
       {grouped.map((asset) => (
@@ -135,7 +136,7 @@ function AssetRowItem({
       {onRemove === undefined ? null : (
         <AttachmentActions className="group-data-[orientation=vertical]/attachment:top-1 group-data-[orientation=vertical]/attachment:right-1">
           <AttachmentAction
-            aria-label={`Delete ${asset.name}`}
+            aria-label={t("Delete {0}", asset.name)}
             className="relative bg-black/60 text-white opacity-0 pointer-coarse:opacity-100 after:absolute after:-inset-1 hover:bg-black/80 hover:text-white focus-visible:opacity-100 group-hover/attachment:opacity-100"
             onClick={onRemove}
             value={asset.slug}
@@ -234,7 +235,7 @@ function ClipPopover({
             size="sm"
             variant="ghost"
           >
-            Play preview
+            {t("Play preview")}{" "}
           </Button>
         )}
       </HoverCardContent>

@@ -33,6 +33,7 @@ import { SidebarMenu } from "@/components/ui/sidebar";
 import { useNavigationMotion } from "@/hooks/use-navigation-motion";
 import { useNow } from "@/hooks/use-now";
 import type { VideoCommands } from "@/hooks/use-video-menu";
+import { t } from "@/lib/i18n";
 import type { PaneGroup } from "@/lib/studio/groups";
 import { cn } from "@/lib/utils";
 import { ProjectScaffolding } from "./project-scaffolding";
@@ -131,8 +132,8 @@ export function WorkspaceLists() {
     setVideosExpanded(true);
   }, [projectGroups, hasExpandedChats, setVideoChatsExpanded]);
   const toggleAllLabel = hasExpandedChats
-    ? "Collapse all chats"
-    : "Expand all chats";
+    ? t("Collapse all chats")
+    : t("Expand all chats");
   const renderVideo = (group: PaneGroup) => (
     <VideoGroup
       activeSessionId={isLibraryOpen ? null : (activeSession?.id ?? null)}
@@ -150,9 +151,9 @@ export function WorkspaceLists() {
     />
   );
   const emptyVideos = activeProject
-    ? "No videos in this project yet."
-    : "Select a project to see its videos.";
-  const videoMessage = isLoadingVideos ? "Loading videos…" : emptyVideos;
+    ? t("No videos in this project yet.")
+    : t("Select a project to see its videos.");
+  const videoMessage = isLoadingVideos ? t("Loading videos…") : emptyVideos;
   const videoList =
     projectGroups.length > 0 ? (
       <SidebarMenu className="gap-1">
@@ -169,14 +170,14 @@ export function WorkspaceLists() {
           className="shrink-0 px-2 pb-4 text-muted-foreground text-xs"
           role="status"
         >
-          <p>History is unavailable</p>
+          <p>{t("History is unavailable")}</p>
           <Button
             className="mt-2"
             onClick={retry}
             size="xs"
             variant="secondary"
           >
-            Try again
+            {t("Try again")}{" "}
           </Button>
         </div>
       ) : null}
@@ -193,15 +194,18 @@ export function WorkspaceLists() {
         className="flex min-h-0 flex-1 flex-col overflow-hidden"
         data-workspace-lists
       >
-        <section aria-label="Videos" className="flex min-h-0 flex-1 flex-col">
+        <section
+          aria-label={t("Videos")}
+          className="flex min-h-0 flex-1 flex-col"
+        >
           <div className="workspace-scrollbar shrink-0 overflow-y-auto overflow-x-hidden">
             <div className="flex h-6 items-center justify-between pr-1.5">
               <GroupToggle
                 expanded={videosExpanded}
-                label="Toggle videos"
+                label={t("Toggle videos")}
                 onClick={toggleVideos}
               >
-                Videos
+                {t("Videos")}{" "}
               </GroupToggle>
               <div className="flex items-center gap-0.5">
                 <Button
@@ -215,18 +219,18 @@ export function WorkspaceLists() {
                   {hasExpandedChats ? <UnfoldLessIcon /> : <UnfoldMoreIcon />}
                 </Button>
                 <HistoryPopover
-                  label="All videos"
+                  label={t("All videos")}
                   onOpenChange={setVideosOpen}
                   open={videosOpen}
                 >
                   {videoList}
                 </HistoryPopover>
                 <Button
-                  aria-label="New video"
+                  aria-label={t("New video")}
                   disabled={activeProject === null || activeProject.missing}
                   onClick={newVideo.open}
                   size="icon-xs"
-                  title="New video"
+                  title={t("New video")}
                   variant="ghost"
                 >
                   <PlusIcon />

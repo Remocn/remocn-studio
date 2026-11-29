@@ -11,6 +11,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { TabsPrimitive } from "@/components/ui/tabs";
 import type { Docs } from "@/hooks/use-docs";
+import { t, translateMessage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { DocTabs } from "./doc-tabs";
 import { Markdown } from "./markdown";
@@ -57,7 +58,7 @@ function Body({ docs }: { docs: Docs }) {
         className="px-6 py-8 text-center text-destructive text-xs [overflow-wrap:anywhere]"
         role="alert"
       >
-        {docs.error}
+        {translateMessage(docs.error)}
       </p>
     );
   }
@@ -89,7 +90,7 @@ function DocumentSkeleton() {
   return (
     <div
       aria-busy="true"
-      aria-label="Loading the document"
+      aria-label={t("Loading the document")}
       className="mx-auto flex max-w-[65ch] animate-fade-in flex-col gap-3 px-6 py-6"
       role="status"
     >
@@ -111,13 +112,13 @@ function NoDocuments({ folder }: { folder: string | null }) {
         <EmptyMedia variant="icon">
           <FileTextIcon />
         </EmptyMedia>
-        <EmptyTitle>No documents yet</EmptyTitle>
+        <EmptyTitle>{t("No documents yet")}</EmptyTitle>
         <EmptyDescription>
-          Analysis, brand, script and motion are written to{" "}
+          {t("Analysis, brand, script and motion are written to")}{" "}
           <span className="font-mono text-[0.9em]">
             {folder === null ? "the video's docs folder" : folderName(folder)}
           </span>{" "}
-          as the video is planned. Ask for a video to start one.
+          {t("as the video is planned. Ask for a video to start one.")}{" "}
         </EmptyDescription>
       </EmptyHeader>
     </Empty>

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type {
   PermissionDecision,
   PermissionReason,
@@ -17,39 +18,39 @@ export interface PermissionChoice {
 }
 
 const TITLES: Record<PermissionReason, string> = {
-  bash: "Approve this command?",
-  outside: "Approve this path outside the project?",
-  outward: "Send this to a connected service?",
-  plan: "Ready to build this plan?",
-  tool: "Approve this tool call?",
+  bash: t("Approve this command?"),
+  outside: t("Approve this path outside the project?"),
+  outward: t("Send this to a connected service?"),
+  plan: t("Ready to build this plan?"),
+  tool: t("Approve this tool call?"),
 };
 
 const AGAIN: Record<Exclude<PermissionReason, "outward" | "plan">, string> = {
-  bash: "Don’t ask again for this command until the studio quits",
-  outside: "Don’t ask again for this path until the studio quits",
-  tool: "Don’t ask again for this call until the studio quits",
+  bash: t("Don’t ask again for this command until the studio quits"),
+  outside: t("Don’t ask again for this path until the studio quits"),
+  tool: t("Don’t ask again for this call until the studio quits"),
 };
 
 const OUTWARD_CHOICES: PermissionChoice[] = [
   {
     action: "allow",
-    description: "Send it once; the studio asks again next time",
+    description: t("Send it once; the studio asks again next time"),
     id: "allow",
-    label: "Send",
+    label: t("Send"),
     mode: null,
   },
   {
     action: "deny",
-    description: "Send nothing and let the agent continue",
+    description: t("Send nothing and let the agent continue"),
     id: "deny",
-    label: "Decline",
+    label: t("Decline"),
     mode: null,
   },
   {
     action: "cancel",
-    description: "Send nothing and stop the turn",
+    description: t("Send nothing and stop the turn"),
     id: "cancel",
-    label: "Cancel turn",
+    label: t("Cancel turn"),
     mode: null,
   },
 ];
@@ -57,30 +58,30 @@ const OUTWARD_CHOICES: PermissionChoice[] = [
 const PLAN_CHOICES: PermissionChoice[] = [
   {
     action: "allow",
-    description: "Edits go through, commands still ask",
+    description: t("Edits go through, commands still ask"),
     id: "build",
-    label: "Approve and build",
+    label: t("Approve and build"),
     mode: "acceptEdits",
   },
   {
     action: "allow",
-    description: "The agent decides what is worth asking about",
+    description: t("The agent decides what is worth asking about"),
     id: "run",
-    label: "Approve and let it run",
+    label: t("Approve and let it run"),
     mode: "auto",
   },
   {
     action: "deny",
-    description: "Send it back and say what to change",
+    description: t("Send it back and say what to change"),
     id: "keep",
-    label: "Keep planning",
+    label: t("Keep planning"),
     mode: null,
   },
   {
     action: "cancel",
-    description: "Stop the current turn",
+    description: t("Stop the current turn"),
     id: "cancel",
-    label: "Cancel turn",
+    label: t("Cancel turn"),
     mode: null,
   },
 ];
@@ -112,9 +113,9 @@ export function permissionChoices(
   return [
     {
       action: "allow",
-      description: "Allow just this request",
+      description: t("Allow just this request"),
       id: "allow",
-      label: "Approve once",
+      label: t("Approve once"),
       mode: null,
     },
     {
@@ -122,21 +123,21 @@ export function permissionChoices(
       description:
         AGAIN[reason as Exclude<PermissionReason, "outward" | "plan">],
       id: "always",
-      label: "Always allow until quit",
+      label: t("Always allow until quit"),
       mode: null,
     },
     {
       action: "deny",
-      description: "Reject and let the agent continue",
+      description: t("Reject and let the agent continue"),
       id: "deny",
-      label: "Decline",
+      label: t("Decline"),
       mode: null,
     },
     {
       action: "cancel",
-      description: "Stop the current turn",
+      description: t("Stop the current turn"),
       id: "cancel",
-      label: "Cancel turn",
+      label: t("Cancel turn"),
       mode: null,
     },
   ];
@@ -145,17 +146,23 @@ export function permissionChoices(
 type Gathered = Exclude<PermissionReason, "plan">;
 
 const BATCH_TITLES: Record<Gathered, (count: number) => string> = {
-  bash: (count) => `Approve these ${count} commands?`,
-  outside: (count) => `Approve these ${count} paths outside the project?`,
-  outward: (count) => `Send these ${count} requests to a connected service?`,
-  tool: (count) => `Approve these ${count} tool calls?`,
+  bash: (count) => t("Approve these {0} commands?", count),
+  outside: (count) => t("Approve these {0} paths outside the project?", count),
+  outward: (count) =>
+    t("Send these {0} requests to a connected service?", count),
+  tool: (count) => t("Approve these {0} tool calls?", count),
 };
 
 const BATCH_AGAIN: Record<Exclude<Gathered, "outward">, string> = {
-  bash: "Don’t ask again for the checked commands until the studio quits; the rest are declined",
-  outside:
-    "Don’t ask again for the checked paths until the studio quits; the rest are declined",
-  tool: "Don’t ask again for the checked calls until the studio quits; the rest are declined",
+  bash: t(
+    "Don’t ask again for the checked commands until the studio quits; the rest are declined"
+  ),
+  outside: t(
+    "Don’t ask again for the checked paths until the studio quits; the rest are declined"
+  ),
+  tool: t(
+    "Don’t ask again for the checked calls until the studio quits; the rest are declined"
+  ),
 };
 
 export function gatheredAsks(
@@ -177,8 +184,8 @@ export function batchTitle(reason: PermissionReason, count: number): string {
 
 function counted(verb: string, checked: number, total: number): string {
   return checked === total
-    ? `${verb} all ${total}`
-    : `${verb} ${checked} of ${total}`;
+    ? t("{0} all {1}", verb, total)
+    : t("{0} {1} of {2}", verb, checked, total);
 }
 
 export function batchChoices(
@@ -195,29 +202,29 @@ export function batchChoices(
   const approve: PermissionChoice = {
     action: "allow",
     description: outward
-      ? "Send each checked request once; the rest are declined"
-      : "Allow each checked call once; the rest are declined",
+      ? t("Send each checked request once; the rest are declined")
+      : t("Allow each checked call once; the rest are declined"),
     disabled: none,
     id: "allow",
-    label: counted(outward ? "Send" : "Approve", checked, total),
+    label: counted(outward ? t("Send") : t("Approve"), checked, total),
     mode: null,
   };
   const decline: PermissionChoice = {
     action: "deny",
     description: outward
-      ? "Send nothing and let the agent continue"
-      : "Reject every call and let the agent continue",
+      ? t("Send nothing and let the agent continue")
+      : t("Reject every call and let the agent continue"),
     id: "deny",
-    label: "Decline all",
+    label: t("Decline all"),
     mode: null,
   };
   const cancel: PermissionChoice = {
     action: "cancel",
     description: outward
-      ? "Send nothing and stop the turn"
-      : "Stop the current turn",
+      ? t("Send nothing and stop the turn")
+      : t("Stop the current turn"),
     id: "cancel",
-    label: "Cancel turn",
+    label: t("Cancel turn"),
     mode: null,
   };
 
@@ -232,7 +239,7 @@ export function batchChoices(
       description: BATCH_AGAIN[reason],
       disabled: none,
       id: "always",
-      label: `${counted("Always allow", checked, total)} until quit`,
+      label: t("{0} until quit", counted(t("Always allow"), checked, total)),
       mode: null,
     },
     decline,

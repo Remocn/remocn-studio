@@ -8,24 +8,29 @@ import {
   FolderPlusIcon,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const HINTS = [
   {
-    body: "Click an element on the canvas to adjust its color, size or timing.",
-    title: "Point at what you want to change",
+    body: t(
+      "Click an element on the canvas to adjust its color, size or timing."
+    ),
+    title: t("Point at what you want to change"),
   },
   {
-    body: "Capture a frame or an area and attach it to your next message.",
-    title: "Show, don’t describe",
+    body: t("Capture a frame or an area and attach it to your next message."),
+    title: t("Show, don’t describe"),
   },
   {
-    body: "Import DESIGN.md once. New videos inherit the project’s colors and typography.",
-    title: "Keep every video on brand",
+    body: t(
+      "Import DESIGN.md once. New videos inherit the project’s colors and typography."
+    ),
+    title: t("Keep every video on brand"),
   },
   {
-    body: "Save an animation as a component and reuse it in any video.",
-    title: "Reuse what works",
+    body: t("Save an animation as a component and reuse it in any video."),
+    title: t("Reuse what works"),
   },
 ];
 
@@ -51,10 +56,10 @@ export function Startup({
       />
       <header className="mt-6 flex flex-col gap-2 text-center">
         <h3 className="text-balance font-semibold text-2xl leading-8 tracking-tight">
-          Make a video by describing it
+          {t("Make a video by describing it")}{" "}
         </h3>
         <p className="text-pretty text-muted-foreground text-sm">
-          Start a project, then tell your agent what to make.
+          {t("Start a project, then tell your agent what to make.")}{" "}
         </p>
       </header>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -65,7 +70,7 @@ export function Startup({
           variant="key-action"
         >
           <FolderPlusIcon />
-          New project
+          {t("New project")}{" "}
         </Button>
         <Button
           className="min-w-[218px]"
@@ -74,13 +79,14 @@ export function Startup({
           variant="secondary"
         >
           <FolderOpenIcon />
-          Open an existing project
+          {t("Open an existing project")}{" "}
         </Button>
       </div>
       <WelcomeHints />
       <p className="mt-7 text-center text-2xs text-muted-foreground">
-        Needs Claude Code, Codex, GitHub Copilot or Grok Build, already signed
-        in.
+        {t(
+          "Needs Claude Code, Codex, GitHub Copilot or Grok Build, already signed in."
+        )}{" "}
       </p>
     </div>
   );
@@ -104,16 +110,16 @@ function WelcomeHints() {
   );
   return (
     <section
-      aria-label="Quick tips"
+      aria-label={t("Quick tips")}
       className="mt-8 flex min-h-30 w-full max-w-[480px] flex-col gap-2 rounded-xl bg-field px-4 py-3"
     >
       <div className="flex h-7 items-center gap-2">
-        <span className="text-2xs text-muted-foreground">Quick tip</span>
-        <fieldset aria-label="Choose a tip" className="flex items-center">
+        <span className="text-2xs text-muted-foreground">{t("Quick tip")}</span>
+        <fieldset aria-label={t("Choose a tip")} className="flex items-center">
           {HINTS.map((item, i) => (
             <button
               aria-current={i === index ? "true" : undefined}
-              aria-label={`Tip ${i + 1}: ${item.title}`}
+              aria-label={t("Tip {0}: {1}", i + 1, item.title)}
               className="flex size-6 items-center justify-center rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
               key={item.title}
               onClick={pick}
@@ -131,7 +137,7 @@ function WelcomeHints() {
         </fieldset>
         <div className="ml-auto flex gap-1">
           <Button
-            aria-label="Previous tip"
+            aria-label={t("Previous tip")}
             onClick={previous}
             size="icon-sm"
             variant="secondary"
@@ -139,7 +145,7 @@ function WelcomeHints() {
             <ChevronLeftIcon />
           </Button>
           <Button
-            aria-label="Next tip"
+            aria-label={t("Next tip")}
             onClick={next}
             size="icon-sm"
             variant="secondary"

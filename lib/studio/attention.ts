@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { TurnState } from "@/lib/studio/turns";
 import type { SidecarPhase } from "@/shared/ipc";
 
@@ -57,11 +58,11 @@ export interface AttentionContext {
 export const STUDIO_TITLE = "Remocn Studio";
 
 const BODIES: Readonly<Record<AttentionKind, string>> = {
-  "export-failed": "Export failed.",
-  "export-finished": "Export finished.",
-  "sidecar-down": "The studio's helper stopped.",
-  "turn-ended": "The turn finished.",
-  waiting: "The agent is waiting for your answer.",
+  "export-failed": t("Export failed."),
+  "export-finished": t("Export finished."),
+  "sidecar-down": t("The studio's helper stopped."),
+  "turn-ended": t("The turn finished."),
+  waiting: t("The agent is waiting for your answer."),
 };
 
 export function attentionEvents(

@@ -1,4 +1,5 @@
 import { Effect, Option, Schema } from "effect";
+import { t } from "@/lib/i18n";
 import type { ToolCall } from "./activity";
 
 const Finding = Schema.Struct({
@@ -81,15 +82,15 @@ export function designReview(call: ToolCall): VideoReview | null {
 
 export function reviewStatus(review: VideoReview): string {
   if (review.readiness?.stale) {
-    return "Sources changed · recheck needed";
+    return t("Sources changed · recheck needed");
   }
   if (review.readiness?.coverage?.cancelled) {
-    return "Review interrupted";
+    return t("Review interrupted");
   }
   if (review.readiness?.coverage?.complete === false) {
-    return "Review incomplete";
+    return t("Review incomplete");
   }
   return review.readiness?.coverage?.complete
-    ? "Review completed"
-    : "Sampled review";
+    ? t("Review completed")
+    : t("Sampled review");
 }

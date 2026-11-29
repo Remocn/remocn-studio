@@ -1,4 +1,5 @@
 import { Data, Effect } from "effect";
+import { t } from "@/lib/i18n";
 import type { SoundResult } from "@/shared/ipc";
 import { type PromptAsset, promptAssetOf } from "@/shared/library";
 import { listAssets } from "./library";
@@ -23,8 +24,9 @@ export function prepareSoundUse(result: SoundResult) {
       if (asset === undefined) {
         return Effect.fail(
           new TurnActionError({
-            message:
-              "This sound is no longer in the library. Regenerate it to create a new version.",
+            message: t(
+              "This sound is no longer in the library. Regenerate it to create a new version."
+            ),
           })
         );
       }
@@ -32,8 +34,12 @@ export function prepareSoundUse(result: SoundResult) {
         assets: [promptAssetOf(asset)],
         prompt:
           result.request.kind === "music"
-            ? "Use [Asset #1] as music in this video. Adjust its timing and volume to suit the video."
-            : "Use [Asset #1] as a sound effect in this video. Place it where it fits the scene and adjust its timing and volume to suit the video.",
+            ? t(
+                "Use [Asset #1] as music in this video. Adjust its timing and volume to suit the video."
+              )
+            : t(
+                "Use [Asset #1] as a sound effect in this video. Place it where it fits the scene and adjust its timing and volume to suit the video."
+              ),
       } satisfies TurnAction);
     })
   );
@@ -45,12 +51,23 @@ export function regenerateSoundPrompt({ asset, request }: SoundResult): string {
       ? asset.source.connectionName
       : "ElevenLabs";
   return [
-    `Generate a new version of the ${request.kind === "music" ? "music" : "sound effect"} “${request.name}” using my ${connection} connection (ElevenLabs, ${request.connectionId}).`,
-    `Description: ${request.text}`,
-    `Duration: ${request.durationSeconds === null ? "Automatic" : `${request.durationSeconds} seconds`}`,
-    `Format: ${request.format}`,
+    t(
+      "Generate a new version of the {0} “{1}” using my {2} connection (ElevenLabs, {3}).",
+      request.kind === "music" ? "music" : "sound effect",
+      request.name,
+      connection,
+      request.connectionId
+    ),
+    t("Description: {0}", request.text),
+    t(
+      "Duration: {0}",
+      request.durationSeconds === null
+        ? "Automatic"
+        : `${request.durationSeconds} seconds`
+    ),
+    t("Format: {0}", request.format),
     ...(request.kind === "music"
-      ? [`Instrumental only: ${request.forceInstrumental ? "yes" : "no"}`]
+      ? [t("Instrumental only: {0}", request.forceInstrumental ? "yes" : "no")]
       : []),
   ].join("\n");
 }

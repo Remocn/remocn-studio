@@ -9,6 +9,7 @@ import {
   AttachmentMedia,
 } from "@/components/ui/attachment";
 import { usePreviewImage } from "@/hooks/use-preview-image";
+import { t } from "@/lib/i18n";
 import { ASSET_TYPE_LABELS, type PromptAsset } from "@/shared/library";
 import { AssetTypeIcon } from "./asset-type-icon";
 
@@ -81,7 +82,7 @@ function AssetCard({
       {onRemove ? (
         <AttachmentActions>
           <AttachmentAction
-            aria-label={`Remove ${item.name}`}
+            aria-label={t("Remove {0}", item.name)}
             className="relative after:absolute after:-inset-1"
             onClick={onRemove}
             value={String(index)}

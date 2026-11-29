@@ -29,6 +29,7 @@ import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { useKeepAttachment } from "@/hooks/use-keep-attachment";
 import { type Sidecar, useSidecar } from "@/hooks/use-sidecar";
+import { t, translateMessage } from "@/lib/i18n";
 import { SAVE_SCENE_PROMPT } from "@/lib/studio/library";
 import { modeChoices, runningModeLabel } from "@/lib/studio/models";
 import { VERBATIM_INPUT } from "@/lib/studio/text-input";
@@ -67,12 +68,12 @@ const COLLAPSE = {
 } as const;
 
 const EFFORTS = [
-  { label: "Default", value: DEFAULT },
-  { label: "Low", value: "low" },
-  { label: "Medium", value: "medium" },
-  { label: "High", value: "high" },
-  { label: "Extra high", value: "xhigh" },
-  { label: "Max", value: "max" },
+  { label: t("Default"), value: DEFAULT },
+  { label: t("Low"), value: "low" },
+  { label: t("Medium"), value: "medium" },
+  { label: t("High"), value: "high" },
+  { label: t("Extra high"), value: "xhigh" },
+  { label: t("Max"), value: "max" },
 ];
 
 function ComposerBlock({
@@ -204,7 +205,7 @@ function ComposerBlock({
 
             <textarea
               {...VERBATIM_INPUT}
-              aria-label="Message"
+              aria-label={t("Message")}
               className="field-sizing-content relative max-h-64 w-full rounded-none border-0 bg-transparent px-3 py-[calc(--spacing(3)-1px)] text-base text-transparent caret-foreground shadow-none outline-none [scrollbar-gutter:stable] selection:bg-primary/30 placeholder:text-muted-foreground/72 sm:text-sm dark:placeholder:text-muted-foreground"
               data-slot="textarea"
               disabled={isLocked}
@@ -216,8 +217,8 @@ function ComposerBlock({
               onSelect={composer.onSelect}
               placeholder={
                 isWaiting
-                  ? "Answer the approval request to continue…"
-                  : "Describe the scene you want to build…"
+                  ? t("Answer the approval request to continue…")
+                  : t("Describe the scene you want to build…")
               }
               ref={composer.caret.ref}
               rows={1}
@@ -231,7 +232,7 @@ function ComposerBlock({
                 <DropdownMenuTrigger
                   render={
                     <Button
-                      aria-label="Add to this message"
+                      aria-label={t("Add to this message")}
                       className="relative after:absolute after:-inset-1"
                       disabled={isLocked}
                       size="icon-sm"
@@ -245,15 +246,15 @@ function ComposerBlock({
                   <DropdownMenuGroup>
                     <DropdownMenuItem onClick={composer.add}>
                       <ImagePlusIcon />
-                      Add image
+                      {t("Add image")}{" "}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={composer.addMedia}>
                       <FilmIcon />
-                      Add video or audio
+                      {t("Add video or audio")}{" "}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={onSaveScene}>
                       <LibraryBigIcon />
-                      Save the last animation to the library
+                      {t("Save the last animation to the library")}{" "}
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
@@ -270,7 +271,7 @@ function ComposerBlock({
                     items={modes.items}
                     label={runningModeLabel(modes.running)}
                     onChange={onModeChange}
-                    title="Mode"
+                    title={t("Mode")}
                     value={mode}
                   />
                 ) : null}
@@ -291,7 +292,7 @@ function ComposerBlock({
                     items={EFFORTS}
                     label={labelOf(EFFORTS, claudeEffort)}
                     onChange={onEffortChange}
-                    title="Effort"
+                    title={t("Effort")}
                     value={claudeEffort}
                   />
                 ) : null}
@@ -300,21 +301,21 @@ function ComposerBlock({
                   <>
                     {composer.canSubmit ? (
                       <Button
-                        aria-label="Queue"
+                        aria-label={t("Queue")}
                         className="gap-1"
                         disabled={cannotSend}
                         onClick={composer.submit}
                         size="sm"
-                        title={held ?? "Queue this message"}
+                        title={held ?? t("Queue this message")}
                         variant="outline"
                       >
                         <ListPlusIcon />
-                        <span className={COLLAPSE.early}>Queue</span>
+                        <span className={COLLAPSE.early}>{t("Queue")}</span>
                       </Button>
                     ) : null}
                     <Button onClick={onStop} size="icon-sm" variant="outline">
                       <SquareIcon />
-                      <span className="sr-only">Stop</span>
+                      <span className="sr-only">{t("Stop")}</span>
                     </Button>
                   </>
                 ) : (
@@ -326,7 +327,7 @@ function ComposerBlock({
                     variant="default"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t("Send")}</span>
                   </Button>
                 )}
               </div>
@@ -339,7 +340,7 @@ function ComposerBlock({
           role="status"
         >
           <ComposerStatus
-            error={composer.attachments.error}
+            error={translateMessage(composer.attachments.error)}
             isOver={drops.composer.isOver}
             sidecar={sidecar}
           />
@@ -418,7 +419,7 @@ interface ChipItem {
 
 function labelOf(items: readonly ChipItem[], value: string | null): string {
   const found = items.find((item) => item.value === (value ?? DEFAULT));
-  return found?.label ?? value ?? "Default";
+  return found?.label ?? value ?? t("Default");
 }
 
 function ComposerStatus({
@@ -432,25 +433,27 @@ function ComposerStatus({
 }) {
   if (isOver) {
     return (
-      <span className="text-foreground">Drop to attach to this message</span>
+      <span className="text-foreground">
+        {t("Drop to attach to this message")}
+      </span>
     );
   }
 
   if (error !== null) {
-    return <span className="text-destructive">{error}</span>;
+    return <span className="text-destructive">{translateMessage(error)}</span>;
   }
 
   if (sidecar.phase === "down") {
     return (
       <span className="flex items-center gap-1 text-destructive">
-        The studio's helper is not running.
+        {t("The studio's helper is not running.")}{" "}
         <Button
           className="relative h-auto p-0 text-destructive text-xs after:absolute after:-inset-2"
           onClick={sidecar.restart}
           size="xs"
           variant="link"
         >
-          Restart it
+          {t("Restart it")}{" "}
         </Button>
       </span>
     );
@@ -460,7 +463,7 @@ function ComposerStatus({
     return (
       <span className="flex items-center gap-2">
         <Spinner className="size-3" />
-        Starting the studio's helper…
+        {t("Starting the studio's helper…")}{" "}
       </span>
     );
   }

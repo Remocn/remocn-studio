@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useDialCommit } from "@/hooks/use-dial-commit";
 import type { ManagedObjects } from "@/hooks/use-managed-objects";
 import type { PropGroups } from "@/hooks/use-prop-groups";
+import { t } from "@/lib/i18n";
 import {
   BEZIER_PRESETS,
   bezierOfValue,
@@ -73,8 +74,9 @@ export function ManagedFields({
     <div className="managed-properties flex flex-col pb-2">
       {visible.length === 0 ? (
         <p className="px-4 py-3 text-muted-foreground text-xs">
-          No {tab === "animation" ? "animation" : "appearance"} controls for
-          this element.
+          {tab === "animation"
+            ? t("No animation controls for this element.")
+            : t("No appearance controls for this element.")}
         </p>
       ) : null}
       {[...grouped].map(([group, fields]) => {
@@ -210,14 +212,14 @@ function FieldSection({
     <div className="flex flex-col gap-1.5">
       {rows(primary)}
       {typography.length > 0 ? (
-        <PropertyDisclosure label="Text spacing">
+        <PropertyDisclosure label={t("Text spacing")}>
           {rows(typography)}
         </PropertyDisclosure>
       ) : null}
       {physics.length > 0 && spring?.value !== false ? (
         <PropertyDisclosure
           defaultOpen={spring?.value === true}
-          label="Spring settings"
+          label={t("Spring settings")}
         >
           {rows(physics)}
         </PropertyDisclosure>
@@ -249,7 +251,7 @@ function ManagedControl({
   const unavailable =
     reason ??
     (frameUnit && !(fps !== undefined && fps > 0)
-      ? "Timing is available when the preview is ready."
+      ? t("Timing is available when the preview is ready.")
       : null);
   const toStored = useCallback(
     (value: number) => {
@@ -500,12 +502,12 @@ function ManagedEasing({
         onChange={editCurve}
       />
       <SelectControl
-        label="Preset"
+        label={t("Preset")}
         onChange={choosePreset}
         options={BEZIER_PRESETS.map((preset) => preset.label)}
-        value={matchPresetLabel(curve) ?? "Custom"}
+        value={matchPresetLabel(curve) ?? t("Custom")}
       />
-      <PropertyDisclosure label="Curve coordinates">
+      <PropertyDisclosure label={t("Curve coordinates")}>
         <div className="grid grid-cols-2 gap-2">
           {BEZIER_AXES.map((axis, index) => (
             <EasingAxis

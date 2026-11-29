@@ -1,6 +1,7 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { ShellError } from "@/lib/studio/shell";
 import {
   cancelSidecarRequest,
@@ -102,7 +103,11 @@ export const openNodeDownload: Effect.Effect<void, ShellError> =
   Effect.tryPromise({
     catch: (cause) =>
       new ShellError({
-        message: `The Node.js download page did not open (${errorMessage(cause)}). Its address is ${NODE_DOWNLOAD_URL}`,
+        message: t(
+          "The Node.js download page did not open ({0}). Its address is {1}",
+          errorMessage(cause),
+          NODE_DOWNLOAD_URL
+        ),
       }),
     try: () => openUrl(NODE_DOWNLOAD_URL),
   });
@@ -113,21 +118,24 @@ export function compositionRow(
 ): EnvironmentCheck {
   if (pick === null) {
     return {
-      detail: "Counted once the preview has compiled the project.",
+      detail: t("Counted once the preview has compiled the project."),
       fix: null,
       id: "compositions",
       state: "pending",
-      title: "Videos",
+      title: t("Videos"),
     };
   }
 
   if (pick.total === 0 || pick.compositionId === null) {
     return {
-      detail: `The project compiled, but it registers no videos yet. Ask ${agent} to add one.`,
+      detail: t(
+        "The project compiled, but it registers no videos yet. Ask {0} to add one.",
+        agent
+      ),
       fix: null,
       id: "compositions",
       state: "failed",
-      title: "No videos are registered",
+      title: t("No videos are registered"),
     };
   }
 
@@ -136,20 +144,28 @@ export function compositionRow(
   // "No composition called Main" is the normal case here, not a warning.
   if (pick.reason === "missing") {
     return {
-      detail: `Nothing in this project renders ${pick.compositionId}. Its Root.tsx has to register it — ask ${agent} to, or open a video the project does render.`,
+      detail: t(
+        "Nothing in this project renders {0}. Its Root.tsx has to register it — ask {1} to, or open a video the project does render.",
+        pick.compositionId,
+        agent
+      ),
       fix: null,
       id: "compositions",
       state: "failed",
-      title: `${pick.compositionId} is not in the code`,
+      title: t("{0} is not in the code", pick.compositionId),
     };
   }
 
   return {
-    detail: `${pick.total} registered, and ${pick.compositionId} is playing.`,
+    detail: t(
+      "{0} registered, and {1} is playing.",
+      pick.total,
+      pick.compositionId
+    ),
     fix: null,
     id: "compositions",
     state: "ok",
-    title: "Videos are registered",
+    title: t("Videos are registered"),
   };
 }
 
@@ -175,8 +191,8 @@ export function unresolved(
 
 export function troubleHeading(troubles: readonly EnvironmentCheck[]): string {
   return troubles.every((check) => check.state === "warn")
-    ? "This project has one thing worth fixing"
-    : "This project is not ready to run";
+    ? t("This project has one thing worth fixing")
+    : t("This project is not ready to run");
 }
 
 // Only the session's own provider being logged out locks the composer: the

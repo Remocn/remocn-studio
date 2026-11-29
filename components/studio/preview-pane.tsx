@@ -17,6 +17,7 @@ import {
 import { usePresence } from "@/hooks/use-presence";
 import type { Snapshot } from "@/hooks/use-snapshot";
 import type { Tools } from "@/hooks/use-tools";
+import { t } from "@/lib/i18n";
 import { exportLabel } from "@/lib/studio/export";
 import { fileManagerName } from "@/lib/studio/platform";
 import { cn } from "@/lib/utils";
@@ -45,7 +46,7 @@ export function PreviewPane() {
         render={
           <Button
             aria-expanded={isChatPeeking}
-            aria-label="Show the chat"
+            aria-label={t("Show the chat")}
             className="shrink-0 text-muted-foreground"
             onClick={toggleChat}
             size="icon-sm"
@@ -55,7 +56,7 @@ export function PreviewPane() {
       >
         <MessageSquareIcon />
       </TooltipTrigger>
-      <TooltipContent side="bottom">Show the chat</TooltipContent>
+      <TooltipContent side="bottom">{t("Show the chat")}</TooltipContent>
     </Tooltip>
   );
 
@@ -81,7 +82,7 @@ export function PreviewPane() {
             variant="ghost"
           >
             <ArrowLeftIcon data-icon="inline-start" />
-            Preview
+            {t("Preview")}{" "}
           </Button>
           {actions}
         </PaneHeader>
@@ -151,7 +152,7 @@ function StatusSlot({
           <FailureText
             align="center"
             className="text-center text-destructive text-xs [overflow-wrap:anywhere]"
-            fallback="The preview could not do that."
+            fallback={t("The preview could not do that.")}
             role="alert"
             text={trouble.shown}
           />
@@ -225,16 +226,16 @@ function ExportedRow({
       data-leaving={isLeaving ? "" : undefined}
       role="status"
     >
-      <span className="text-muted-foreground">Exported</span>
+      <span className="text-muted-foreground">{t("Exported")}</span>
       <span className="min-w-0 truncate font-mono">
         {exportLabel(exported, projectPath)}
       </span>
       <Button onClick={exporting.reveal} size="xs" variant="ghost">
         <FolderOpenIcon data-icon="inline-start" />
-        Show in {fileManagerName()}
+        {t("Show in")} {fileManagerName()}
       </Button>
       <Button
-        aria-label="Dismiss"
+        aria-label={t("Dismiss")}
         className="text-muted-foreground"
         onClick={exporting.dismiss}
         size="icon-xs"
@@ -264,7 +265,7 @@ function ExportFailedRow({
         <FailureText
           align="center"
           className="text-center text-destructive text-xs [overflow-wrap:anywhere]"
-          fallback="The export stopped because something went wrong."
+          fallback={t("The export stopped because something went wrong.")}
           role="alert"
           text={message}
         />
@@ -273,11 +274,11 @@ function ExportFailedRow({
         {exporting.canRetry ? (
           <Button onClick={exporting.retry} size="xs" variant="outline">
             <RotateCwIcon data-icon="inline-start" />
-            Try again
+            {t("Try again")}{" "}
           </Button>
         ) : null}
         <Button onClick={exporting.dismiss} size="xs" variant="ghost">
-          Dismiss
+          {t("Dismiss")}{" "}
         </Button>
       </div>
     </div>
@@ -320,10 +321,10 @@ function QuietHint({
 
 function canvasHint(editingText: boolean, selecting: boolean) {
   if (editingText) {
-    return "Click outside to save · Esc to cancel";
+    return t("Click outside to save · Esc to cancel");
   }
   if (selecting) {
-    return "Double-click text to edit · Esc to clear selection";
+    return t("Double-click text to edit · Esc to clear selection");
   }
-  return "Click to select · Double-click text to edit";
+  return t("Click to select · Double-click text to edit");
 }

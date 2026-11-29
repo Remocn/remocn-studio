@@ -14,6 +14,7 @@ import {
   SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
 import { type AssetSearch, useAssetSearch } from "@/hooks/use-asset-search";
+import { t, translateMessage } from "@/lib/i18n";
 import { componentGroups, filterAssets } from "@/lib/studio/pane-view";
 import { cn } from "@/lib/utils";
 import type { Asset } from "@/shared/library";
@@ -81,7 +82,7 @@ export function ComponentsPane({
     >
       <ComponentsBody
         bundled={bundled}
-        error={error}
+        error={translateMessage(error)}
         isEmpty={isEmpty}
         isLoading={isLoading}
         onPick={onPick}
@@ -122,18 +123,18 @@ function ComponentsBody({
       <Empty className="px-4 py-8">
         <EmptyHeader>
           <EmptyTitle className="text-balance">
-            The library is unavailable
+            {t("The library is unavailable")}{" "}
           </EmptyTitle>
           <EmptyDescription>
             <FailureText
               align="center"
-              fallback="Something went wrong while reading the library."
-              text={error}
+              fallback={t("Something went wrong while reading the library.")}
+              text={translateMessage(error)}
             />
           </EmptyDescription>
         </EmptyHeader>
         <Button onClick={onRetry} size="sm" variant="outline">
-          Try again
+          {t("Try again")}{" "}
         </Button>
       </Empty>
     );
@@ -155,10 +156,13 @@ function ComponentsBody({
     return (
       <Empty className="border-none px-4 py-8">
         <EmptyHeader>
-          <EmptyTitle className="text-base">No components yet</EmptyTitle>
+          <EmptyTitle className="text-base">
+            {t("No components yet")}
+          </EmptyTitle>
           <EmptyDescription className="text-pretty">
-            Ask the agent to save an animation or a scene you like, and it will
-            land here, ready to drop into any other video.
+            {t(
+              "Ask the agent to save an animation or a scene you like, and it will land here, ready to drop into any other video."
+            )}{" "}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

@@ -18,6 +18,7 @@ import { InputGroup } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Exporting } from "@/hooks/use-export";
+import { t } from "@/lib/i18n";
 import { VERBATIM_INPUT } from "@/lib/studio/text-input";
 import { cn } from "@/lib/utils";
 import {
@@ -56,13 +57,13 @@ export function ExportDialog({
       >
         <DialogHeader className="shrink-0 gap-1 px-5 pt-5 pr-14 pb-3">
           <DialogTitle className="text-balance font-semibold text-xl/7">
-            Export video
+            {t("Export video")}{" "}
           </DialogTitle>
           <DialogDescription
             className="truncate"
             title={composition ?? undefined}
           >
-            {composition ?? "Choose how to save your video."}
+            {composition ?? t("Choose how to save your video.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -72,7 +73,7 @@ export function ExportDialog({
         >
           <section aria-labelledby="export-preset-label" className="grid gap-2">
             <h3 className="font-medium text-sm" id="export-preset-label">
-              Preset
+              {t("Preset")}{" "}
             </h3>
             <PresetChoice
               onChange={exporting.choosePreset}
@@ -80,14 +81,16 @@ export function ExportDialog({
             />
             <p className="text-pretty text-muted-foreground text-xs">
               {settings.preset === "shorts"
-                ? "For Shorts, Reels and TikTok. Your video keeps its original shape."
-                : "Presets keep your video’s original shape."}
+                ? t(
+                    "For Shorts, Reels and TikTok. Your video keeps its original shape."
+                  )
+                : t("Presets keep your video’s original shape.")}
             </p>
           </section>
 
-          <section aria-label="Video settings" className="grid gap-3">
+          <section aria-label={t("Video settings")} className="grid gap-3">
             <Setting
-              label="Format"
+              label={t("Format")}
               name="export-format"
               onChange={exporting.chooseFormat}
               options={EXPORT_FORMATS.map((format) => ({
@@ -98,11 +101,11 @@ export function ExportDialog({
             />
 
             <Setting
-              label="Resolution"
+              label={t("Resolution")}
               name="export-resolution"
               onChange={exporting.chooseResolution}
               options={EXPORT_RESOLUTIONS.map((resolution) => ({
-                label: RESOLUTION_LABELS[resolution],
+                label: t(RESOLUTION_LABELS[resolution]),
                 value: resolution,
               }))}
               value={settings.resolution}
@@ -110,11 +113,11 @@ export function ExportDialog({
 
             {spec.quality === null ? null : (
               <Setting
-                label="Quality"
+                label={t("Quality")}
                 name="export-quality"
                 onChange={exporting.chooseQuality}
                 options={EXPORT_QUALITIES.map((quality) => ({
-                  label: QUALITY_LABELS[quality],
+                  label: t(QUALITY_LABELS[quality]),
                   value: quality,
                 }))}
                 value={settings.quality}
@@ -127,7 +130,7 @@ export function ExportDialog({
             className="grid min-w-0 gap-2"
           >
             <h3 className="font-medium text-sm" id="export-destination-label">
-              Save to
+              {t("Save to")}{" "}
             </h3>
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               <div className="grid min-w-0 gap-1.5">
@@ -135,7 +138,7 @@ export function ExportDialog({
                   className="font-normal text-muted-foreground text-xs"
                   htmlFor={NAME_FIELD}
                 >
-                  File name
+                  {t("File name")}{" "}
                 </Label>
                 <InputGroup>
                   <FileNameInput
@@ -151,7 +154,7 @@ export function ExportDialog({
                   id="export-folder-label"
                   render={<span />}
                 >
-                  Folder
+                  {t("Folder")}{" "}
                 </Label>
                 <Button
                   aria-labelledby="export-folder-label export-folder-path"
@@ -175,8 +178,9 @@ export function ExportDialog({
             </div>
             {exporting.willReplace ? (
               <p className="text-pretty text-muted-foreground text-xs">
-                A file with this name is already in this folder. It is replaced
-                once the render finishes.
+                {t(
+                  "A file with this name is already in this folder. It is replaced once the render finishes."
+                )}{" "}
               </p>
             ) : null}
           </section>
@@ -201,7 +205,7 @@ export function ExportDialog({
           <Summary exporting={exporting} />
           <div className="flex shrink-0 justify-end gap-2">
             <Button onClick={exporting.close} size="sm" variant="outline">
-              Cancel
+              {t("Cancel")}{" "}
             </Button>
             <Button
               aria-disabled={review.problems.length > 0}
@@ -210,7 +214,7 @@ export function ExportDialog({
               size="sm"
               variant="key-action"
             >
-              Export
+              {t("Export")}{" "}
             </Button>
           </div>
         </DialogFooter>
@@ -289,7 +293,7 @@ function Summary({ exporting }: { readonly exporting: Exporting }) {
 }
 
 function presetLabel(preset: ExportPreset): string {
-  return preset === "custom" ? "Custom" : PRESET_SPECS[preset].label;
+  return preset === "custom" ? t("Custom") : t(PRESET_SPECS[preset].label);
 }
 
 function PresetChoice({
@@ -313,7 +317,7 @@ function PresetChoice({
           </span>
           {preset === "shorts" ? (
             <>
-              <span aria-hidden="true">Short video</span>
+              <span aria-hidden="true">{t("Short video")}</span>
               <span className="sr-only">{presetLabel(preset)}</span>
             </>
           ) : (

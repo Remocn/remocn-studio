@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCopyCommand } from "@/hooks/use-copy-command";
 import { useTerminal } from "@/hooks/use-terminal";
+import { t, translateMessage } from "@/lib/i18n";
 import { terminalOpenHint, terminalPasteHint } from "@/lib/studio/platform";
 import {
   type SetupStage,
@@ -39,35 +40,40 @@ export function ProviderSteps({
   const terminal = useTerminal();
 
   return (
-    <ol aria-label={`Set up ${setup.cli}`} className="mt-1 flex flex-col gap-2">
+    <ol
+      aria-label={t("Set up {0}", setup.cli)}
+      className="mt-1 flex flex-col gap-2"
+    >
       <Step
-        detail={setup.note}
+        detail={setup.note === null ? null : t(setup.note)}
         stage="install"
         state={stages.install}
         step={setup.install}
-        title={`Install ${setup.cli}`}
+        title={t("Install {0}", setup.cli)}
       >
         <StepActions copy={copy} step={setup.install} terminal={terminal} />
       </Step>
       <Step
-        detail="A browser window opens to sign in. Use the account whose subscription you pay for."
+        detail={t(
+          "A browser window opens to sign in. Use the account whose subscription you pay for."
+        )}
         stage="signin"
         state={stages.signin}
         step={setup.signin}
-        title="Sign in"
+        title={t("Sign in")}
       >
         <StepActions copy={copy} step={setup.signin} terminal={terminal} />
       </Step>
       <Step
-        detail="The studio checks again on its own when you return to it."
+        detail={t("The studio checks again on its own when you return to it.")}
         stage="return"
         state={stages.return}
         step={null}
-        title="Come back here"
+        title={t("Come back here")}
       />
       {terminal.error === null ? null : (
         <li className="text-destructive text-xs" role="alert">
-          {terminal.error}
+          {translateMessage(terminal.error)}
         </li>
       )}
     </ol>
@@ -119,7 +125,7 @@ function StageMark({ state }: { state: StageState }) {
   if (state === "done") {
     return (
       <CheckIcon
-        aria-label="Done"
+        aria-label={t("Done")}
         className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
       />
     );
@@ -163,7 +169,7 @@ function StepActions({
         variant="outline"
       >
         <TerminalIcon data-icon="inline-start" />
-        {isOpened ? terminalPasteHint() : "Open in Terminal"}
+        {isOpened ? terminalPasteHint() : t("Open in Terminal")}
       </Button>
       <Button
         onClick={copy.onCopy}
@@ -176,12 +182,12 @@ function StepActions({
         ) : (
           <CopyIcon data-icon="inline-start" />
         )}
-        {copy.copied === step.command ? "Copied" : "Copy"}
+        {copy.copied === step.command ? t("Copied") : t("Copy")}
       </Button>
       {step.url === null ? null : (
         <Button onClick={onRead} size="xs" value={step.url} variant="ghost">
           <ExternalLinkIcon data-icon="inline-start" />
-          Instructions
+          {t("Instructions")}{" "}
         </Button>
       )}
     </div>

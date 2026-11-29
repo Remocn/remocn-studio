@@ -20,6 +20,7 @@ import {
   SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
 import { useAssetSearch } from "@/hooks/use-asset-search";
+import { t, translateMessage } from "@/lib/i18n";
 import { fileManagerName } from "@/lib/studio/platform";
 import { cn } from "@/lib/utils";
 import type { Asset } from "@/shared/library";
@@ -54,9 +55,9 @@ export function AssetSearchField({
           />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label="Search by name"
+          aria-label={t("Search by name")}
           onChange={onChange}
-          placeholder="Search…"
+          placeholder={t("Search…")}
           type="search"
           value={value}
         />
@@ -68,7 +69,8 @@ export function AssetSearchField({
 export function NothingFound({ query }: { query: string }) {
   return (
     <p className="break-words px-2 py-4 text-muted-foreground text-sm">
-      Nothing here is called “{query.trim()}”.
+      {t("Nothing here is called “")}
+      {query.trim()}”.
     </p>
   );
 }
@@ -111,7 +113,7 @@ export function AssetsPane({
       >
         <AssetsBody
           assets={search.found}
-          error={error}
+          error={translateMessage(error)}
           isEmpty={assets.length === 0}
           isLoading={isLoading}
           onPick={onPick}
@@ -123,7 +125,7 @@ export function AssetsPane({
 
       {isOver ? (
         <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-foreground text-xs">
-          Drop to add to the library
+          {t("Drop to add to the library")}{" "}
         </p>
       ) : null}
     </div>
@@ -154,18 +156,18 @@ function AssetsBody({
       <Empty className="px-4 py-8">
         <EmptyHeader>
           <EmptyTitle className="text-balance">
-            The library is unavailable
+            {t("The library is unavailable")}{" "}
           </EmptyTitle>
           <EmptyDescription>
             <FailureText
               align="center"
-              fallback="Something went wrong while reading the library."
-              text={error}
+              fallback={t("Something went wrong while reading the library.")}
+              text={translateMessage(error)}
             />
           </EmptyDescription>
         </EmptyHeader>
         <Button onClick={onRetry} size="sm" variant="outline">
-          Try again
+          {t("Try again")}{" "}
         </Button>
       </Empty>
     );
@@ -187,11 +189,14 @@ function AssetsBody({
     return (
       <Empty className="border-none px-4 py-8">
         <EmptyHeader>
-          <EmptyTitle className="text-base">Nothing saved yet</EmptyTitle>
+          <EmptyTitle className="text-base">
+            {t("Nothing saved yet")}
+          </EmptyTitle>
           <EmptyDescription className="text-pretty">
-            Drag pictures, video or sound here from {fileManagerName()}, or ask
-            the agent to put an animation you like into the library. Everything
-            here can be dropped into any other video.
+            {t("Drag pictures, video or sound here from")} {fileManagerName()}
+            {t(
+              ", or ask the agent to put an animation you like into the library. Everything here can be dropped into any other video."
+            )}{" "}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

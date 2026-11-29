@@ -3,6 +3,7 @@
 import { type MouseEvent, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { useAssetSearch } from "@/hooks/use-asset-search";
+import { t, translateMessage } from "@/lib/i18n";
 import { captionAssets } from "@/lib/studio/pane-view";
 import type { Asset } from "@/shared/library";
 import { AssetGrid } from "./asset-grid";
@@ -37,15 +38,15 @@ export function CaptionsPane({
     >
       {error ? (
         <div className="grid gap-2 px-1 text-xs">
-          <p role="alert">{error}</p>
+          <p role="alert">{translateMessage(error)}</p>
           <Button onClick={onRetry} size="sm" variant="outline">
-            Try again
+            {t("Try again")}{" "}
           </Button>
         </div>
       ) : null}
       {isLoading ? (
         <p className="px-1 text-muted-foreground text-xs" role="status">
-          Loading captions…
+          {t("Loading captions…")}{" "}
         </p>
       ) : null}
       {unavailable ? (
@@ -55,13 +56,15 @@ export function CaptionsPane({
       ) : null}
       {error || isLoading ? null : (
         <fieldset
-          aria-label="Choose a caption style"
+          aria-label={t("Choose a caption style")}
           className="min-w-0 border-0 p-0 disabled:opacity-60"
           disabled={unavailable !== null}
         >
           {captions.length === 0 ? (
             <p className="px-1 text-muted-foreground text-xs">
-              Caption styles are unavailable. Try loading the catalogue again.
+              {t(
+                "Caption styles are unavailable. Try loading the catalogue again."
+              )}{" "}
             </p>
           ) : null}
           {captions.length > 0 && search.found.length === 0 ? (
@@ -74,7 +77,7 @@ export function CaptionsPane({
       )}
       {!(error || isLoading) && captions.length === 0 ? (
         <Button onClick={onRetry} size="sm" variant="outline">
-          Reload captions
+          {t("Reload captions")}{" "}
         </Button>
       ) : null}
     </PaneScreen>

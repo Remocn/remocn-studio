@@ -7,6 +7,7 @@ import {
   type Icon,
 } from "@/components/icons";
 import { DotmSquare1 } from "@/components/ui/dotm-square-1";
+import { t } from "@/lib/i18n";
 import type { TaskGlyph } from "@/lib/studio/tasks";
 import { cn } from "@/lib/utils";
 
@@ -21,10 +22,10 @@ const STATES: Record<Exclude<TaskGlyph, "finished" | "in_progress">, string> = {
 };
 
 const LABELS: Record<TaskGlyph, string> = {
-  completed: "Completed",
-  finished: "All done",
-  in_progress: "In progress",
-  pending: "Pending",
+  completed: t("Completed"),
+  finished: t("All done"),
+  in_progress: t("In progress"),
+  pending: t("Pending"),
 };
 
 export function TaskStatusIcon({

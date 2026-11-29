@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { toastManager } from "@/components/ui/toast";
+import { t } from "@/lib/i18n";
 
 export function useSaveErrorToast(saveError: boolean, retry: () => void): void {
   const latest = useRef(retry);
@@ -16,12 +17,12 @@ export function useSaveErrorToast(saveError: boolean, retry: () => void): void {
     }
     const id = toastManager.add({
       actionProps: {
-        children: "Try again",
+        children: t("Try again"),
         onClick: () => latest.current(),
       },
-      description: "The overview may come back next time.",
+      description: t("The overview may come back next time."),
       timeout: 0,
-      title: "Your place in the overview couldn’t be saved",
+      title: t("Your place in the overview couldn’t be saved"),
       type: "error",
     });
     return () => {

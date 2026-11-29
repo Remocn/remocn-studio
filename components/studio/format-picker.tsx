@@ -3,6 +3,7 @@
 import { CheckIcon } from "@/components/icons";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { t } from "@/lib/i18n";
 import { VIDEO_FORMATS, type VideoFormat } from "@/lib/studio/formats";
 import { cn } from "@/lib/utils";
 import { PlatformLogo } from "./platform-logo";
@@ -21,7 +22,7 @@ export function FormatPicker({
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <span className="font-medium text-sm" id={id}>
-        Aspect ratio
+        {t("Aspect ratio")}{" "}
       </span>
       <RadioGroup
         aria-labelledby={id}

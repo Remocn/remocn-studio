@@ -4,6 +4,7 @@ import { Effect, Exit } from "effect";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useFolderPicker } from "@/hooks/use-folder-picker";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { listProjects, openProject } from "@/lib/studio/projects";
 import {
   forgetProjectFolder,
@@ -11,7 +12,7 @@ import {
 } from "@/lib/studio/settings";
 import type { Project } from "@/shared/ipc";
 
-const PICKER_TITLE = "Open Remotion project";
+const PICKER_TITLE = t("Open Remotion project");
 
 export interface StudioProjects {
   activeProject: Project | null;

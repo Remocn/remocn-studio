@@ -1,3 +1,4 @@
+import { t, translateMessage } from "@/lib/i18n";
 import { currentPlatform, type Platform } from "@/lib/studio/platform";
 
 export interface WordedFailure {
@@ -24,20 +25,20 @@ interface Known {
 const KNOWN: readonly Known[] = [
   {
     pattern: /\bENOENT\b|no such file or directory/i,
-    sentence: "A file it needed could not be found.",
+    sentence: t("A file it needed could not be found."),
   },
   {
-    offMac: "The system did not allow the studio to use a file there.",
+    offMac: t("The system did not allow the studio to use a file there."),
     pattern: /\bE(?:ACCES|PERM)\b|permission denied|operation not permitted/i,
-    sentence: "macOS did not allow the studio to use a file there.",
+    sentence: t("macOS did not allow the studio to use a file there."),
   },
   {
     pattern: /\bENOSPC\b|no space left on device/i,
-    sentence: "The disk is full.",
+    sentence: t("The disk is full."),
   },
   {
     pattern: /\bE(?:NOTFOUND|CONNREFUSED|CONNRESET|AI_AGAIN)\b|fetch failed/i,
-    sentence: "The network could not be reached.",
+    sentence: t("The network could not be reached."),
   },
 ];
 
@@ -54,10 +55,12 @@ function isSentence(line: string): boolean {
   return (
     line.length > 0 &&
     line.length <= LONGEST_SENTENCE &&
-    SPACE.test(line) &&
+    (SPACE.test(line) || HAN.test(line)) &&
     !STRUCTURED.test(line)
   );
 }
+
+const HAN = /\p{Script=Han}/u;
 
 export function wordFailure(
   raw: string | null | undefined,
@@ -81,5 +84,8 @@ export function wordFailure(
   }
 
   const tail = rest.join("\n").trim();
-  return { details: tail.length === 0 ? null : text, sentence: first };
+  return {
+    details: tail.length === 0 ? null : text,
+    sentence: translateMessage(first),
+  };
 }

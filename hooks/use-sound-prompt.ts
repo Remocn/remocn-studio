@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { t } from "@/lib/i18n";
 import { readConnections } from "@/lib/studio/integrations";
 import { hasCapability } from "@/shared/integrations";
 import { useAsyncAction } from "./use-async-action";
@@ -56,8 +57,8 @@ export function useSoundPrompt(
       ) {
         current.composer.write(
           kind === "music"
-            ? "Generate instrumental music:"
-            : "Generate a sound effect:"
+            ? t("Generate instrumental music:")
+            : t("Generate a sound effect:")
         );
         return;
       }

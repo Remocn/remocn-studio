@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/popover";
 import { Spinner } from "@/components/ui/spinner";
 import type { Exporting } from "@/hooks/use-export";
+import { t } from "@/lib/i18n";
 import { ExportDialog } from "./export-dialog";
 
 export function ExportButton({
@@ -34,12 +35,12 @@ export function ExportButton({
           size="sm"
           title={
             exporting.unavailable ??
-            "Pick a format and a place to save, then render"
+            t("Pick a format and a place to save, then render")
           }
           variant="key-action"
         >
           <DownloadIcon data-icon="inline-start" />
-          Export
+          {t("Export")}{" "}
         </Button>
         {renderDialog ? (
           <ExportDialog composition={composition} exporting={exporting} />
@@ -50,7 +51,7 @@ export function ExportButton({
 
   return (
     <fieldset
-      aria-label="Export"
+      aria-label={t("Export")}
       className="relative m-0 flex h-7 min-w-36 items-center overflow-hidden rounded-lg bg-control p-0 text-xs"
     >
       {brief.percent === null ? null : (
@@ -77,7 +78,7 @@ export function ExportButton({
         <PopoverTrigger
           render={
             <Button
-              aria-label="Cancel the export"
+              aria-label={t("Cancel the export")}
               className="relative shrink-0"
               size="icon-xs"
               variant="ghost"
@@ -87,9 +88,13 @@ export function ExportButton({
           <XIcon />
         </PopoverTrigger>
         <PopoverContent align="end" className="w-64">
-          <PopoverTitle className="text-sm">Stop the export?</PopoverTitle>
+          <PopoverTitle className="text-sm">
+            {t("Stop the export?")}
+          </PopoverTitle>
           <PopoverDescription className="text-xs">
-            What has rendered so far is thrown away and no file is written.
+            {t(
+              "What has rendered so far is thrown away and no file is written."
+            )}{" "}
           </PopoverDescription>
           <div className="mt-3 flex justify-end gap-2">
             <Button
@@ -97,14 +102,14 @@ export function ExportButton({
               size="xs"
               variant="outline"
             >
-              Keep exporting
+              {t("Keep exporting")}{" "}
             </Button>
             <Button
               onClick={exporting.confirmCancel}
               size="xs"
               variant="destructive"
             >
-              Stop
+              {t("Stop")}{" "}
             </Button>
           </div>
         </PopoverContent>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { t } from "@/lib/i18n";
 import type { NativePreviewState } from "@/lib/studio/native-preview";
 import { inspectorHasRoom } from "@/lib/studio/panes";
 import type { PreviewComposition } from "@/lib/studio/preview";
@@ -45,24 +46,24 @@ function noticeOf(
   metadata: Metadata | null
 ): string | null {
   if (projectId === null) {
-    return "Open a project to preview your video.";
+    return t("Open a project to preview your video.");
   }
   const served = preview.preview;
   if (served.phase === "building") {
     return served.percent > 0
-      ? `Building the project — ${served.percent}%`
-      : "Starting the compiler…";
+      ? t("Building the project — {0}%", served.percent)
+      : t("Starting the compiler…");
   }
   if (served.phase !== "ready") {
-    return "Preparing the project…";
+    return t("Preparing the project…");
   }
   if (state.phase === "loading") {
-    return "Preparing the canvas…";
+    return t("Preparing the canvas…");
   }
   if (preview.hint !== null) {
     return preview.hint;
   }
-  return metadata === null ? "Loading the video…" : null;
+  return metadata === null ? t("Loading the video…") : null;
 }
 
 function selectionOf(

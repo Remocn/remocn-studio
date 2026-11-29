@@ -4,6 +4,7 @@ import { Effect, Exit } from "effect";
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { Selection } from "@/hooks/use-selections";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { editsOf, failuresOf, writtenFiles } from "@/lib/studio/code-writes";
 import { writeCode } from "@/lib/studio/preview";
 import { titleOf } from "@/lib/studio/tuning";
@@ -184,12 +185,12 @@ function everyEditRefused(
 
 function labelOf(selection: Selection | undefined): string {
   if (selection === undefined) {
-    return "Element";
+    return t("Element");
   }
 
   const target = selection.tuning?.targets[selection.tuning.open];
 
   return target === undefined
-    ? (selection.element.component ?? "Element")
+    ? (selection.element.component ?? t("Element"))
     : titleOf(target);
 }

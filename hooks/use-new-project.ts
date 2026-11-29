@@ -3,6 +3,7 @@
 import type { ChangeEvent, FormEvent } from "react";
 import { useCallback, useMemo, useState } from "react";
 import { useFolderPicker } from "@/hooks/use-folder-picker";
+import { t } from "@/lib/i18n";
 import {
   DEFAULT_FORMAT,
   formatById,
@@ -10,7 +11,7 @@ import {
 } from "@/lib/studio/formats";
 import type { Project, ProjectDraft } from "@/shared/ipc";
 
-const PICKER_TITLE = "Where should the project live?";
+const PICKER_TITLE = t("Where should the project live?");
 
 export interface NewProject {
   canCreate: boolean;

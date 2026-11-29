@@ -26,8 +26,8 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { stockKindOf } from "@/hooks/use-assets-scope";
-
 import { usePickAsset } from "@/hooks/use-pick-asset";
+import { t, translateMessage } from "@/lib/i18n";
 import {
   captionSelectionUnavailable,
   isPaneView,
@@ -51,15 +51,15 @@ const VIEW_ITEMS: readonly {
   label: string;
   view: PaneView;
 }[] = [
-  { icon: FoldersIcon, label: "Projects", view: "projects" },
-  { icon: FilesIcon, label: "Assets", view: "assets" },
+  { icon: FoldersIcon, label: t("Projects"), view: "projects" },
+  { icon: FilesIcon, label: t("Assets"), view: "assets" },
   {
     icon: PackageIcon,
-    label: "Components",
+    label: t("Components"),
     view: "components",
   },
-  { icon: PrismIcon, label: "Shaders", view: "shaders" },
-  { icon: ScrollTextIcon, label: "Captions", view: "captions" },
+  { icon: PrismIcon, label: t("Shaders"), view: "shaders" },
+  { icon: ScrollTextIcon, label: t("Captions"), view: "captions" },
 ];
 
 export function ProjectsPane() {
@@ -98,7 +98,7 @@ function LibrarySidebar({ active }: { active: boolean }) {
     activeProject,
   } = useStudio();
   const title =
-    VIEW_ITEMS.find((item) => item.view === paneView)?.label ?? "Library";
+    VIEW_ITEMS.find((item) => item.view === paneView)?.label ?? t("Library");
   const pickScope = useCallback(
     (event: MouseEvent<HTMLButtonElement>) => {
       const scope = event.currentTarget.value;
@@ -133,7 +133,7 @@ function LibrarySidebar({ active }: { active: boolean }) {
       className="pointer-events-auto flex h-full min-h-0 flex-col bg-sidebar pt-2 pb-4"
     >
       <Button
-        aria-label="Back to chat"
+        aria-label={t("Back to chat")}
         className="mx-3 mb-3 shrink-0 justify-start gap-2 px-2 text-muted-foreground"
         onClick={closeLibrary}
         ref={back}
@@ -141,16 +141,16 @@ function LibrarySidebar({ active }: { active: boolean }) {
         variant="ghost"
       >
         <ArrowLeftIcon data-icon="inline-start" />
-        Back
+        {t("Back")}{" "}
       </Button>
       <div className="mb-1 flex h-6 shrink-0 items-center justify-between pr-3 pl-5">
         <h1 className="text-muted-foreground text-xs">{title}</h1>
         {paneView === "projects" ? (
           <Button
-            aria-label="Create project"
+            aria-label={t("Create project")}
             onClick={newProject.open}
             size="icon-xs"
-            title="Create project"
+            title={t("Create project")}
             variant="ghost"
           >
             <PlusIcon />
@@ -159,7 +159,7 @@ function LibrarySidebar({ active }: { active: boolean }) {
       </div>
       {paneView === "components" ? (
         <nav
-          aria-label="Component sources"
+          aria-label={t("Component sources")}
           className="mx-3 grid shrink-0 grid-cols-3 gap-1"
         >
           {(["all", "saved", "bundled"] as const).map((scope) => (
@@ -172,7 +172,7 @@ function LibrarySidebar({ active }: { active: boolean }) {
               value={scope}
               variant={componentScope === scope ? "secondary" : "ghost"}
             >
-              {{ all: "All", bundled: "Built-in", saved: "Saved" }[scope]}
+              {{ all: t("All"), bundled: "Built-in", saved: t("Saved") }[scope]}
             </Button>
           ))}
         </nav>
@@ -188,7 +188,7 @@ function LibrarySidebar({ active }: { active: boolean }) {
         <WorkspaceLibrary active={active} />
       )}
       <p className="shrink-0 truncate px-5 pt-3 text-muted-foreground text-xs">
-        {activeProject?.name ?? "Library"}
+        {activeProject?.name ?? t("Library")}
       </p>
     </aside>
   );
@@ -226,7 +226,7 @@ function WorkspaceSidebar() {
                 onClick={settingsView.open}
               >
                 <SettingsIcon />
-                Settings
+                {t("Settings")}{" "}
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -235,7 +235,7 @@ function WorkspaceSidebar() {
                 onClick={feedback.send}
               >
                 <MessageSquareIcon />
-                Feedback
+                {t("Feedback")}{" "}
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -359,7 +359,7 @@ function LibraryFrame({
   const { drops, paneView } = useStudio();
   return (
     <SidebarProvider
-      aria-label="Library"
+      aria-label={t("Library")}
       className="min-h-0 flex-1"
       role="region"
     >
@@ -376,7 +376,7 @@ function LibraryFrame({
         </div>
         {error === null ? null : (
           <p className="shrink-0 break-words px-6 py-2 text-destructive text-xs">
-            {error}
+            {translateMessage(error)}
           </p>
         )}
       </Sidebar>
@@ -405,7 +405,7 @@ function PaneViewMenu({
   );
 
   return (
-    <nav aria-label="Library views" className="px-3 pt-2 pb-4">
+    <nav aria-label={t("Library views")} className="px-3 pt-2 pb-4">
       <SidebarMenu className="gap-0">
         {VIEW_ITEMS.map((item) => (
           <SidebarMenuItem key={item.view}>
@@ -437,7 +437,7 @@ function SidebarBrand() {
     >
       <LogoWordmark className="pointer-events-none mr-auto shrink-0 text-[14px] leading-[18px]" />
       <Button
-        aria-label="Search"
+        aria-label={t("Search")}
         className="text-muted-foreground"
         onClick={openSearch}
         size="icon-sm"

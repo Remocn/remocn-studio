@@ -12,6 +12,7 @@ import {
   InputGroupAddon,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
+import { t } from "@/lib/i18n";
 import { VERBATIM_INPUT } from "@/lib/studio/text-input";
 import { DOCK_ACTIONS, DOCK_INSET, DOCK_SURFACE } from "./dock-layout";
 
@@ -56,11 +57,11 @@ export function ManagedInstruction({
       <InputGroup className={DOCK_SURFACE}>
         <InputGroupTextarea
           {...VERBATIM_INPUT}
-          aria-label="What should change about this element?"
+          aria-label={t("What should change about this element?")}
           className="max-h-32 flex-1 resize-none text-sm"
           onChange={change}
           onKeyDown={keyDown}
-          placeholder="What should AI change?"
+          placeholder={t("What should AI change?")}
           rows={2}
           value={value}
         />
@@ -68,7 +69,7 @@ export function ManagedInstruction({
           <div className={DOCK_ACTIONS}>
             <div className="ms-auto">
               <Button disabled={!value.trim()} onClick={add} size="sm">
-                Add to chat
+                {t("Add to chat")}{" "}
               </Button>
             </div>
           </div>

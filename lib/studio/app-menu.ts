@@ -8,6 +8,7 @@ import {
 } from "@tauri-apps/api/menu";
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import {
   acceleratorOf,
   type Command,
@@ -59,14 +60,14 @@ async function install(
     items: await Promise.all([
       applicationMenu(rowsOf("app"), run),
       fileMenu(rowsOf("file"), run),
-      submenuOf("Project", itemsOf(rowsOf("project"), run)),
+      submenuOf(t("Project"), itemsOf(rowsOf("project"), run)),
       editMenu(),
-      submenuOf("View", [
+      submenuOf(t("View"), [
         ...itemsOf(rowsOf("view"), run),
         predefined("Separator"),
         predefined("Fullscreen"),
       ]),
-      submenuOf("Video", itemsOf(rowsOf("video"), run)),
+      submenuOf(t("Video"), itemsOf(rowsOf("video"), run)),
       windowMenu(),
     ]),
   });
@@ -83,7 +84,27 @@ async function install(
 type Item = Promise<CheckMenuItem | MenuItem | PredefinedMenuItem | Submenu>;
 
 function predefined(item: PredefinedMenuItemOptions["item"]) {
-  return PredefinedMenuItem.new({ item });
+  const labels: Record<string, string> = {
+    About: t("About Remocn Studio"),
+    BringAllToFront: t("Bring All to Front"),
+    CloseWindow: t("Close Window"),
+    Copy: t("Copy"),
+    Cut: t("Cut"),
+    Fullscreen: t("Fullscreen"),
+    Hide: t("Hide Remocn Studio"),
+    HideOthers: t("Hide Others"),
+    Maximize: t("Zoom"),
+    Minimize: t("Minimize"),
+    Paste: t("Paste"),
+    Quit: t("Quit Remocn Studio"),
+    Redo: t("Redo"),
+    SelectAll: t("Select All"),
+    Services: t("Services"),
+    ShowAll: t("Show All"),
+    Undo: t("Undo"),
+  };
+  const key = typeof item === "string" ? item : "About";
+  return PredefinedMenuItem.new({ item, text: labels[key] });
 }
 
 function itemOf(command: Command, run: RunCommand): Item {
@@ -134,7 +155,7 @@ function fileMenu(commands: readonly Command[], run: RunCommand) {
       ? []
       : [predefined("Separator"), ...itemsOf(projects, run)];
 
-  return submenuOf("File", [
+  return submenuOf(t("File"), [
     ...itemsOf(actions, run),
     ...projectRows,
     predefined("Separator"),
@@ -143,7 +164,7 @@ function fileMenu(commands: readonly Command[], run: RunCommand) {
 }
 
 function editMenu() {
-  return submenuOf("Edit", [
+  return submenuOf(t("Edit"), [
     predefined("Undo"),
     predefined("Redo"),
     predefined("Separator"),
@@ -155,7 +176,7 @@ function editMenu() {
 }
 
 function windowMenu() {
-  return submenuOf("Window", [
+  return submenuOf(t("Window"), [
     predefined("Minimize"),
     predefined("Maximize"),
     predefined("Separator"),

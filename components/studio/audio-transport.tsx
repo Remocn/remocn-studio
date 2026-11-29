@@ -4,6 +4,7 @@ import { PauseIcon, PlayIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { type AudioPlayer, audioTime } from "@/hooks/use-audio-player";
+import { t } from "@/lib/i18n";
 
 export function AudioTransport({
   name,
@@ -15,7 +16,7 @@ export function AudioTransport({
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-lg bg-field px-3 py-2">
       <audio
-        aria-label={`Audio for ${name}`}
+        aria-label={t("Audio for {0}", name)}
         onDurationChange={player.onMetadata}
         onEnded={player.onPause}
         onError={player.onError}
@@ -27,10 +28,10 @@ export function AudioTransport({
         ref={player.ref}
         src={player.url ?? undefined}
       >
-        <track kind="captions" label="Sound effect" />
+        <track kind="captions" label={t("Sound effect")} />
       </audio>
       <Button
-        aria-label={`${player.playing ? "Pause" : "Play"} ${name}`}
+        aria-label={`${player.playing ? t("Pause") : t("Play")} ${name}`}
         className="shrink-0"
         disabled={player.pending || player.url === null}
         onClick={player.toggle}
@@ -42,8 +43,12 @@ export function AudioTransport({
       </Button>
       <div className="flex min-w-0 flex-1 flex-col">
         <input
-          aria-label={`Seek ${name}`}
-          aria-valuetext={`${audioTime(player.position)} of ${audioTime(player.duration)}`}
+          aria-label={t("Seek {0}", name)}
+          aria-valuetext={t(
+            "{0} of {1}",
+            audioTime(player.position),
+            audioTime(player.duration)
+          )}
           className="h-7 w-full cursor-pointer accent-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-45"
           disabled={player.duration <= 0 || player.unavailable}
           max={player.duration || 1}

@@ -1,5 +1,6 @@
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import type { StillEvent } from "@/shared/ipc";
 import { previewUrl } from "./attachments";
 import { type PreviewRect, renderStill } from "./preview";
@@ -187,7 +188,10 @@ function encode(canvas: HTMLCanvasElement): Promise<Blob> {
     } catch (cause) {
       reject(
         new Error(
-          `the rendered frame could not be read back out of the canvas: ${errorMessage(cause)}`
+          t(
+            "the rendered frame could not be read back out of the canvas: {0}",
+            errorMessage(cause)
+          )
         )
       );
     }

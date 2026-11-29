@@ -4,6 +4,7 @@ import { Duration, Effect, Fiber } from "effect";
 import type { MouseEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toastManager } from "@/components/ui/toast";
+import { t } from "@/lib/i18n";
 import { listSessions, removeSession } from "@/lib/studio/history";
 import type { HistorySession } from "@/shared/ipc";
 
@@ -181,12 +182,12 @@ export function useSessions(
 
       const toastId = toastManager.add({
         actionProps: {
-          children: "Undo",
+          children: t("Undo"),
           onClick: () => undoRemoveSession(id),
         },
         description: session.title,
         timeout: Duration.toMillis(undoWindow),
-        title: "Chat deleted",
+        title: t("Chat deleted"),
       });
 
       const fiber = Effect.runFork(

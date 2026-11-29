@@ -2,6 +2,7 @@
 
 import { type MouseEvent, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { recentProjects } from "@/lib/studio/workspace-lists";
 import { ProjectItem } from "./project-item";
 import { useStudio } from "./studio-provider";
@@ -32,21 +33,21 @@ export function ProjectBrowser() {
     [activeProject?.id, closeLibrary, selectProject]
   );
   const emptyMessage = isLoadingProjects
-    ? "Loading projects…"
-    : "Create or open your first project.";
+    ? t("Loading projects…")
+    : t("Create or open your first project.");
 
   return (
     <div className="workspace-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3">
       {projectsError === null ? null : (
         <div className="px-2 py-2 text-muted-foreground text-xs" role="alert">
-          <p>The project list could not be read.</p>
+          <p>{t("The project list could not be read.")}</p>
           <Button
             className="mt-2"
             onClick={reloadProjects}
             size="xs"
             variant="secondary"
           >
-            Try again
+            {t("Try again")}{" "}
           </Button>
         </div>
       )}

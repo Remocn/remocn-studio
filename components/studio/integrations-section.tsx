@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { useIntegrations } from "@/hooks/use-integrations";
+import { t, translateMessage } from "@/lib/i18n";
 import { keyringName } from "@/lib/studio/platform";
 import type {
   AuthorizationKind,
@@ -28,23 +29,23 @@ import type {
 import { SettingsPanel as Group } from "./settings-group";
 
 const STATE_LABELS = {
-  checking: "Checking",
-  connected: "Connected",
-  "needs-authorization": "Action needed",
-  unavailable: "Unavailable",
+  checking: t("Checking"),
+  connected: t("Connected"),
+  "needs-authorization": t("Action needed"),
+  unavailable: t("Unavailable"),
 } satisfies Record<ConnectionState, string>;
 
 const SECRET_LABELS = {
-  "api-key": "API key",
-  browser: "Sign in",
-  "personal-token": "Personal access token",
+  "api-key": t("API key"),
+  browser: t("Sign in"),
+  "personal-token": t("Personal access token"),
 } satisfies Record<AuthorizationKind, string>;
 
 const CAPABILITY_LABELS = {
-  audio: "Audio creation",
-  design: "Design tools",
-  import: "Import assets",
-  publish: "Publishing",
+  audio: t("Audio creation"),
+  design: t("Design tools"),
+  import: t("Import assets"),
+  publish: t("Publishing"),
 } satisfies Record<IntegrationCapability, string>;
 
 function capabilitiesLabel(capabilities: readonly IntegrationCapability[]) {
@@ -80,7 +81,7 @@ function FlowError({ error }: { error: string | null }) {
       role="alert"
     >
       <CircleAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      {error}
+      {translateMessage(error)}
     </p>
   );
 }
@@ -96,12 +97,12 @@ export function IntegrationsSection() {
         integrations.connections.length > 0 ? (
           <Button onClick={integrations.onOpenAdd} size="sm">
             <PlusIcon data-icon="inline-start" />
-            Add integration
+            {t("Add integration")}{" "}
           </Button>
         ) : null
       }
-      description="Audio and media tools available to the agent."
-      title="Services"
+      description={t("Audio and media tools available to the agent.")}
+      title={t("Services")}
     >
       {integrations.step === "closed" ? null : (
         <AddFlow integrations={integrations} />
@@ -137,19 +138,20 @@ export function IntegrationsSection() {
 
       {integrations.notice === null ? null : (
         <p className="break-words text-muted-foreground text-xs">
-          {integrations.notice}
+          {translateMessage(integrations.notice)}
         </p>
       )}
 
       {integrations.step === "closed" ? (
-        <FlowError error={integrations.error} />
+        <FlowError error={translateMessage(integrations.error)} />
       ) : null}
       <p className="flex items-start gap-2 text-muted-foreground text-sm leading-[18px]">
         <LockKeyholeIcon
           aria-hidden="true"
           className="mt-0.5 size-3.5 shrink-0"
         />
-        Keys stay in {keyringName()}, outside your chats and projects.
+        {t("Keys stay in")} {keyringName()}
+        {t(", outside your chats and projects.")}{" "}
       </p>
     </Group>
   );
@@ -169,17 +171,19 @@ function Empty({
         className="size-5 shrink-0 text-muted-foreground"
       />
       <div className="grid min-w-48 flex-1 gap-1">
-        <h4 className="font-medium text-sm">Nothing is connected yet</h4>
+        <h4 className="font-medium text-sm">{t("Nothing is connected yet")}</h4>
         <p className="text-pretty text-muted-foreground text-sm leading-[18px]">
           {hasCatalogue
-            ? "Connect a service to use its tools while working on your video."
-            : "This build carries no service the studio can connect to."}
+            ? t(
+                "Connect a service to use its tools while working on your video."
+              )
+            : t("This build carries no service the studio can connect to.")}
         </p>
       </div>
       {hasCatalogue ? (
         <Button onClick={onAdd} size="sm">
           <PlusIcon />
-          Add integration
+          {t("Add integration")}{" "}
         </Button>
       ) : null}
     </div>
@@ -196,9 +200,14 @@ function AddFlow({
   return (
     <div className="flex flex-col gap-4 rounded-lg bg-muted p-4">
       <div className="grid gap-4">
-        <h4 className="text-balance font-medium text-base">Add integration</h4>
-        <ol aria-label="Connection progress" className="grid grid-cols-3 gap-2">
-          {["Service", "Access", "Connect"].map((label, index) => {
+        <h4 className="text-balance font-medium text-base">
+          {t("Add integration")}
+        </h4>
+        <ol
+          aria-label={t("Connection progress")}
+          className="grid grid-cols-3 gap-2"
+        >
+          {[t("Service"), t("Access"), t("Connect")].map((label, index) => {
             const current = { chosen: 1, closed: 0, naming: 2, picking: 0 }[
               step
             ];
@@ -233,7 +242,7 @@ function AddFlow({
       {step === "chosen" && candidate !== null ? (
         <Authorizing
           busy={integrations.busy === "checking"}
-          error={integrations.error}
+          error={translateMessage(integrations.error)}
           onSubmit={integrations.onSubmitSecret}
           provider={candidate}
         />
@@ -243,7 +252,7 @@ function AddFlow({
         <Naming
           account={integrations.attempt?.account ?? null}
           busy={integrations.busy === "saving"}
-          error={integrations.error}
+          error={translateMessage(integrations.error)}
           onConfirm={integrations.onConfirm}
           provider={candidate}
         />
@@ -255,7 +264,7 @@ function AddFlow({
         size="sm"
         variant="ghost"
       >
-        Cancel
+        {t("Cancel")}{" "}
       </Button>
     </div>
   );
@@ -282,9 +291,11 @@ function Picking({
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="pb-2 font-medium text-sm">Choose a service</legend>
+      <legend className="pb-2 font-medium text-sm">
+        {t("Choose a service")}
+      </legend>
       <p className="pb-2 text-muted-foreground text-xs">
-        Choose what you want to bring into your workflow.
+        {t("Choose what you want to bring into your workflow.")}{" "}
       </p>
       {catalogue.map((provider) => (
         <button
@@ -345,7 +356,9 @@ function Authorizing({
       <div className="flex items-center gap-3">
         <ProviderIcon provider={provider.id} />
         <div className="grid gap-1">
-          <h5 className="font-medium text-sm">Connect {provider.name}</h5>
+          <h5 className="font-medium text-sm">
+            {t("Connect")} {provider.name}
+          </h5>
           <p className="text-muted-foreground text-xs">
             {capabilitiesLabel(provider.capabilities)}
           </p>
@@ -353,7 +366,7 @@ function Authorizing({
       </div>
       <div className="grid gap-2">
         <Label className="text-sm" htmlFor="integration-secret">
-          {label} for {provider.name}
+          {label} {t("for")} {provider.name}
         </Label>
         <Input
           aria-describedby={
@@ -367,7 +380,7 @@ function Authorizing({
           disabled={busy}
           id="integration-secret"
           onChange={onChange}
-          placeholder={`Paste your ${label.toLowerCase()}`}
+          placeholder={t("Paste your {0}", label.toLowerCase())}
           type="password"
           value={secret}
         />
@@ -375,13 +388,17 @@ function Authorizing({
           className="text-muted-foreground text-xs leading-relaxed"
           id="integration-secret-help"
         >
-          Use a {label.toLowerCase()} from your {provider.name} account. The
-          studio will verify access before saving this connection.
+          {t("Use a")} {label.toLowerCase()} {t("from your")} {provider.name}{" "}
+          {t(
+            "account. The studio will verify access before saving this connection."
+          )}{" "}
           {provider.id === "elevenlabs"
-            ? " Enable User read and the generation permissions you need for sound or music. Account access is checked now; generation access is checked when you approve a request that spends credits."
+            ? t(
+                " Enable User read and the generation permissions you need for sound or music. Account access is checked now; generation access is checked when you approve a request that spends credits."
+              )
             : null}
         </p>
-        <FlowError error={error} />
+        <FlowError error={translateMessage(error)} />
       </div>
       <Button
         className="justify-self-start"
@@ -390,7 +407,7 @@ function Authorizing({
         type="submit"
       >
         {busy ? <Spinner /> : <KeyRoundIcon />}
-        {busy ? "Verifying access…" : "Verify access"}
+        {busy ? t("Verifying access…") : t("Verify access")}
       </Button>
     </form>
   );
@@ -435,17 +452,19 @@ function Naming({
       >
         <CheckIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <div className="grid min-w-0 gap-1">
-          <h5 className="font-medium text-sm">Access verified</h5>
+          <h5 className="font-medium text-sm">{t("Access verified")}</h5>
           <p className="break-words text-xs leading-relaxed">
-            {provider.name} accepted your credentials
-            {account === null ? "." : ` for ${account}.`} Save the connection to
-            finish and return to your integrations.
+            {provider.name} {t("accepted your credentials")}{" "}
+            {account === null ? "." : t(" for {0}.", account)}{" "}
+            {t(
+              "Save the connection to finish and return to your integrations."
+            )}{" "}
           </p>
         </div>
       </div>
       <div className="grid gap-2">
         <Label className="text-sm" htmlFor="integration-name">
-          Name this connection
+          {t("Name this connection")}{" "}
         </Label>
         <Input
           aria-describedby={
@@ -464,9 +483,9 @@ function Naming({
           className="text-muted-foreground text-xs leading-relaxed"
           id="integration-name-help"
         >
-          You can change this name, or keep the suggested one.
+          {t("You can change this name, or keep the suggested one.")}{" "}
         </p>
-        <FlowError error={error} />
+        <FlowError error={translateMessage(error)} />
       </div>
       <Button
         className="justify-self-start"
@@ -475,7 +494,7 @@ function Naming({
         type="submit"
       >
         {busy ? <Spinner /> : <CheckIcon />}
-        {busy ? "Saving connection…" : "Save and return to integrations"}
+        {busy ? t("Saving connection…") : t("Save and return to integrations")}
       </Button>
     </form>
   );
@@ -537,28 +556,28 @@ function ConnectionRow({
             </span>
           </p>
           <p className="mt-1 break-words text-muted-foreground text-sm leading-[18px]">
-            {connection.account ?? "Account not known yet"}
+            {connection.account ?? t("Account not known yet")}
           </p>
           {connection.detail === null ? null : (
             <p className="break-words pt-1 text-muted-foreground text-xs">
-              {connection.detail}
+              {translateMessage(connection.detail)}
             </p>
           )}
         </div>
 
         <span className="@xl/connection:col-start-3 col-start-2 @xl/connection:row-start-1 row-start-2 text-muted-foreground text-sm leading-[18px]">
-          {connection.disabled ? "Off" : STATE_LABELS[connection.state]}
+          {connection.disabled ? t("Off") : STATE_LABELS[connection.state]}
         </span>
         <Button
           aria-controls={detailsId}
           aria-expanded={expanded}
-          aria-label={`Manage ${connection.name}`}
+          aria-label={t("Manage {0}", connection.name)}
           className="@xl/connection:col-start-4 col-start-3 row-start-1 w-[88px]"
           onClick={onManage}
           size="sm"
           variant="secondary"
         >
-          Manage
+          {t("Manage")}{" "}
         </Button>
       </div>
       {expanded ? (
@@ -569,8 +588,10 @@ function ConnectionRow({
           {confirming ? (
             <div className="flex flex-col gap-2 rounded-lg bg-destructive/8 p-3">
               <p className="text-xs">
-                Remove “{connection.name}”? Its key is deleted from{" "}
-                {keyringName()} and the studio stops using it.
+                {t("Remove “")}
+                {connection.name}
+                {t("”? Its key is deleted from")} {keyringName()}{" "}
+                {t("and the studio stops using it.")}{" "}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -578,10 +599,10 @@ function ConnectionRow({
                   size="sm"
                   variant="destructive"
                 >
-                  Remove
+                  {t("Remove")}{" "}
                 </Button>
                 <Button onClick={onKeepIt} size="sm" variant="ghost">
-                  Keep it
+                  {t("Keep it")}{" "}
                 </Button>
               </div>
             </div>
@@ -596,7 +617,7 @@ function ConnectionRow({
                 {busy ? (
                   <Spinner className="size-3.5" data-icon="inline-start" />
                 ) : null}
-                Check
+                {t("Check")}{" "}
               </Button>
               <Button
                 disabled={busy}
@@ -604,7 +625,7 @@ function ConnectionRow({
                 size="sm"
                 variant="ghost"
               >
-                {connection.disabled ? "Enable" : "Disable"}
+                {connection.disabled ? t("Enable") : t("Disable")}
               </Button>
               <Button
                 disabled={busy}
@@ -612,7 +633,7 @@ function ConnectionRow({
                 size="sm"
                 variant="ghost"
               >
-                Remove
+                {t("Remove")}{" "}
               </Button>
             </div>
           )}

@@ -8,6 +8,7 @@ import type { Composer } from "@/hooks/use-composer";
 import { useNow } from "@/hooks/use-now";
 import { type PreviewControl, usePreviewMessage } from "@/hooks/use-preview";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { removeCode } from "@/lib/studio/code-removal";
 import {
   type Changed,
@@ -56,7 +57,12 @@ const SILENCE = "500 millis";
 const PATIENCE = 1500;
 const UNDO_WINDOW = "10 seconds";
 const REPLAY_DELAY = "250 millis";
-const TIMED_GROUPS = new Set(["Effects", "Entry", "Exit", "Timing"]);
+const TIMED_GROUPS = new Set([
+  t("Effects"),
+  t("Entry"),
+  t("Exit"),
+  t("Timing"),
+]);
 const EASING_PATH = /[eE]asing$/;
 
 export interface Marker {
@@ -122,18 +128,18 @@ export function removalOf(
   const { origin } = target;
   const refused = (reason: string) => ({ count, label, reason });
   if (origin === null || origin.file === null || origin.line === null) {
-    return refused(`The studio cannot delete this: ${NO_CALL_SITE}.`);
+    return refused(t("The studio cannot delete this: {0}.", NO_CALL_SITE));
   }
   if (!isTypeScriptFile(origin.file)) {
     return refused(
-      "The studio cannot delete this: the file is not TypeScript."
+      t("The studio cannot delete this: the file is not TypeScript.")
     );
   }
   if (projectId === null) {
-    return refused("Open this video's project to delete from its code.");
+    return refused(t("Open this video's project to delete from its code."));
   }
   if (card.video === null) {
-    return refused("Wait for the video to load, then delete.");
+    return refused(t("Wait for the video to load, then delete."));
   }
   return { count, label, reason: null };
 }
@@ -303,7 +309,7 @@ export function useInspect({
       drop(key);
 
       const toastId = toastManager.add({
-        actionProps: { children: "Undo", onClick: () => undoRevert(key) },
+        actionProps: { children: t("Undo"), onClick: () => undoRevert(key) },
         timeout: Duration.toMillis(undoWindow),
         title: revertedTitle(pendingCard, values.length),
       });
@@ -482,7 +488,8 @@ export function useInspect({
 
     setTuningRefusal({
       message:
-        message.error ?? "The preview refused that change without saying why.",
+        message.error ??
+        t("The preview refused that change without saying why."),
       path: request?.path ?? null,
       targetId: request?.targetId ?? null,
     });
@@ -817,7 +824,8 @@ export function useInspect({
         setCard(open);
       }
       return {
-        error: causeMessage(exit.cause) ?? "The element could not be deleted.",
+        error:
+          causeMessage(exit.cause) ?? t("The element could not be deleted."),
         ok: false,
       };
     }
@@ -1199,9 +1207,12 @@ function cardKey(card: PendingComment): string {
 function revertedTitle(card: PendingComment, count: number): string {
   const open = card.targets[card.open] ?? card.targets.at(0) ?? null;
 
-  return `Reverted ${count} change${count === 1 ? "" : "s"}${
+  return t(
+    "Reverted {0} change{1}{2}",
+    count,
+    count === 1 ? "" : "s",
     open === null ? "" : ` on ${titleOf(open)}`
-  }`;
+  );
 }
 
 function nextRequestId(minted: { current: number }): string {
@@ -1221,7 +1232,9 @@ function troubleOf(
 
   const status = reported?.status ?? null;
   if (status === "no-canvas") {
-    return "The player is not on screen yet, so there is nothing to pick from.";
+    return t(
+      "The player is not on screen yet, so there is nothing to pick from."
+    );
   }
 
   if (status === "armed" || status === "disarmed") {
@@ -1229,10 +1242,12 @@ function troubleOf(
   }
 
   if (status !== null) {
-    return "The preview could not enable element selection.";
+    return t("The preview could not enable element selection.");
   }
 
   return asked !== null && now - asked > PATIENCE
-    ? "Element selection is unavailable because the preview did not answer. Restart the preview."
+    ? t(
+        "Element selection is unavailable because the preview did not answer. Restart the preview."
+      )
     : null;
 }

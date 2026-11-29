@@ -3,6 +3,7 @@
 import { useCallback, useRef } from "react";
 import { toastManager } from "@/components/ui/toast";
 import { useDeepLinks } from "@/hooks/use-deep-links";
+import { t } from "@/lib/i18n";
 import { parseDeepLink } from "@/shared/deep-link";
 import type { Project } from "@/shared/ipc";
 import type { TemplateDraft } from "@/shared/templates";
@@ -16,8 +17,8 @@ export interface TemplateLinks {
   openTemplate: (draft: TemplateDraft) => Promise<TemplateOutcome>;
 }
 
-const REFUSED = "This link could not be opened";
-const FAILED = "The project could not be created";
+const REFUSED = t("This link could not be opened");
+const FAILED = t("The project could not be created");
 
 // A link is a request to make a project, and two links in a row are two
 // projects, made one after the other: creation is asynchronous and the second

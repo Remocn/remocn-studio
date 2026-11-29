@@ -6,6 +6,7 @@ import { useFileExists } from "@/hooks/use-file-exists";
 import { useRevealInFinder } from "@/hooks/use-reveal-in-finder";
 import type { Selection } from "@/hooks/use-selections";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import {
   type ExportBrief,
   exportBrief,
@@ -257,7 +258,9 @@ export function useExport({
 
   const unavailable =
     managedPending > 0
-      ? "Finish saving or discard the pending object changes before exporting."
+      ? t(
+          "Finish saving or discard the pending object changes before exporting."
+        )
       : unavailableOf({
           busyElsewhere: state.phase === "running" && mine === null,
           composition,
@@ -325,7 +328,7 @@ export function useExport({
 
   const chooseFolder = useCallback(() => {
     Effect.runFork(
-      sidecar.current.pick("Choose where to save the video").pipe(
+      sidecar.current.pick(t("Choose where to save the video")).pipe(
         Effect.catch(() => Effect.succeed(null)),
         Effect.tap((picked) =>
           Effect.sync(() => {
@@ -613,9 +616,13 @@ function settled(
 }
 
 export function pendingEditsReason(count: number): string {
-  const named = count === 1 ? "an element change" : `${count} element changes`;
+  const named =
+    count === 1 ? "an element change" : t("{0} element changes", count);
 
-  return `The composer is holding ${named} that are not in the code yet. Send the message, or take the chip off, and the export will match what you are looking at.`;
+  return t(
+    "The composer is holding {0} that are not in the code yet. Send the message, or take the chip off, and the export will match what you are looking at.",
+    named
+  );
 }
 
 function unavailableOf(state: {
@@ -627,7 +634,7 @@ function unavailableOf(state: {
   projectId: string | null;
 }): string | null {
   if (state.projectId === null) {
-    return "Open a project to export it.";
+    return t("Open a project to export it.");
   }
   // Inspect and Snapshot already refuse this; Export renders from the same
   // preview and would have put the other project's video into its out/ while
@@ -636,16 +643,20 @@ function unavailableOf(state: {
     state.openedProjectId !== null &&
     state.openedProjectId !== state.projectId
   ) {
-    return "The preview is showing another project, not the one this chat belongs to.";
+    return t(
+      "The preview is showing another project, not the one this chat belongs to."
+    );
   }
   if (state.busyElsewhere) {
-    return "Another project is exporting, and only one export runs at a time.";
+    return t(
+      "Another project is exporting, and only one export runs at a time."
+    );
   }
   if (!state.isServing) {
-    return "The preview has to be running before it can be exported.";
+    return t("The preview has to be running before it can be exported.");
   }
   if (state.composition === null) {
-    return "There is no video to export.";
+    return t("There is no video to export.");
   }
   if (state.pending > 0) {
     return pendingEditsReason(state.pending);

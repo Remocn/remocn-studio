@@ -1,4 +1,5 @@
 import { Effect, Semaphore } from "effect";
+import { t } from "@/lib/i18n";
 import { previewUrl } from "@/lib/studio/attachments";
 import { firstFrame, ThumbnailError } from "@/lib/studio/thumbnail";
 
@@ -17,7 +18,7 @@ export function posterOf(
 
   if (url === null) {
     return Effect.fail(
-      new ThumbnailError({ message: `${name} has no readable path.` })
+      new ThumbnailError({ message: t("{0} has no readable path.", name) })
     );
   }
 

@@ -2,6 +2,7 @@
 
 import { Component, type ErrorInfo } from "react";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { reportRenderCrash } from "@/lib/studio/crash";
 
 // Outside `StudioProvider`, deliberately: a render error thrown while the
@@ -43,15 +44,18 @@ function CrashScreen() {
       data-tauri-drag-region
     >
       <div className="flex flex-col gap-1.5">
-        <h1 className="font-heading text-sm">The studio stopped drawing</h1>
+        <h1 className="font-heading text-sm">
+          {t("The studio stopped drawing")}
+        </h1>
         <p className="max-w-sm text-muted-foreground text-xs leading-snug">
-          Your projects and every conversation are on disk and are untouched by
-          this. Reloading rebuilds the window from them.
+          {t(
+            "Your projects and every conversation are on disk and are untouched by this. Reloading rebuilds the window from them."
+          )}{" "}
         </p>
       </div>
 
       <Button onClick={reload} size="sm" variant="outline">
-        Reload the window
+        {t("Reload the window")}{" "}
       </Button>
     </div>
   );

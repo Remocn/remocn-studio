@@ -26,6 +26,7 @@ import {
   SlidersHorizontalIcon,
   SunMoonIcon,
 } from "@/components/icons";
+import { LanguageSettings } from "@/components/studio/language-settings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
@@ -50,6 +51,7 @@ import {
   type ThemeChoice,
   useThemeChoice,
 } from "@/hooks/use-theme-choice";
+import { t, translateMessage } from "@/lib/i18n";
 import type { NotifyEvent } from "@/lib/studio/attention";
 import {
   formatShortcut,
@@ -89,52 +91,52 @@ const SECTIONS: readonly {
   label: string;
 }[] = [
   {
-    description: "Name, location and brand for this project",
+    description: t("Name, location and brand for this project"),
     icon: SlidersHorizontalIcon,
     id: "project",
-    label: "Project",
+    label: t("Project"),
   },
   {
-    description: "Make the studio feel right for you.",
+    description: t("Make the studio feel right for you."),
     icon: SunMoonIcon,
     id: "appearance",
-    label: "Appearance",
+    label: t("Appearance"),
   },
   {
-    description: "What the studio does on its own",
+    description: t("What the studio does on its own"),
     icon: SlidersHorizontalIcon,
     id: "behavior",
-    label: "Behavior",
+    label: t("Behavior"),
   },
   {
-    description: "How the studio calls you back when it is not in front",
+    description: t("How the studio calls you back when it is not in front"),
     icon: BellIcon,
     id: "notifications",
-    label: "Notifications",
+    label: t("Notifications"),
   },
   {
-    description: "Every keyboard shortcut, in one place.",
+    description: t("Every keyboard shortcut, in one place."),
     icon: KeyboardIcon,
     id: "hotkeys",
-    label: "Hotkeys",
+    label: t("Hotkeys"),
   },
   {
-    description: "Connect your tools and AI accounts.",
+    description: t("Connect your tools and AI accounts."),
     icon: PlugZapIcon,
     id: "integrations",
-    label: "Integrations",
+    label: t("Integrations"),
   },
   {
-    description: "Keep the studio up to date.",
+    description: t("Keep the studio up to date."),
     icon: CircleArrowUpIcon,
     id: "updates",
-    label: "Updates",
+    label: t("Updates"),
   },
   {
-    description: "Tell us what broke, or what is missing.",
+    description: t("Tell us what broke, or what is missing."),
     icon: MessageSquareIcon,
     id: "feedback",
-    label: "Feedback",
+    label: t("Feedback"),
   },
 ];
 
@@ -180,7 +182,7 @@ export function SettingsPage() {
   return (
     <section
       aria-hidden={!settingsView.isOpen || undefined}
-      aria-label="Settings"
+      aria-label={t("Settings")}
       className="pointer-events-none absolute inset-x-0 top-[46px] bottom-0 z-40 flex text-foreground"
       inert={!settingsView.isOpen || undefined}
     >
@@ -234,7 +236,7 @@ function SettingsContent() {
           >
             {settingsView.blocked ? (
               <p className="text-destructive text-sm" role="alert">
-                Save or cancel your project changes before leaving.
+                {t("Save or cancel your project changes before leaving.")}{" "}
               </p>
             ) : null}
             {section === "project" ? (
@@ -261,20 +263,21 @@ function SettingsContent() {
 }
 
 const FOOTNOTES: Record<SectionId, string | null> = {
-  appearance: "Changes are saved automatically",
-  behavior: "Changes are saved automatically",
-  feedback: "Esc · Back to studio",
-  hotkeys: "Shortcuts follow your platform.",
-  integrations: "Changes are saved automatically",
-  notifications: "Changes are saved automatically",
+  appearance: t("Changes are saved automatically"),
+  behavior: t("Changes are saved automatically"),
+  feedback: t("Esc · Back to studio"),
+  hotkeys: t("Shortcuts follow your platform."),
+  integrations: t("Changes are saved automatically"),
+  notifications: t("Changes are saved automatically"),
   project: null,
-  updates: "Esc · Back to studio",
+  updates: t("Esc · Back to studio"),
 };
 
 // A Mac keeps the line it had. Elsewhere the list already reads Ctrl, so a
 // sentence about ⌘ would describe keys the person does not have.
-const MAC_HOTKEYS_FOOTNOTE =
-  "Shortcuts follow your platform. Use Ctrl instead of ⌘ on Windows.";
+const MAC_HOTKEYS_FOOTNOTE = t(
+  "Shortcuts follow your platform. Use Ctrl instead of ⌘ on Windows."
+);
 
 function SettingsFooter({ section }: { section: SectionId }) {
   const isMac = useIsMac();
@@ -312,7 +315,7 @@ function SectionRail({
           and the word is what the row is named by. */}
       <div className="mb-[18px]" data-tauri-drag-region>
         <Button
-          aria-label="Back"
+          aria-label={t("Back")}
           className="w-full justify-start gap-2 px-2 text-muted-foreground"
           onClick={onBack}
           ref={backRef}
@@ -323,13 +326,13 @@ function SectionRail({
             className="text-muted-foreground"
             data-icon="inline-start"
           />
-          <span className="font-medium text-sm">Back</span>
+          <span className="font-medium text-sm">{t("Back")}</span>
         </Button>
       </div>
       <h1 className="mb-1 flex h-6 shrink-0 items-center px-2 font-normal text-muted-foreground text-xs">
-        Settings
+        {t("Settings")}{" "}
       </h1>
-      <nav aria-label="Settings sections" className="flex flex-col">
+      <nav aria-label={t("Settings sections")} className="flex flex-col">
         {SECTIONS.map((entry) => (
           <button
             aria-current={active === entry.id ? "true" : undefined}
@@ -348,7 +351,7 @@ function SectionRail({
             <span className="min-w-0 flex-1 truncate">{entry.label}</span>
             {entry.id === "updates" && updates.release !== null ? (
               <span
-                aria-label="An update is available"
+                aria-label={t("An update is available")}
                 className="size-1.5 shrink-0 rounded-full bg-primary"
                 role="status"
               />
@@ -362,7 +365,7 @@ function SectionRail({
           <Kbd>{modKeyLabel()}</Kbd>
           <Kbd>,</Kbd>
         </KbdGroup>
-        opens Settings
+        {t("opens Settings")}{" "}
       </p>
     </aside>
   );
@@ -379,21 +382,21 @@ const THEME_TILES: readonly {
     bar: "bg-[#f5f5f5]",
     chip: "bg-[#303030]",
     id: "dark",
-    label: "Dark",
+    label: t("Dark"),
     swatch: "bg-[#1c1c1c]",
   },
   {
     bar: "bg-[#191919]",
     chip: "bg-[#eeeeee]",
     id: "light",
-    label: "Light",
+    label: t("Light"),
     swatch: "bg-white",
   },
   {
     bar: "bg-[#191919]",
     chip: "bg-[#eeeeee]",
     id: "system",
-    label: "System",
+    label: t("System"),
     swatch: "bg-[#d0d0d0]",
   },
 ];
@@ -461,10 +464,10 @@ function HotkeysSection() {
           className="pointer-events-none absolute top-2.5 left-[9px] z-1 size-4 text-muted-foreground"
         />
         <Input
-          aria-label="Find a shortcut"
+          aria-label={t("Find a shortcut")}
           className="h-9 pl-8"
           onChange={onSearch}
-          placeholder="Find a shortcut…"
+          placeholder={t("Find a shortcut…")}
           type="search"
           value={query}
         />
@@ -500,7 +503,7 @@ function HotkeysSection() {
       </div>
       {groups.length === 0 ? (
         <p className="py-6 text-muted-foreground text-sm" role="status">
-          No shortcuts match “{query.trim()}”.
+          {t("No shortcuts match “{0}”.", query.trim())}
         </p>
       ) : null}
     </div>
@@ -510,6 +513,7 @@ function HotkeysSection() {
 function AppearanceSection() {
   return (
     <>
+      <LanguageSettings />
       <ThemeGroup />
       <TitlebarGroup />
     </>
@@ -530,7 +534,10 @@ function ThemeGroup() {
   );
 
   return (
-    <Group description="Choose a theme, or follow your system." title="Theme">
+    <Group
+      description={t("Choose a theme, or follow your system.")}
+      title={t("Theme")}
+    >
       <div className="flex gap-3">
         {THEME_TILES.map((tile) => (
           <button
@@ -574,14 +581,16 @@ function TitlebarGroup() {
 
   return (
     <Group
-      description="A subtle signal when a turn is running or needs attention."
-      title="Title bar"
+      description={t(
+        "A subtle signal when a turn is running or needs attention."
+      )}
+      title={t("Title bar")}
     >
       <div className="flex flex-col gap-4">
         <Row
-          description="Keep the title bar plain when this is off."
+          description={t("Keep the title bar plain when this is off.")}
           htmlFor="settings-titlebar-shader"
-          title="Show activity in title bar"
+          title={t("Show activity in title bar")}
         >
           <Switch
             checked={preferences.titlebarShader}
@@ -594,11 +603,11 @@ function TitlebarGroup() {
         <Row
           description={
             isMac
-              ? "Follows your system’s Reduce Motion preference."
-              : "Follows your system’s reduce-motion setting."
+              ? t("Follows your system’s Reduce Motion preference.")
+              : t("Follows your system’s reduce-motion setting.")
           }
           htmlFor="settings-titlebar-motion"
-          title="Animate activity"
+          title={t("Animate activity")}
         >
           <Switch
             checked={preferences.titlebarMotion}
@@ -620,14 +629,18 @@ function BehaviorSection() {
   return (
     <>
       <Group
-        description="What the studio offers on its own, without being asked"
-        title="Suggestions"
+        description={t(
+          "What the studio offers on its own, without being asked"
+        )}
+        title={t("Suggestions")}
       >
         <div className="flex flex-col gap-2">
           <Row
-            description="When a turn ends, offer to save the pictures and clips it carried into the asset library"
+            description={t(
+              "When a turn ends, offer to save the pictures and clips it carried into the asset library"
+            )}
             htmlFor="settings-asset-offers"
-            title="Library suggestions"
+            title={t("Library suggestions")}
           >
             <Switch
               checked={preferences.assetOffers}
@@ -638,20 +651,25 @@ function BehaviorSection() {
           </Row>
 
           <Row
-            description="Short video walkthroughs of Inspect, Snapshot, assets, components, brand and export"
-            title="Explore Studio"
+            description={t(
+              "Short video walkthroughs of Inspect, Snapshot, assets, components, brand and export"
+            )}
+            title={t("Explore Studio")}
           >
             <Button onClick={onboarding.open} size="sm" variant="outline">
               <LightbulbIcon data-icon="inline-start" />
-              Explore Studio
+              {t("Explore Studio")}{" "}
             </Button>
           </Row>
         </div>
       </Group>
 
       <Group
-        description={`Nothing leaves ${isMac ? "this Mac" : "this computer"} unless a switch here says so`}
-        title="Privacy"
+        description={t(
+          "Nothing leaves {0} unless a switch here says so",
+          isMac ? "this Mac" : "this computer"
+        )}
+        title={t("Privacy")}
       >
         <CrashReportsRow
           environment={updates.environment}
@@ -669,25 +687,26 @@ const EVENT_ROWS: readonly {
   title: string;
 }[] = [
   {
-    description: "The agent has finished a turn in a chat",
+    description: t("The agent has finished a turn in a chat"),
     event: "turnEnded",
-    title: "A turn finished",
+    title: t("A turn finished"),
   },
   {
-    description:
-      "A permission card or a question about a source is waiting on you",
+    description: t(
+      "A permission card or a question about a source is waiting on you"
+    ),
     event: "waiting",
-    title: "The agent is waiting for your answer",
+    title: t("The agent is waiting for your answer"),
   },
   {
-    description: "A render wrote its file, or could not",
+    description: t("A render wrote its file, or could not"),
     event: "export",
-    title: "An export finished or failed",
+    title: t("An export finished or failed"),
   },
   {
-    description: "The studio's helper stopped and could not be brought back",
+    description: t("The studio's helper stopped and could not be brought back"),
     event: "sidecar",
-    title: "The studio's helper stopped",
+    title: t("The studio's helper stopped"),
   },
 ];
 
@@ -701,18 +720,24 @@ function NotificationsSection() {
   return (
     <>
       <Group
-        description="Only while another app is in front; the pane and the chat list already show everything while the studio is"
-        title="Notifications"
+        description={t(
+          "Only while another app is in front; the pane and the chat list already show everything while the studio is"
+        )}
+        title={t("Notifications")}
       >
         <div className="flex flex-col gap-2">
           <Row
             description={
               isMac
-                ? "Turn every notification on or off. macOS asks once, the first time this goes on."
-                : "Turn every notification on or off. They are shown by your desktop's notification service."
+                ? t(
+                    "Turn every notification on or off. macOS asks once, the first time this goes on."
+                  )
+                : t(
+                    "Turn every notification on or off. They are shown by your desktop's notification service."
+                  )
             }
             htmlFor="settings-notifications"
-            title="Notify me"
+            title={t("Notify me")}
           >
             <Switch
               checked={notifications.isEnabled}
@@ -725,7 +750,7 @@ function NotificationsSection() {
 
           {isUnavailable ? (
             <p className="text-muted-foreground text-xs leading-snug">
-              Notifications need the desktop app.
+              {t("Notifications need the desktop app.")}{" "}
             </p>
           ) : null}
 
@@ -735,7 +760,7 @@ function NotificationsSection() {
                 {notificationPermissionText(isMac, permission)}
               </p>
               <Button onClick={notifications.grant} size="sm" variant="outline">
-                Grant permission
+                {t("Grant permission")}{" "}
               </Button>
             </div>
           ) : null}
@@ -749,8 +774,8 @@ function NotificationsSection() {
       </Group>
 
       <Group
-        description="Which moments are worth a notification"
-        title="Events"
+        description={t("Which moments are worth a notification")}
+        title={t("Events")}
       >
         <div className="flex flex-col gap-2">
           {EVENT_ROWS.map((row) => (
@@ -759,7 +784,7 @@ function NotificationsSection() {
               description={row.description}
               event={row.event}
               key={row.event}
-              title={row.title}
+              title={translateMessage(row.title)}
             />
           ))}
         </div>
@@ -773,12 +798,18 @@ function notificationPermissionText(
   permission: PermissionReading
 ): string {
   if (!isMac) {
-    return "Your desktop has not allowed the studio to notify. Nothing will arrive until notifications are allowed for it in your desktop's own settings.";
+    return t(
+      "Your desktop has not allowed the studio to notify. Nothing will arrive until notifications are allowed for it in your desktop's own settings."
+    );
   }
 
   return permission === "denied"
-    ? "Notifications are off for the studio in System Settings. Nothing will arrive until they are turned on there."
-    : "macOS has not allowed the studio to notify yet. Nothing will arrive until it has.";
+    ? t(
+        "Notifications are off for the studio in System Settings. Nothing will arrive until they are turned on there."
+      )
+    : t(
+        "macOS has not allowed the studio to notify yet. Nothing will arrive until it has."
+      );
 }
 function EventRow({
   consent,
@@ -826,9 +857,11 @@ function CrashReportsRow({
   return (
     <div className="flex flex-col gap-2">
       <Row
-        description="When the studio, its agent process or its preview crashes, send the error and where in the code it happened. Off unless you turn it on."
+        description={t(
+          "When the studio, its agent process or its preview crashes, send the error and where in the code it happened. Off unless you turn it on."
+        )}
         htmlFor="settings-crash-reports"
-        title="Send crash reports"
+        title={t("Send crash reports")}
       >
         <Switch
           checked={value}
@@ -839,14 +872,16 @@ function CrashReportsRow({
       </Row>
 
       <p className="text-muted-foreground text-xs leading-snug">
-        Your prompts, your conversations with the agent and the contents of your
-        project files are never included, and paths are stripped of your home
-        folder before anything is sent.
+        {t(
+          "Your prompts, your conversations with the agent and the contents of your project files are never included, and paths are stripped of your home folder before anything is sent."
+        )}{" "}
       </p>
 
       {environment === "development" ? (
         <p className="text-muted-foreground text-xs leading-snug">
-          This is a development build — it reports nothing either way.
+          {t(
+            "This is a development build — it reports nothing either way."
+          )}{" "}
         </p>
       ) : null}
     </div>
@@ -860,41 +895,44 @@ function FeedbackSection() {
   return (
     <>
       <Group
-        description="Describe the problem or the improvement you would like."
-        title="Email feedback"
+        description={t(
+          "Describe the problem or the improvement you would like."
+        )}
+        title={t("Email feedback")}
       >
         <div className="grid min-w-0 justify-items-start gap-3">
           <p className="max-w-[580px] text-[14px] leading-5">
-            Your mail app opens with the app details below. Add a screenshot and
-            send the message when you’re ready.
+            {t(
+              "Your mail app opens with the app details below. Add a screenshot and send the message when you’re ready."
+            )}{" "}
           </p>
           <Button onClick={feedback.send} size="sm">
             <MailIcon data-icon="inline-start" />
-            Email feedback
+            {t("Email feedback")}{" "}
           </Button>
           {feedback.error === null ? null : (
             <p className="break-words text-destructive text-xs" role="alert">
-              {feedback.error}
+              {translateMessage(feedback.error)}
             </p>
           )}
         </div>
       </Group>
-      <Group title="Included app details">
+      <Group title={t("Included app details")}>
         <Facts
           rows={[
-            ["Studio", updates.version ?? "—"],
+            [t("Studio"), updates.version ?? "—"],
             [
-              "Build",
+              t("Build"),
               updates.environment === null
                 ? "—"
                 : ENVIRONMENTS[updates.environment],
             ],
-            [isMac ? "macOS" : "System", updates.os ?? "—"],
-            ["Agent", PROVIDER_INFO[provider].name],
+            [isMac ? "macOS" : t("System"), updates.os ?? "—"],
+            [t("Agent"), PROVIDER_INFO[provider].name],
           ]}
         />
         <p className="text-muted-foreground text-sm leading-[18px]">
-          Nothing is sent automatically.
+          {t("Nothing is sent automatically.")}{" "}
         </p>
       </Group>
     </>
@@ -915,8 +953,8 @@ function Facts({ rows }: { rows: readonly (readonly [string, string])[] }) {
 }
 
 const ENVIRONMENTS: Record<AppEnvironment, string> = {
-  development: "Development",
-  production: "Production",
+  development: t("Development"),
+  production: t("Production"),
 };
 
 // The popover in the sidebar keeps `UpdatesBody`, sized for a popover. The
@@ -937,9 +975,11 @@ function UpdatesSection() {
     <>
       <Group
         description={
-          updatesItself ? "The studio checks for updates when it opens." : null
+          updatesItself
+            ? t("The studio checks for updates when it opens.")
+            : null
         }
-        title="This build"
+        title={t("This build")}
       >
         <div className="grid min-w-0 gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4 py-[9px]">
@@ -953,7 +993,7 @@ function UpdatesSection() {
                   ? null
                   : ` · ${ENVIRONMENTS[updates.environment]}`}
                 {" · "}
-                <span>{isMac ? "macOS" : "System"}</span>
+                <span>{isMac ? "macOS" : t("System")}</span>
                 {updates.os === null ? null : ` ${updates.os}`}
               </p>
             </div>
@@ -966,7 +1006,9 @@ function UpdatesSection() {
               }
               onClick={updates.check}
               size="sm"
-              title={updates.unavailable ?? "Ask GitHub for the newest release"}
+              title={
+                updates.unavailable ?? t("Ask GitHub for the newest release")
+              }
               variant="outline"
             >
               {updates.isChecking ? (
@@ -974,7 +1016,7 @@ function UpdatesSection() {
               ) : (
                 <RefreshCwIcon data-icon="inline-start" />
               )}
-              Check now
+              {t("Check now")}{" "}
             </Button>
           </div>
 
@@ -990,13 +1032,16 @@ function UpdatesSection() {
           </p>
           {updatesItself ? (
             <p className="text-muted-foreground text-sm leading-[18px]">
-              Installing an update restarts the app. Finish active turns before
-              installing.
+              {t(
+                "Installing an update restarts the app. Finish active turns before installing."
+              )}{" "}
             </p>
           ) : null}
 
           {updates.error === null ? null : (
-            <p className="text-destructive text-xs">{updates.error}</p>
+            <p className="text-destructive text-xs">
+              {translateMessage(updates.error)}
+            </p>
           )}
         </div>
       </Group>
@@ -1005,10 +1050,13 @@ function UpdatesSection() {
         <Group
           description={
             release.date === null
-              ? "Newer than this build"
-              : `Published ${shortDay(release.date)}, newer than this build`
+              ? t("Newer than this build")
+              : t(
+                  "Published {0}, newer than this build",
+                  shortDay(release.date)
+                )
           }
-          title={`${release.version} is ready`}
+          title={t("{0} is ready", release.version)}
         >
           <div className="grid min-w-0 gap-4">
             {release.body ? (
@@ -1034,12 +1082,13 @@ function UpdatesSection() {
                 size="sm"
               >
                 <CircleArrowUpIcon data-icon="inline-start" />
-                Install and restart
+                {t("Install and restart")}{" "}
               </Button>
               {hasRunningTurns && !updates.isInstalling ? (
                 <span className="text-warning-foreground text-xs">
-                  A turn is still running — installing restarts the app and
-                  stops it.
+                  {t(
+                    "A turn is still running — installing restarts the app and stops it."
+                  )}{" "}
                 </span>
               ) : null}
             </div>
@@ -1068,11 +1117,11 @@ function AccountsSection() {
             ) : (
               <RotateCwIcon data-icon="inline-start" />
             )}
-            Recheck
+            {t("Recheck")}{" "}
           </Button>
         }
-        description="Sign in to at least one provider to start a turn."
-        title="AI accounts"
+        description={t("Sign in to at least one provider to start a turn.")}
+        title={t("AI accounts")}
       >
         <div className="@container/accounts flex flex-col gap-4">
           {AGENT_PROVIDERS.map((provider) => (
@@ -1091,10 +1140,10 @@ function AccountsSection() {
 }
 
 const STATE_LABELS = {
-  failed: "Action needed",
-  ok: "Signed in",
-  pending: "Checking",
-  warn: "Check",
+  failed: t("Action needed"),
+  ok: t("Signed in"),
+  pending: t("Checking"),
+  warn: t("Check"),
 } satisfies Record<EnvironmentState, string>;
 
 function AccountRow({
@@ -1123,11 +1172,12 @@ function AccountRow({
     }
   }, [isFocused]);
   const onManage = useCallback(() => setExpanded((value) => !value), []);
-  const action = row?.state === "ok" ? "Manage" : "Set up";
-  const unknownStatus = isChecking ? "Checking…" : "Not checked yet";
+  const action = row?.state === "ok" ? t("Manage") : t("Set up");
+  const unknownStatus = isChecking ? t("Checking…") : t("Not checked yet");
   let status = row === undefined ? unknownStatus : STATE_LABELS[row.state];
   if (row?.state === "failed" && row.fix?.type === "provider") {
-    status = row.fix.step === "install" ? "Not installed" : "Sign-in required";
+    status =
+      row.fix.step === "install" ? t("Not installed") : t("Sign-in required");
   }
 
   return (
@@ -1178,7 +1228,7 @@ function AccountStatus({
   if (row === undefined) {
     return (
       <span className="text-muted-foreground text-xs">
-        {isChecking ? "Checking…" : "Not checked yet"}
+        {isChecking ? t("Checking…") : t("Not checked yet")}
       </span>
     );
   }
@@ -1186,12 +1236,12 @@ function AccountStatus({
   return (
     <div className="flex flex-col gap-0.5">
       <span className="text-muted-foreground text-xs leading-snug">
-        {row.title}
+        {translateMessage(row.title)}
       </span>
 
       {row.detail === null ? null : (
         <span className="whitespace-pre-wrap break-words text-muted-foreground text-xs leading-snug">
-          {row.detail}
+          {translateMessage(row.detail)}
         </span>
       )}
 
@@ -1215,7 +1265,7 @@ function AccountStatus({
             ) : (
               <CopyIcon data-icon="inline-start" />
             )}
-            {copied === row.fix.command ? "Copied" : "Copy"}
+            {copied === row.fix.command ? t("Copied") : t("Copy")}
           </Button>
         </span>
       ) : null}

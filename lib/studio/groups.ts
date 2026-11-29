@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import {
   activeForm,
   currentTasks,
@@ -190,8 +191,8 @@ export function sessionMeta(row: SessionRow, now: number): SessionMeta | null {
   if (row.status === "waiting") {
     const parts = [
       row.askedAt === null
-        ? "Waiting"
-        : `Waiting ${elapsedTime(row.askedAt, now)}`,
+        ? t("Waiting")
+        : t("Waiting {0}", elapsedTime(row.askedAt, now)),
       row.tool,
     ];
     return { isError: false, text: parts.filter(Boolean).join(" · ") };
@@ -199,7 +200,7 @@ export function sessionMeta(row: SessionRow, now: number): SessionMeta | null {
 
   if (row.status === "running") {
     const parts = [
-      row.task ?? "Running",
+      row.task ?? t("Running"),
       row.progress === null
         ? null
         : `${row.progress.done}/${row.progress.total}`,

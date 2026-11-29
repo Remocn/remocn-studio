@@ -17,6 +17,7 @@ import type { Environment } from "@/hooks/use-environment";
 import { useOnline } from "@/hooks/use-online";
 import { usePlatform } from "@/hooks/use-platform";
 import { usePresence } from "@/hooks/use-presence";
+import { t, translateMessage } from "@/lib/i18n";
 import {
   downloadPercent,
   NODE_DOWNLOAD_URL,
@@ -61,7 +62,7 @@ export function EnvironmentChecklist({
 
   return (
     <AboveComposer isLeaving={presence.isLeaving}>
-      <NoticeCard aria-label="Environment checklist">
+      <NoticeCard aria-label={t("Environment checklist")}>
         <header className="flex items-center justify-between gap-3">
           <h3 className="font-medium text-xs">
             {troubleHeading(environment.troubles)}
@@ -77,7 +78,7 @@ export function EnvironmentChecklist({
             ) : (
               <RotateCwIcon data-icon="inline-start" />
             )}
-            Recheck
+            {t("Recheck")}{" "}
           </Button>
         </header>
 
@@ -93,7 +94,7 @@ export function EnvironmentChecklist({
 
         {environment.error === null ? null : (
           <p className="text-destructive text-xs" role="alert">
-            {environment.error}
+            {translateMessage(environment.error)}
           </p>
         )}
       </NoticeCard>
@@ -119,8 +120,9 @@ function NodeInstallerFix({ environment }: { environment: Environment }) {
   if (!online) {
     return (
       <p className="text-muted-foreground text-xs leading-snug">
-        You are offline, so the studio cannot fetch the Node.js installer.
-        Connect and press Recheck.
+        {t(
+          "You are offline, so the studio cannot fetch the Node.js installer. Connect and press Recheck."
+        )}{" "}
       </p>
     );
   }
@@ -138,11 +140,13 @@ function NodeInstallerFix({ environment }: { environment: Environment }) {
         ) : (
           <DownloadIcon data-icon="inline-start" />
         )}
-        Install Node.js
+        {t("Install Node.js")}{" "}
       </Button>
       {environment.isInstallingNode ? (
         <span className="text-muted-foreground text-xs tabular-nums">
-          {percent === null ? "Downloading…" : `Downloading… ${percent}%`}
+          {percent === null
+            ? t("Downloading…")
+            : t("Downloading… {0}%", percent)}
         </span>
       ) : null}
     </div>
@@ -157,8 +161,9 @@ function NodeDownloadFix({ environment }: { environment: Environment }) {
   if (!online) {
     return (
       <p className="text-muted-foreground text-xs leading-snug">
-        You are offline, so the Node.js download page cannot be reached. Connect
-        and press Recheck.
+        {t(
+          "You are offline, so the Node.js download page cannot be reached. Connect and press Recheck."
+        )}{" "}
       </p>
     );
   }
@@ -173,12 +178,13 @@ function NodeDownloadFix({ environment }: { environment: Environment }) {
           variant="outline"
         >
           <ExternalLinkIcon data-icon="inline-start" />
-          Install Node.js
+          {t("Install Node.js")}{" "}
         </Button>
       </div>
       <p className="text-muted-foreground text-xs leading-snug">
-        Opens the Node.js download page. Your distribution’s package manager, or
-        a version manager such as mise or nvm, installs it too.
+        {t(
+          "Opens the Node.js download page. Your distribution’s package manager, or a version manager such as mise or nvm, installs it too."
+        )}{" "}
       </p>
     </div>
   );
@@ -204,11 +210,11 @@ function CheckRow({
       />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="text-xs leading-snug">{check.title}</p>
+        <p className="text-xs leading-snug">{translateMessage(check.title)}</p>
 
         {check.detail === null ? null : (
           <p className="whitespace-pre-wrap break-words text-muted-foreground text-xs leading-snug">
-            {check.detail}
+            {translateMessage(check.detail)}
           </p>
         )}
 
@@ -228,7 +234,7 @@ function CheckRow({
               ) : (
                 <CopyIcon data-icon="inline-start" />
               )}
-              {copied === check.fix.command ? "Copied" : "Copy"}
+              {copied === check.fix.command ? t("Copied") : t("Copy")}
             </Button>
           </div>
         ) : null}
@@ -254,7 +260,7 @@ function CheckRow({
               ) : (
                 <ArrowUpCircleIcon data-icon="inline-start" />
               )}
-              Upgrade Remotion
+              {t("Upgrade Remotion")}{" "}
             </Button>
             {environment.output === null ? null : (
               <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground text-xs">
@@ -275,7 +281,7 @@ function CheckRow({
               {environment.isInstalling ? (
                 <Spinner className="size-3" data-icon="inline-start" />
               ) : null}
-              Install dependencies
+              {t("Install dependencies")}{" "}
             </Button>
             {environment.output === null ? null : (
               <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground text-xs">

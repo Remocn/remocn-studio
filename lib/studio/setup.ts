@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { EnvironmentCheck } from "@/shared/ipc";
 import {
   type AgentProvider,
@@ -47,16 +48,16 @@ function stateAt(index: number, current: number): StageState {
 
 export function providerStatus(
   row: EnvironmentCheck | undefined
-): "Sign in" | "Not installed" | "Unavailable" | null {
+): string | null {
   if (row === undefined || row.state !== "failed") {
     return null;
   }
 
   const step = pendingStep(row);
   if (step === "signin") {
-    return "Sign in";
+    return t("Sign in");
   }
-  return step === "install" ? "Not installed" : "Unavailable";
+  return step === "install" ? t("Not installed") : t("Unavailable");
 }
 
 export function failedProviders(

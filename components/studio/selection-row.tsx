@@ -14,6 +14,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { Selection } from "@/hooks/use-selections";
+import { t } from "@/lib/i18n";
 import { relativeTo } from "@/lib/studio/activity";
 import { frameTime } from "@/lib/studio/time";
 import { titleOf } from "@/lib/studio/tuning";
@@ -103,7 +104,11 @@ function SelectionChip({
         <TooltipTrigger
           render={
             <Button
-              aria-label={`Show ${labelOf(item)} at ${frameTime(element.frame, element.fps)}`}
+              aria-label={t(
+                "Show {0} at {1}",
+                labelOf(item),
+                frameTime(element.frame, element.fps)
+              )}
               className="gap-1 font-normal"
               onClick={show}
               size="xs"
@@ -136,7 +141,7 @@ function SelectionChip({
       </Tooltip>
 
       <Button
-        aria-label={`Remove ${labelOf(item)}`}
+        aria-label={t("Remove {0}", labelOf(item))}
         className="relative size-5 after:absolute after:-inset-1"
         onClick={remove}
         size="icon-xs"
@@ -164,21 +169,21 @@ function labelOf(item: Selection): string {
 
 function statusOf(item: Selection, changes: number, written: boolean): string {
   if (item.stale) {
-    return "Preview changed";
+    return t("Preview changed");
   }
 
   return written
-    ? `${changes} to the code`
+    ? t("{0} to the code", changes)
     : `${changes} change${changes === 1 ? "" : "s"}`;
 }
 
 function plainLabel(element: PromptElement): string {
-  return element.component ?? element.scene?.name ?? "Element";
+  return element.component ?? element.scene?.name ?? t("Element");
 }
 
 function whereOf(element: PromptElement, cwd: string | null): string {
   if (element.file === null) {
-    return "No source location — the markup and frame travel without one.";
+    return t("No source location — the markup and frame travel without one.");
   }
 
   return [relativeTo(element.file, cwd), element.line, element.column]

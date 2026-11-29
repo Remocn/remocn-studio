@@ -23,6 +23,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { ProviderAccounts } from "@/hooks/use-provider-accounts";
+import { t } from "@/lib/i18n";
 import { modelLabelOf, PROVIDER_MODELS } from "@/lib/studio/models";
 import { providerStatus } from "@/lib/studio/setup";
 import type { EnvironmentCheck } from "@/shared/ipc";
@@ -58,10 +59,10 @@ export function ModelMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            aria-label={`Model: ${label}`}
+            aria-label={t("Model: {0}", label)}
             className="min-w-0 shrink"
             size="sm"
-            title={`Model: ${label}`}
+            title={t("Model: {0}", label)}
             variant="ghost"
           />
         }
@@ -72,7 +73,7 @@ export function ModelMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto min-w-56">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Model</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("Model")}</DropdownMenuLabel>
           {AGENT_PROVIDERS.map((candidate) => (
             <ProviderGroup
               accounts={accounts}
@@ -96,8 +97,9 @@ export function ModelMenu({
   );
 }
 
-export const LOCKED_REASON =
-  "This chat already speaks another provider — start a new chat to switch.";
+export const LOCKED_REASON = t(
+  "This chat already speaks another provider — start a new chat to switch."
+);
 
 function ProviderGroup({
   accounts,
@@ -229,8 +231,8 @@ function disabledReason(
   }
   if (row !== undefined && row.state === "failed") {
     return row.detail === null
-      ? "Opens Settings › AI Accounts."
-      : `${row.detail}\n\nOpens Settings › AI Accounts.`;
+      ? t("Opens Settings › AI Accounts.")
+      : `${row.detail}\n\n${t("Opens Settings › AI Accounts.")}`;
   }
   return null;
 }

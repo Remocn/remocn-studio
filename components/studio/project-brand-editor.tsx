@@ -25,6 +25,7 @@ import { TabsPanel } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useAsyncAction } from "@/hooks/use-async-action";
 import { errorMessage } from "@/lib/error-message";
+import { t, translateMessage } from "@/lib/i18n";
 import { addBrandFile, importGoogleFont } from "@/lib/studio/projects";
 import { type BrandFile, emptyBrand, type ProjectBrand } from "@/shared/brand";
 import { DialKitSurface } from "./dialkit-surface";
@@ -105,7 +106,7 @@ export function ProjectBrandEditor({
   const imageError = useCallback(
     () =>
       setFileError(
-        "A logo could not be previewed. Check its file before saving."
+        t("A logo could not be previewed. Check its file before saving.")
       ),
     []
   );
@@ -185,7 +186,7 @@ export function ProjectBrandEditor({
             },
           ],
           multiple: false,
-          title: "Choose a brand file",
+          title: t("Choose a brand file"),
         });
         if (!path) {
           return;
@@ -203,7 +204,7 @@ export function ProjectBrandEditor({
         }
         const font = brand.typography[role] ?? {
           fallback: "sans-serif",
-          family: file.font?.family ?? "Custom font",
+          family: file.font?.family ?? t("Custom font"),
           files: [],
           licenses: [],
         };
@@ -294,7 +295,7 @@ export function ProjectBrandEditor({
   );
   return (
     <fieldset className="contents" disabled={loading}>
-      <legend className="sr-only">Brand settings</legend>
+      <legend className="sr-only">{t("Brand settings")}</legend>
       <TabsPanel className="grid gap-4" keepMounted value="brand">
         <div
           className={importAtTop || reviewingImport ? "order-first" : "order-1"}
@@ -310,9 +311,9 @@ export function ProjectBrandEditor({
         </div>
         <div className={reviewingImport ? "hidden" : "grid gap-4"}>
           <ProjectSettingsRow
-            description="Used for new videos in this project."
+            description={t("Used for new videos in this project.")}
             htmlFor="brand-name"
-            title="Brand name"
+            title={t("Brand name")}
           >
             <Input
               className="w-full"
@@ -332,14 +333,14 @@ export function ProjectBrandEditor({
                   }
                 >
                   <PlusIcon />
-                  Add color
+                  {t("Add color")}{" "}
                 </PopoverTrigger>
                 <PopoverContent className="grid w-64 gap-3 p-3">
                   <Label
                     className="grid gap-2 text-sm"
                     htmlFor="brand-color-name"
                   >
-                    Additional color name
+                    {t("Additional color name")}{" "}
                   </Label>
                   <Input
                     id="brand-color-name"
@@ -355,13 +356,13 @@ export function ProjectBrandEditor({
                     size="sm"
                     type="button"
                   >
-                    Add color
+                    {t("Add color")}{" "}
                   </Button>
                 </PopoverContent>
               </Popover>
             }
-            description="The core palette for your videos."
-            title="Colors"
+            description={t("The core palette for your videos.")}
+            title={t("Colors")}
           >
             <DialKitSurface targetId={`project-brand-colors-${projectId}`}>
               <div className="grid @min-[480px]:grid-cols-3 grid-cols-1 gap-3">
@@ -383,16 +384,16 @@ export function ProjectBrandEditor({
               </div>
             </DialKitSurface>
           </ProjectSettingsGroup>
-          <ProjectSettingsGroup title="Logos">
+          <ProjectSettingsGroup title={t("Logos")}>
             <div className="grid @min-[480px]:grid-cols-3 grid-cols-1 gap-3">
               {LOGO_ROLES.map((role) => (
                 <div className="grid gap-2" key={role}>
                   <span className="text-muted-foreground text-sm">
                     {
                       {
-                        mark: "Brand mark",
-                        onDark: "On dark",
-                        onLight: "On light",
+                        mark: t("Brand mark"),
+                        onDark: t("On dark"),
+                        onLight: t("On light"),
                       }[role]
                     }
                   </span>
@@ -404,7 +405,7 @@ export function ProjectBrandEditor({
                   >
                     {brand.logos[role] ? (
                       <Image
-                        alt={`${role} logo preview`}
+                        alt={t("{0} logo preview", role)}
                         className="max-h-full max-w-full object-contain"
                         height={80}
                         onError={imageError}
@@ -415,7 +416,9 @@ export function ProjectBrandEditor({
                         width={160}
                       />
                     ) : (
-                      <span className="text-neutral-500 text-xs">No logo</span>
+                      <span className="text-neutral-500 text-xs">
+                        {t("No logo")}
+                      </span>
                     )}
                   </div>
                   <Button
@@ -425,7 +428,7 @@ export function ProjectBrandEditor({
                     value={`logo:${role}`}
                     variant="secondary"
                   >
-                    Choose file
+                    {t("Choose file")}{" "}
                   </Button>
                   {brand.logos[role] ? (
                     <Button
@@ -435,7 +438,7 @@ export function ProjectBrandEditor({
                       value={`logo:${role}`}
                       variant="ghost"
                     >
-                      Remove
+                      {t("Remove")}{" "}
                     </Button>
                   ) : null}
                 </div>
@@ -449,8 +452,10 @@ export function ProjectBrandEditor({
       </TabsPanel>
       <TabsPanel className="grid gap-4" keepMounted value="typography">
         <ProjectSettingsGroup
-          description="Choose a family for each role. Open a row to manage styles and licenses."
-          title="Fonts"
+          description={t(
+            "Choose a family for each role. Open a row to manage styles and licenses."
+          )}
+          title={t("Fonts")}
         >
           {FONT_ROLES.map((role) => {
             const font = brand.typography[role];
@@ -460,15 +465,15 @@ export function ProjectBrandEditor({
                   <span>
                     {
                       {
-                        body: "Body text",
-                        display: "Headings",
-                        mono: "Code & numbers",
+                        body: t("Body text"),
+                        display: t("Headings"),
+                        mono: t("Code & numbers"),
                       }[role]
                     }
                   </span>
                   <span className="flex w-[min(280px,50%)] min-w-0 items-center justify-between gap-3 text-muted-foreground text-sm">
                     <span className="truncate">
-                      {font?.family || "Not set"}
+                      {font?.family || t("Not set")}
                     </span>
                     <ChevronDownIcon
                       aria-hidden="true"
@@ -478,17 +483,17 @@ export function ProjectBrandEditor({
                 </summary>
                 <div className="grid gap-4 pb-5">
                   <Label className="grid gap-2 text-sm capitalize">
-                    {role} font
+                    {role} {t("font")}{" "}
                     <Input
                       name={`font:${role}:family`}
                       onChange={changeText}
-                      placeholder="Not set"
+                      placeholder={t("Not set")}
                       value={font?.family ?? ""}
                     />
                   </Label>
                   {font ? (
                     <Label className="grid gap-1 text-sm">
-                      Fallback
+                      {t("Fallback")}{" "}
                       <Input
                         name={`font:${role}:fallback`}
                         onChange={changeText}
@@ -497,7 +502,7 @@ export function ProjectBrandEditor({
                     </Label>
                   ) : null}
                   <Label className="grid gap-2 text-sm">
-                    Download weights
+                    {t("Download weights")}{" "}
                     <Input
                       onChange={changeWeights}
                       placeholder="400;700 or 100..900"
@@ -511,7 +516,7 @@ export function ProjectBrandEditor({
                       value={`font:${role}`}
                       variant="outline"
                     >
-                      Add font file…
+                      {t("Add font file…")}{" "}
                     </Button>
                     <Button
                       disabled={!font?.family}
@@ -520,7 +525,7 @@ export function ProjectBrandEditor({
                       value={role}
                       variant="outline"
                     >
-                      Download from Google Fonts
+                      {t("Download from Google Fonts")}{" "}
                     </Button>
                     <Button
                       disabled={!font?.family}
@@ -529,7 +534,7 @@ export function ProjectBrandEditor({
                       value={`${role}:italic`}
                       variant="outline"
                     >
-                      Download italic
+                      {t("Download italic")}{" "}
                     </Button>
                   </div>
                   {font?.files.map((file, index) => (
@@ -541,10 +546,10 @@ export function ProjectBrandEditor({
                         {file.path.split("/").at(-1)}
                       </span>
                       <span className="break-all text-muted-foreground text-xs">
-                        Source: {file.source ?? "Local file"}
+                        {t("Source:")} {file.source ?? t("Local file")}
                       </span>
                       <Label>
-                        Weight or variable range
+                        {t("Weight or variable range")}{" "}
                         <Input
                           name={`face:${role}:${index}:weight`}
                           onChange={changeText}
@@ -552,16 +557,16 @@ export function ProjectBrandEditor({
                         />
                       </Label>
                       <Label>
-                        Style
+                        {t("Style")}{" "}
                         <NativeSelect
                           className="ml-2"
                           name={`face:${role}:${index}:style`}
                           onChange={changeText}
                           value={file.style}
                         >
-                          <option>normal</option>
-                          <option>italic</option>
-                          <option>oblique</option>
+                          <option>{t("normal")}</option>
+                          <option>{t("italic")}</option>
+                          <option>{t("oblique")}</option>
                         </NativeSelect>
                       </Label>
                       <Button
@@ -570,7 +575,7 @@ export function ProjectBrandEditor({
                         value={`face:${role}:${index}`}
                         variant="ghost"
                       >
-                        Remove file
+                        {t("Remove file")}{" "}
                       </Button>
                     </div>
                   ))}
@@ -583,7 +588,7 @@ export function ProjectBrandEditor({
                           value={`license:${role}`}
                           variant="ghost"
                         >
-                          Add license file…
+                          {t("Add license file…")}{" "}
                         </Button>
                         <Button
                           onClick={removeFile}
@@ -591,7 +596,7 @@ export function ProjectBrandEditor({
                           value={`font:${role}`}
                           variant="ghost"
                         >
-                          Clear font
+                          {t("Clear font")}{" "}
                         </Button>
                       </div>
                       {font.licenses.map((file) => (
@@ -599,15 +604,16 @@ export function ProjectBrandEditor({
                           className="break-all text-muted-foreground text-xs"
                           key={file.path}
                         >
-                          License: {file.path.split("/").at(-1)}
+                          {t("License:")} {file.path.split("/").at(-1)}
                         </p>
                       ))}
                     </>
                   ) : null}
                   {font && font.files.length === 0 ? (
                     <p className="text-muted-foreground text-sm">
-                      No local files. Add the required styles for portable
-                      rendering.
+                      {t(
+                        "No local files. Add the required styles for portable rendering."
+                      )}{" "}
                     </p>
                   ) : null}
                 </div>
@@ -632,8 +638,10 @@ export function ProjectBrandEditor({
       </TabsPanel>
       <TabsPanel className="grid gap-4" keepMounted value="guidelines">
         <ProjectSettingsGroup
-          description="Guide the wording, logo placement and movement in your videos."
-          title="Voice & guidelines"
+          description={t(
+            "Guide the wording, logo placement and movement in your videos."
+          )}
+          title={t("Voice & guidelines")}
         >
           {(["description", "preferred", "avoided"] as const).map((key) => (
             <ProjectSettingsRow
@@ -642,9 +650,9 @@ export function ProjectBrandEditor({
               layout="multiline"
               title={
                 {
-                  avoided: "Wording to avoid",
-                  description: "Tone of voice",
-                  preferred: "Preferred wording",
+                  avoided: t("Wording to avoid"),
+                  description: t("Tone of voice"),
+                  preferred: t("Preferred wording"),
                 }[key]
               }
             >
@@ -660,7 +668,7 @@ export function ProjectBrandEditor({
           <ProjectSettingsRow
             htmlFor="brand-logo-rules"
             layout="multiline"
-            title="Logo usage rules"
+            title={t("Logo usage rules")}
           >
             <Textarea
               className="min-h-15 w-full rounded-md px-[9px] py-2.5 leading-[18px]"
@@ -673,7 +681,7 @@ export function ProjectBrandEditor({
           <ProjectSettingsRow
             htmlFor="brand-motion"
             layout="multiline"
-            title="Motion character"
+            title={t("Motion character")}
           >
             <Textarea
               className="min-h-15 w-full rounded-md px-[9px] py-2.5 leading-[18px]"
@@ -684,10 +692,10 @@ export function ProjectBrandEditor({
             />
           </ProjectSettingsRow>
         </ProjectSettingsGroup>
-        <ProjectSettingsGroup title="Brand management">
+        <ProjectSettingsGroup title={t("Brand management")}>
           <ProjectSettingsRow
-            description="Remove the brand settings from this project."
-            title="Clear brand"
+            description={t("Remove the brand settings from this project.")}
+            title={t("Clear brand")}
           >
             <Button
               disabled={!value}
@@ -695,13 +703,13 @@ export function ProjectBrandEditor({
               type="button"
               variant="ghost"
             >
-              Clear brand
+              {t("Clear brand")}{" "}
             </Button>
           </ProjectSettingsRow>
           {brand.provenance.length ? (
             <details className="group">
               <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-4 py-1 text-muted-foreground text-sm outline-offset-4 [&::-webkit-details-marker]:hidden">
-                <span>Imported sources</span>
+                <span>{t("Imported sources")}</span>
                 <ChevronDownIcon
                   aria-hidden="true"
                   className="size-4 shrink-0 group-open:rotate-180"
@@ -723,12 +731,12 @@ export function ProjectBrandEditor({
       </TabsPanel>
       {loading ? (
         <p className="text-sm" role="status">
-          Importing brand files…
+          {t("Importing brand files…")}{" "}
         </p>
       ) : null}
       {error || fileError ? (
         <p className="text-destructive text-sm" role="alert">
-          {error ?? fileError}
+          {translateMessage(error ?? fileError)}
         </p>
       ) : null}
     </fieldset>
@@ -782,7 +790,7 @@ function BrandFontPreview({
       })
       .catch(() => {
         if (alive) {
-          setError("A font could not load. Preview is using the fallback.");
+          setError(t("A font could not load. Preview is using the fallback."));
         }
       });
     return () => {
@@ -826,12 +834,13 @@ function BrandFontPreview({
       </p>
       {missing ? (
         <p className="mt-3 break-words text-xs leading-relaxed" role="status">
-          Missing glyphs: {missing}. These characters use the fallback.
+          {t("Missing glyphs:")} {missing}
+          {t(". These characters use the fallback.")}{" "}
         </p>
       ) : null}
       {error ? (
         <p className="mt-3 break-words text-xs leading-relaxed" role="alert">
-          {error}
+          {translateMessage(error)}
         </p>
       ) : null}
     </div>

@@ -1,4 +1,5 @@
 import { Effect } from "effect";
+import { t } from "@/lib/i18n";
 import {
   newRequestId,
   requestSidecar,
@@ -66,7 +67,11 @@ export function stageRows(
 ): readonly StageRow[] {
   return stages.map((stage) => ({
     stage,
-    template: stageTemplate(stage.stage),
+    template: {
+      ...stageTemplate(stage.stage),
+      activeForm: t(stageTemplate(stage.stage).activeForm),
+      title: t(stageTemplate(stage.stage).title),
+    },
   }));
 }
 
@@ -100,8 +105,8 @@ export function pipelineLabel(
 
   const active = activeStage(stages);
   if (active === null) {
-    return "Video";
+    return t("Video");
   }
   const template = stageTemplate(active.stage);
-  return working ? template.activeForm : template.title;
+  return t(working ? template.activeForm : template.title);
 }

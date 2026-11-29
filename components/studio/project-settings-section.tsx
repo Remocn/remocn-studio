@@ -9,6 +9,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { useAsyncAction } from "@/hooks/use-async-action";
 import { useFolderPicker } from "@/hooks/use-folder-picker";
 import { useProjectSettings } from "@/hooks/use-project-settings";
+import { t } from "@/lib/i18n";
 import { fileManagerName } from "@/lib/studio/platform";
 import { cancelProjectMove, moveProject } from "@/lib/studio/projects";
 import { revealInFinder } from "@/lib/studio/shell";
@@ -39,12 +40,14 @@ export function ProjectSettingsSection() {
     return (
       <div className="grid gap-3">
         <p>
-          Open or create a project to configure its name, location and brand.
+          {t(
+            "Open or create a project to configure its name, location and brand."
+          )}{" "}
         </p>
         <div className="flex gap-2">
-          <Button onClick={openProject}>Open project…</Button>
+          <Button onClick={openProject}>{t("Open project…")}</Button>
           <Button onClick={studio.newProject.open} variant="outline">
-            Create project…
+            {t("Create project…")}{" "}
           </Button>
         </div>
       </div>
@@ -58,9 +61,9 @@ function ProjectForm({ project }: { project: Project }) {
     useProjectSettings(project.id, studio.reloadProjects, project.path);
   const { run, error: actionError } = useAsyncAction();
   const { pick, error: pickerError } = useFolderPicker(
-    "Choose the new parent folder"
+    t("Choose the new parent folder")
   );
-  const locate = useFolderPicker("Locate the project folder");
+  const locate = useFolderPicker(t("Locate the project folder"));
   const visibleError = [error, actionError, pickerError, locate.error].find(
     Boolean
   );
@@ -90,7 +93,7 @@ function ProjectForm({ project }: { project: Project }) {
     if (!parent || phase) {
       return;
     }
-    setPhase("Preparing move…");
+    setPhase(t("Preparing move…"));
     try {
       const next = await run(
         moveProject(project.id, parent, (event) => setPhase(event.phase))
@@ -153,23 +156,23 @@ function ProjectForm({ project }: { project: Project }) {
       value={tab}
     >
       <TabsList
-        aria-label="Project settings"
+        aria-label={t("Project settings")}
         className="-m-0.5 mb-[7px]"
         variant="quiet"
       >
-        <TabsTab value="general">General</TabsTab>
-        <TabsTab value="brand">Brand</TabsTab>
-        <TabsTab value="typography">Typography</TabsTab>
-        <TabsTab value="guidelines">Guidelines</TabsTab>
+        <TabsTab value="general">{t("General")}</TabsTab>
+        <TabsTab value="brand">{t("Brand")}</TabsTab>
+        <TabsTab value="typography">{t("Typography")}</TabsTab>
+        <TabsTab value="guidelines">{t("Guidelines")}</TabsTab>
       </TabsList>
       <form className="contents" id="project-settings-form" onSubmit={submit}>
         <TabsPanel className="flex-1" keepMounted value="general">
-          <ProjectSettingsGroup title="General">
+          <ProjectSettingsGroup title={t("General")}>
             {draft ? (
               <ProjectSettingsRow
-                description="How this project appears in the studio."
+                description={t("How this project appears in the studio.")}
                 htmlFor="project-name"
-                title="Project name"
+                title={t("Project name")}
               >
                 <Input
                   className="w-full"
@@ -184,14 +187,16 @@ function ProjectForm({ project }: { project: Project }) {
             ) : null}
             <div className="grid gap-4 py-3">
               <div className="grid gap-2">
-                <p className="text-[14px] leading-5">Location</p>
+                <p className="text-[14px] leading-5">{t("Location")}</p>
                 <p className="break-all font-mono text-muted-foreground text-sm leading-[18px]">
                   {project.path}
                 </p>
               </div>
               {project.missing ? (
                 <p className="text-destructive text-sm" role="alert">
-                  This folder is missing. Locate it to restore the project.
+                  {t(
+                    "This folder is missing. Locate it to restore the project."
+                  )}{" "}
                 </p>
               ) : null}
               <div className="flex flex-wrap gap-2">
@@ -203,7 +208,7 @@ function ProjectForm({ project }: { project: Project }) {
                   variant="secondary"
                 >
                   <FolderOpenIcon />
-                  Show in {fileManagerName()}
+                  {t("Show in")} {fileManagerName()}
                 </Button>
                 <Button
                   disabled={locationDisabled}
@@ -212,7 +217,7 @@ function ProjectForm({ project }: { project: Project }) {
                   type="button"
                   variant="secondary"
                 >
-                  Move project
+                  {t("Move project")}{" "}
                 </Button>
                 <Button
                   disabled={dirty || busy}
@@ -221,13 +226,13 @@ function ProjectForm({ project }: { project: Project }) {
                   type="button"
                   variant="secondary"
                 >
-                  Locate folder
+                  {t("Locate folder")}{" "}
                 </Button>
               </div>
               {parent ? (
                 <div className="grid gap-2 rounded-lg bg-field p-3">
                   <p className="break-all text-sm">
-                    Move to {parent}/{project.path.split("/").at(-1)}
+                    {t("Move to")} {parent}/{project.path.split("/").at(-1)}
                   </p>
                   <div className="flex gap-2">
                     <Button
@@ -235,7 +240,7 @@ function ProjectForm({ project }: { project: Project }) {
                       onClick={move}
                       type="button"
                     >
-                      Move project
+                      {t("Move project")}{" "}
                     </Button>
                     <Button
                       disabled={!canCancelMove}
@@ -243,7 +248,7 @@ function ProjectForm({ project }: { project: Project }) {
                       type="button"
                       variant="ghost"
                     >
-                      Cancel
+                      {t("Cancel")}{" "}
                     </Button>
                   </div>
                 </div>
@@ -258,10 +263,12 @@ function ProjectForm({ project }: { project: Project }) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 py-[15px]">
             <div className="grid gap-1.5">
               <h3 className="font-medium text-[14px] leading-5">
-                Brand for this project
+                {t("Brand for this project")}{" "}
               </h3>
               <p className="text-muted-foreground text-sm leading-[18px]">
-                Colors, typography and guidelines apply to new videos.
+                {t(
+                  "Colors, typography and guidelines apply to new videos."
+                )}{" "}
               </p>
             </div>
             <Button
@@ -271,13 +278,13 @@ function ProjectForm({ project }: { project: Project }) {
               variant="secondary"
             >
               <PencilIcon />
-              Edit brand
+              {t("Edit brand")}{" "}
             </Button>
           </div>
         </TabsPanel>
         {draft ? (
           <fieldset className="contents" disabled={unavailable}>
-            <legend className="sr-only">Project brand</legend>
+            <legend className="sr-only">{t("Project brand")}</legend>
             <ProjectBrandEditor
               brandActions={
                 <ProjectBrandApply
@@ -296,7 +303,7 @@ function ProjectForm({ project }: { project: Project }) {
         ) : null}
       </form>
       {draft || project.missing || error ? null : (
-        <p role="status">Loading project settings…</p>
+        <p role="status">{t("Loading project settings…")}</p>
       )}
       {visibleError ? (
         <p className="text-destructive text-sm" role="alert">
@@ -353,7 +360,7 @@ function ProjectSaveBar({
     <div className="sticky -bottom-2 mt-auto bg-background">
       <div className="flex min-h-14 flex-wrap items-center justify-end gap-2 py-2">
         <p className="me-auto text-muted-foreground text-sm" role="status">
-          {dirty ? "Unsaved changes" : "All changes saved"}
+          {dirty ? t("Unsaved changes") : t("All changes saved")}
         </p>
         <Button
           disabled={!dirty || busy}
@@ -362,7 +369,7 @@ function ProjectSaveBar({
           type="button"
           variant="secondary"
         >
-          Cancel changes
+          {t("Cancel changes")}{" "}
         </Button>
         <Button
           disabled={!canSave}
@@ -370,7 +377,7 @@ function ProjectSaveBar({
           size="sm"
           type="submit"
         >
-          {saving ? "Saving…" : "Save changes"}
+          {saving ? t("Saving…") : t("Save changes")}
         </Button>
       </div>
     </div>

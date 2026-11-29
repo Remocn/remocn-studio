@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useQuitGuard } from "@/hooks/use-quit-guard";
+import { t } from "@/lib/i18n";
 import { useStudio } from "./studio-provider";
 
 export function QuitGuard() {
@@ -21,21 +22,24 @@ export function QuitGuard() {
     <AlertDialog onOpenChange={guard.setAsking} open={guard.isAsking}>
       <AlertDialogPopup>
         <AlertDialogHeader>
-          <AlertDialogTitle>Quit while a turn is running?</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("Quit while a turn is running?")}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            Turns still running are stopped where they are. Whatever has already
-            been written to disk stays; the block being streamed is lost.
+            {t(
+              "Turns still running are stopped where they are. Whatever has already been written to disk stays; the block being streamed is lost."
+            )}{" "}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogClose render={<Button variant="outline" />}>
-            Keep working
+            {t("Keep working")}{" "}
           </AlertDialogClose>
           <AlertDialogClose
             onClick={guard.quitAnyway}
             render={<Button variant="destructive" />}
           >
-            Quit
+            {t("Quit")}{" "}
           </AlertDialogClose>
         </AlertDialogFooter>
       </AlertDialogPopup>

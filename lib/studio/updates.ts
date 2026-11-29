@@ -6,6 +6,7 @@ import {
 } from "@tauri-apps/plugin-updater";
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { decodeStudioBuild, type StudioBuild } from "@/shared/ipc";
 
 export class UpdateError extends Data.TaggedError("UpdateError")<{
@@ -41,8 +42,9 @@ export const fetchStudioBuild: Effect.Effect<StudioBuild, UpdateError> =
 // manifest's internals.
 const NO_PLATFORM = /in the response `platforms` object/;
 
-export const NO_BUILD_HERE =
-  "The newest release has no build for this system yet. Check again later.";
+export const NO_BUILD_HERE = t(
+  "The newest release has no build for this system yet. Check again later."
+);
 
 export function checkFailure(cause: unknown): UpdateError {
   const message = errorMessage(cause);
@@ -110,8 +112,8 @@ export function downloadedShare(download: Download): number | null {
 export function downloadedLabel(download: Download): string {
   const share = downloadedShare(download);
   return share === null
-    ? `Downloading — ${megabytes(download.received)}`
-    : `Downloading — ${share}%`;
+    ? t("Downloading — {0}", megabytes(download.received))
+    : t("Downloading — {0}%", share);
 }
 
 function megabytes(bytes: number): string {

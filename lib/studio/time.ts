@@ -1,3 +1,5 @@
+import { locale, t } from "@/lib/i18n";
+
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
@@ -6,7 +8,7 @@ const WEEK = 7 * DAY;
 
 export function frameTime(frame: number, fps: number): string {
   if (!(Number.isFinite(fps) && fps > 0)) {
-    return `frame ${frame}`;
+    return t("frame {0}", frame);
   }
 
   const total = Math.max(0, frame) / fps;
@@ -37,19 +39,19 @@ export function relativeTime(at: number, now: number): string {
   const elapsed = Math.max(0, now - at);
 
   if (elapsed < MINUTE) {
-    return "just now";
+    return t("just now");
   }
   if (elapsed < HOUR) {
-    return `${Math.floor(elapsed / MINUTE)}m ago`;
+    return t("{0}m ago", Math.floor(elapsed / MINUTE));
   }
   if (elapsed < DAY) {
-    return `${Math.floor(elapsed / HOUR)}h ago`;
+    return t("{0}h ago", Math.floor(elapsed / HOUR));
   }
   if (elapsed < WEEK) {
-    return `${Math.floor(elapsed / DAY)}d ago`;
+    return t("{0}d ago", Math.floor(elapsed / DAY));
   }
 
-  return new Date(at).toLocaleDateString(undefined, {
+  return new Date(at).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
   });
@@ -59,37 +61,37 @@ export function elapsedTime(since: number, now: number): string {
   const elapsed = Math.max(0, now - since);
 
   if (elapsed < MINUTE) {
-    return "<1m";
+    return t("<1m");
   }
   if (elapsed < HOUR) {
-    return `${Math.floor(elapsed / MINUTE)}m`;
+    return t("{0}m", Math.floor(elapsed / MINUTE));
   }
   if (elapsed < DAY) {
     const hours = Math.floor(elapsed / HOUR);
     const minutes = Math.floor((elapsed % HOUR) / MINUTE);
-    return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}m`;
+    return minutes === 0 ? t("{0}h", hours) : t("{0}h {1}m", hours, minutes);
   }
 
-  return `${Math.floor(elapsed / DAY)}d`;
+  return t("{0}d", Math.floor(elapsed / DAY));
 }
 
 export function runningTime(since: number, now: number): string {
   const elapsed = Math.max(0, now - since);
 
   if (elapsed < MINUTE) {
-    return `${Math.floor(elapsed / SECOND)}s`;
+    return t("{0}s", Math.floor(elapsed / SECOND));
   }
   if (elapsed < HOUR) {
     const minutes = Math.floor(elapsed / MINUTE);
     const seconds = Math.floor((elapsed % MINUTE) / SECOND);
-    return `${minutes}m ${seconds}s`;
+    return t("{0}m {1}s", minutes, seconds);
   }
 
   return elapsedTime(since, now);
 }
 
 export function shortDay(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
   });

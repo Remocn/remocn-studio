@@ -21,6 +21,7 @@ import type {
   CommandPalette as Palette,
   PaletteGroup,
 } from "@/hooks/use-command-palette";
+import { t } from "@/lib/i18n";
 import {
   type Command as Entry,
   formatShortcut,
@@ -41,7 +42,7 @@ function renderItem(entry: Entry) {
 
   return (
     <CommandItem
-      aria-label={entry.checked ? `${entry.title}, open` : undefined}
+      aria-label={entry.checked ? t("{0}, open", entry.title) : undefined}
       className={cn("flex-wrap", isDisabled && "opacity-64")}
       data-command={entry.id}
       disabled={isDisabled}
@@ -83,7 +84,7 @@ function renderGroup(group: PaletteGroup) {
 export function CommandPalette({ palette }: { palette: Palette }) {
   return (
     <CommandDialog onOpenChange={palette.setOpen} open={palette.isOpen}>
-      <CommandDialogPopup aria-label="Commands">
+      <CommandDialogPopup aria-label={t("Commands")}>
         <Command
           filter={null}
           items={palette.groups}
@@ -94,24 +95,24 @@ export function CommandPalette({ palette }: { palette: Palette }) {
           <CommandPanel>
             <CommandInput
               onKeyDown={palette.onInputKeyDown}
-              placeholder="Search actions, videos and projects"
+              placeholder={t("Search actions, videos and projects")}
             />
             <CommandList onClick={palette.onPick}>{renderGroup}</CommandList>
-            <CommandEmpty>Nothing matches.</CommandEmpty>
+            <CommandEmpty>{t("Nothing matches.")}</CommandEmpty>
           </CommandPanel>
           <CommandFooter>
             <span className="flex items-center gap-1.5">
               <Kbd>↑</Kbd>
               <Kbd>↓</Kbd>
-              to move
+              {t("to move")}{" "}
             </span>
             <span className="flex items-center gap-1.5">
               <Kbd>↵</Kbd>
-              to run
+              {t("to run")}{" "}
             </span>
             <span className="flex items-center gap-1.5">
               <Kbd>esc</Kbd>
-              to close
+              {t("to close")}{" "}
             </span>
           </CommandFooter>
         </Command>

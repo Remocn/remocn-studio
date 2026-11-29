@@ -3,6 +3,7 @@ import { DotmSquare11 } from "@/components/ui/dotm-square-11";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { resolveDmxColorTokens } from "@/lib/dotmatrix-core";
 import { usePrefersReducedMotion } from "@/lib/dotmatrix-hooks";
+import { t } from "@/lib/i18n";
 import {
   STRIP_COLUMNS,
   STRIP_RINGS,
@@ -96,9 +97,9 @@ export function Thinking({
       <ThinkingMark className="shrink-0 self-center" />
       <MarkerContent
         className={cn("min-w-0 truncate", shimmer && "shimmer")}
-        title={label ?? "Thinking…"}
+        title={label ?? t("Thinking…")}
       >
-        {label ?? "Thinking…"}
+        {label ?? t("Thinking…")}
       </MarkerContent>
       {startedAt === null ? null : (
         <span className="shrink-0 text-muted-foreground text-xs tabular-nums">

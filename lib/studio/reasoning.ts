@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { AgentEvent, TranscriptEntry } from "@/shared/ipc";
 import type { ToolVerb } from "@/shared/providers";
 import { activityTarget, targetText, toolName } from "./activity";
@@ -17,16 +18,16 @@ const THOUGHT_LIMIT = 4000;
 const SENTENCE_END = /(?<=[.!?…])\s+|\n+/;
 
 const PHRASES: Record<ToolVerb, string | null> = {
-  create: "Creating",
-  edit: "Editing",
-  find: "Finding",
-  plan: "Planning",
-  read: "Reading",
-  run: "Running",
-  search: "Searching",
-  subagent: "Delegating",
+  create: t("Creating"),
+  edit: t("Editing"),
+  find: t("Finding"),
+  plan: t("Planning"),
+  read: t("Reading"),
+  run: t("Running"),
+  search: t("Searching"),
+  subagent: t("Delegating"),
   task: null,
-  web: "Browsing",
+  web: t("Browsing"),
 };
 
 export function appendLive(
@@ -60,7 +61,7 @@ function stepText(entry: TranscriptEntry, cwd: string | null): string | null {
   if (entry.kind !== "activity") {
     return null;
   }
-  const phrase = entry.verb ? PHRASES[entry.verb] : "Using";
+  const phrase = entry.verb ? PHRASES[entry.verb] : t("Using");
   if (phrase === null) {
     return null;
   }
@@ -116,7 +117,7 @@ function linesOf(
 
 export function workedLabel(durationMs: number | null, steps: number): string {
   if (durationMs !== null) {
-    return `Worked for ${runningTime(0, durationMs)}`;
+    return t("Worked for {0}", runningTime(0, durationMs));
   }
-  return `Worked · ${steps} ${steps === 1 ? "step" : "steps"}`;
+  return t("Worked · {0} {1}", steps, steps === 1 ? "step" : "steps");
 }

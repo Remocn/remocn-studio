@@ -8,6 +8,7 @@ import {
 } from "@/hooks/use-code-writes";
 import type { Selection } from "@/hooks/use-selections";
 import type { TurnActions } from "@/hooks/use-turns";
+import { t } from "@/lib/i18n";
 import { gatheredAsks, type PermissionAction } from "@/lib/studio/permission";
 import type { LiveLine } from "@/lib/studio/reasoning";
 import {
@@ -139,7 +140,9 @@ export function useOpenTurn({
   // it — the message waits in the composer with the reason on the button.
   const writesBlocked =
     videoId !== null && isVideoBusy(videoId)
-      ? "This video has a turn running, so the studio will not write to its files yet."
+      ? t(
+          "This video has a turn running, so the studio will not write to its files yet."
+        )
       : null;
 
   const runWrites = writes.run;
@@ -241,8 +244,9 @@ export function useOpenTurn({
         model: models[turn.provider] || null,
         playing: playing(),
         projectId,
-        prompt:
-          "Prepare this video for scene shaders. Preserve its content, timing, transitions and Inspect properties. Do not insert a shader yet.",
+        prompt: t(
+          "Prepare this video for scene shaders. Preserve its content, timing, transitions and Inspect properties. Do not insert a shader yet."
+        ),
         shaderPreparation: { provider: turn.provider, revision },
         videoId,
       });

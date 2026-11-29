@@ -1,4 +1,5 @@
 import { Data, Effect, Queue, Schema, Stream } from "effect";
+import { t } from "@/lib/i18n";
 import type {
   EntrySignal,
   MessageOf,
@@ -22,21 +23,27 @@ const MESSAGE_SOURCE = "remocn-preview";
 const BEHIND_MS = 8000;
 const SOURCE_MAP = /(\/\/# sourceMappingURL=)(\S+)\s*$/;
 
-const COMPILE_FAILED =
-  "The canvas preview could not compile. Restart the preview and try again.";
-const LOAD_FAILED =
-  "The canvas preview could not load. Restart the preview host and retry.";
-const PREPARE_SLOW =
-  "Preparing the canvas took too long. Restart the preview host and retry.";
-const INVALID_ADDRESS = "The preview returned an invalid resource address.";
-const BUNDLE_FAILED = "The video bundle could not load. Retry the preview.";
-const START_FAILED =
-  "The video bundle could not start. Fix the project or restart the preview host.";
-const RENDER_FAILED =
-  "The video could not render. Fix the project, then retry the preview.";
-const PAINT_SLOW = "The new version of the video took too long to draw.";
-const STALE =
-  "The latest change could not be shown. Showing the previous version.";
+const COMPILE_FAILED = t(
+  "The canvas preview could not compile. Restart the preview and try again."
+);
+const LOAD_FAILED = t(
+  "The canvas preview could not load. Restart the preview host and retry."
+);
+const PREPARE_SLOW = t(
+  "Preparing the canvas took too long. Restart the preview host and retry."
+);
+const INVALID_ADDRESS = t("The preview returned an invalid resource address.");
+const BUNDLE_FAILED = t("The video bundle could not load. Retry the preview.");
+const START_FAILED = t(
+  "The video bundle could not start. Fix the project or restart the preview host."
+);
+const RENDER_FAILED = t(
+  "The video could not render. Fix the project, then retry the preview."
+);
+const PAINT_SLOW = t("The new version of the video took too long to draw.");
+const STALE = t(
+  "The latest change could not be shown. Showing the previous version."
+);
 
 const Manifest = Schema.Struct({
   assets: Schema.String,
@@ -400,7 +407,7 @@ function evaluate(
     | undefined;
   Reflect.deleteProperty(window, "__remocnNativeBundle");
   if (failed || typeof runtime?.mount !== "function") {
-    throw new Error("The video bundle did not provide a canvas preview.");
+    throw new Error(t("The video bundle did not provide a canvas preview."));
   }
   return runtime;
 }
@@ -413,7 +420,7 @@ function mountSlot(
   options: NativePreviewOptions
 ): Slot {
   if (session.released) {
-    throw new Error("The canvas preview was closed.");
+    throw new Error(t("The canvas preview was closed."));
   }
 
   const host = document.createElement("div");
