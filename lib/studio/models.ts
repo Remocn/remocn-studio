@@ -104,19 +104,10 @@ export function modeChoices(
   };
 }
 
-// Codex's catalog is dynamic and account-shaped: thirteen explicit gpt-5.x
-// slugs from the CLI source and the wider lineup were probed against a
-// ChatGPT login (codex-cli 0.147.0) and every one answered 400 except Terra
-// and Luna. Sol is the third sibling in the source — refused on the probed
-// plan, plausibly open on higher tiers, and a refusal fails the turn with
-// the router's own sentence. "Default" (no model at all) is the one entry
-// that can never drift, so it leads. Astra is gated by the CLI, not the
-// plan: measured on the same login, codex-cli 0.148.0 answers 400 *"The
-// 'gpt-6-astra' model requires a newer version of Codex"* and 0.153.4 —
-// the first release carrying the slug — runs it. The GPT-6 Sol and Luna pair
-// and GPT-6.1 Sol follow the same gate: 0.153.4 answers 400 *"The
-// 'gpt-6.1-sol' model is not supported when using Codex with a ChatGPT
-// account"* and 0.159.3 runs all three on the same login.
+// Compatibility fallback if the installed CLI cannot answer model/list.
+// The picker normally uses the live catalog and effective default returned
+// by Codex, including the user's model_catalog_json. An empty model leaves
+// selection to the CLI's own configuration.
 export const CODEX_MODELS: readonly ModelChoice[] = [
   { label: "Default", value: "" },
   { label: "GPT-6.1 Sol", value: "gpt-6.1-sol" },

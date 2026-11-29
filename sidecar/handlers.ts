@@ -14,6 +14,7 @@ import { adapterFor, forgetChat } from "./agent/registry";
 import { answerSourceAsset } from "./agent/source";
 import { locate, openTurn, runTurn } from "./agent/turn";
 import { turnTools } from "./agent/turn-tools";
+import { codexModels } from "./codex/models";
 import { escapee } from "./contained";
 import { applyCrashConsent, isReporting } from "./crash";
 import { readProjectDocument, videoDocuments } from "./documents";
@@ -288,6 +289,11 @@ export const handlers: Handlers<HistoryStore | ProjectStore | VideoStore> = {
   "agent.source": ({ params }) =>
     answerSourceAsset(params).pipe(
       Effect.map((matched) => ({ matched })),
+      Effect.mapError((error) => new HandlerError({ message: error.message }))
+    ),
+
+  "codex.models": () =>
+    codexModels.pipe(
       Effect.mapError((error) => new HandlerError({ message: error.message }))
     ),
 

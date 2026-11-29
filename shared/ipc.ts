@@ -6,6 +6,7 @@ import {
   ProjectBrandApplication,
   ProjectBrandSnapshot,
 } from "./brand";
+import { CodexModels } from "./codex-models";
 import { DesignImport } from "./design-import";
 import {
   DEFAULT_FORMAT,
@@ -49,7 +50,7 @@ import {
 } from "./studio-document";
 import { TemplateDraft } from "./templates";
 
-export const SIDECAR_PROTOCOL = 40;
+export const SIDECAR_PROTOCOL = 41;
 
 export const SIDECAR_STATUS_EVENT = "sidecar://status";
 export const SIDECAR_NOTIFY_EVENT = "sidecar://notify";
@@ -81,6 +82,7 @@ export const METHOD_NAMES = [
   "agent.permission",
   "agent.prompt",
   "agent.source",
+  "codex.models",
   "crash.consent",
   "files.list",
   "history.blocks",
@@ -1261,6 +1263,11 @@ export const SIDECAR_METHODS = {
   "agent.source": {
     params: SourceAssetParams,
     result: SourceAssetAnswer,
+    stream: Schema.Never,
+  },
+  "codex.models": {
+    params: Schema.Null,
+    result: CodexModels,
     stream: Schema.Never,
   },
   "crash.consent": {
