@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { t } from "@/lib/i18n";
 
 import "@/components/dotmatrix-loader.css";
 import { useMemo } from "react";
@@ -778,7 +779,7 @@ export function DotMatrixBase({
   color = "currentColor",
   colorPreset,
   speed = 1,
-  ariaLabel = "Loading",
+  ariaLabel = t("Loading"),
   role = "status",
   className,
   pattern = "diamond",
@@ -1277,7 +1278,7 @@ export function DotMatrix3Base({
   color = "currentColor",
   colorPreset,
   speed = 1,
-  ariaLabel = "Loading",
+  ariaLabel = t("Loading"),
   role = "status",
   className,
   pattern = "full",

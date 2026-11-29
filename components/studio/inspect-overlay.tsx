@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useComment } from "@/hooks/use-comment";
 import { useElementSize } from "@/hooks/use-element-size";
 import type { Marker, PendingComment } from "@/hooks/use-inspect";
+import { t } from "@/lib/i18n";
 import { relativeTo } from "@/lib/studio/activity";
 import { boxOf, cardPlacement } from "@/lib/studio/card";
 import { VERBATIM_INPUT } from "@/lib/studio/text-input";
@@ -102,7 +103,7 @@ function CommentCard({
         title={whereOf(element, cwd)}
       >
         <span className="text-foreground">
-          {element.component ?? "This element"}
+          {element.component ?? t("This element")}
         </span>
         {" · "}
         {whereOf(element, cwd)}
@@ -110,11 +111,11 @@ function CommentCard({
 
       <Textarea
         {...VERBATIM_INPUT}
-        aria-label="What should change about this element?"
+        aria-label={t("What should change about this element?")}
         className="max-h-24 min-h-14 resize-none text-sm"
         onChange={comment.onChange}
         onKeyDown={comment.onKeyDown}
-        placeholder="What should change?"
+        placeholder={t("What should change?")}
         ref={comment.ref}
         rows={2}
         value={comment.value}
@@ -125,19 +126,19 @@ function CommentCard({
           className="text-muted-foreground"
           onClick={comment.keep}
           size="xs"
-          title="Ask the agent to put this in the asset library"
+          title={t("Ask the agent to put this in the asset library")}
           variant="ghost"
         >
           <LibraryBigIcon />
-          Save to library
+          {t("Save to library")}{" "}
         </Button>
         <div className="ml-auto flex items-center gap-1">
           <Button onClick={onCancel} size="xs" variant="ghost">
-            Cancel
+            {t("Cancel")}{" "}
           </Button>
           <Button onClick={comment.submit} size="xs">
             <CornerDownLeftIcon />
-            Add
+            {t("Add")}{" "}
           </Button>
         </div>
       </div>

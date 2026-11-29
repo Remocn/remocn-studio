@@ -6,6 +6,7 @@ import type { Composer } from "@/hooks/use-composer";
 import { useNow } from "@/hooks/use-now";
 import { type PreviewControl, usePreviewMessage } from "@/hooks/use-preview";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { takeSnapshot } from "@/lib/studio/capture";
 import { renderFailure } from "@/lib/studio/failures";
 import {
@@ -146,8 +147,8 @@ function statusOf(progress: StillEvent | null): string | null {
   }
 
   return progress.type === "browser"
-    ? `Downloading the renderer's browser — ${progress.percent}%`
-    : "Rendering the frame at full resolution…";
+    ? t("Downloading the renderer's browser — {0}%", progress.percent)
+    : t("Rendering the frame at full resolution…");
 }
 
 function troubleOf(
@@ -162,15 +163,21 @@ function troubleOf(
 
   if (reported === null) {
     return asked !== null && now - asked > PATIENCE
-      ? "Snapshot is on, but the preview never answered — its page is probably from an older build. Restart the preview."
+      ? t(
+          "Snapshot is on, but the preview never answered — its page is probably from an older build. Restart the preview."
+        )
       : null;
   }
 
   if (reported.status === "no-canvas") {
-    return "The player is not on screen yet, so there is nothing to capture.";
+    return t(
+      "The player is not on screen yet, so there is nothing to capture."
+    );
   }
 
   return reported.paused
     ? null
-    : "The preview answered, but its player did not — the video will not pause.";
+    : t(
+        "The preview answered, but its player did not — the video will not pause."
+      );
 }

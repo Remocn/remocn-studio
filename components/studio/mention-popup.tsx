@@ -5,6 +5,7 @@ import { CornerDownLeftIcon, FolderIcon } from "@/components/icons";
 import { Spinner } from "@/components/ui/spinner";
 import { useKeptInView } from "@/hooks/use-kept-in-view";
 import type { MentionItem, Mentions } from "@/hooks/use-mentions";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { FileIcon } from "./file-icon";
 
@@ -107,7 +108,7 @@ function Nothing({ mentions }: { mentions: Mentions }) {
     return (
       <p className="flex items-center gap-2 px-2 py-1.5 text-muted-foreground text-sm">
         <Spinner className="size-3" />
-        Reading the folder…
+        {t("Reading the folder…")}{" "}
       </p>
     );
   }
@@ -119,7 +120,7 @@ function Nothing({ mentions }: { mentions: Mentions }) {
         mentions.error === null ? "text-muted-foreground" : "text-destructive"
       )}
     >
-      {mentions.error ?? mentions.note ?? "No matching files"}
+      {mentions.error ?? mentions.note ?? t("No matching files")}
     </p>
   );
 }

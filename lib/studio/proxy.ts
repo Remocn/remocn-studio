@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { PROXY_HEIGHT } from "@/shared/library";
 
 export class ProxyError extends Data.TaggedError("ProxyError")<{
@@ -62,7 +63,11 @@ export function heightOf(
         cause instanceof ProxyError
           ? cause
           : new ProxyError({
-              message: `${name} did not report its size within ${METADATA_TIMEOUT}.`,
+              message: t(
+                "{0} did not report its size within {1}.",
+                name,
+                METADATA_TIMEOUT
+              ),
             })
       )
     )
@@ -79,7 +84,7 @@ function measure(url: string, name: string): Promise<number> {
   const measured = new Promise<number>((resolve, reject) => {
     video.onloadedmetadata = () => resolve(video.videoHeight);
     video.onerror = () =>
-      reject(new Error(`${name} could not be read by the app.`));
+      reject(new Error(t("{0} could not be read by the app.", name)));
   });
 
   video.src = url;
@@ -104,7 +109,7 @@ export function sourceFor(url: string): Effect.Effect<Blob, ProxyError> {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error(`the asset protocol answered ${response.status}`);
+        throw new Error(t("the asset protocol answered {0}", response.status));
       }
 
       return await response.blob();

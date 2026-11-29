@@ -2,9 +2,10 @@
 
 import { useCallback } from "react";
 import type { WriteFailureCard as Failure } from "@/hooks/use-code-writes";
+import { t, translateMessage } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 
-const TITLE = "Some values could not be written into the code";
+const TITLE = t("Some values could not be written into the code");
 
 /**
  * The one question a Send with code edits can raise, and it is asked over a
@@ -41,7 +42,7 @@ export function WriteFailureCard({
               key={`${refusal.label} ${refusal.reason}`}
             >
               <span className="text-foreground">{refusal.label}</span> —{" "}
-              {refusal.reason}
+              {translateMessage(refusal.reason)}
             </li>
           ))}
         </ul>
@@ -55,11 +56,17 @@ export function WriteFailureCard({
             type="button"
             value="yes"
           >
-            <span className="shrink-0 font-medium text-sm">Send anyway</span>
+            <span className="shrink-0 font-medium text-sm">
+              {t("Send anyway")}
+            </span>
             <span className="min-w-0 text-pretty text-muted-foreground text-xs">
               {failure.kept === 0
-                ? `Ask ${agent} for all of them`
-                : `Write the ${failure.kept} that worked and ask ${agent} for the rest`}
+                ? t("Ask {0} for all of them", agent)
+                : t(
+                    "Write the {0} that worked and ask {1} for the rest",
+                    failure.kept,
+                    agent
+                  )}
             </span>
           </button>
           <button
@@ -68,9 +75,11 @@ export function WriteFailureCard({
             type="button"
             value="no"
           >
-            <span className="shrink-0 text-destructive text-sm">Cancel</span>
+            <span className="shrink-0 text-destructive text-sm">
+              {t("Cancel")}
+            </span>
             <span className="min-w-0 text-pretty text-muted-foreground text-xs">
-              Nothing is written and nothing is sent
+              {t("Nothing is written and nothing is sent")}{" "}
             </span>
           </button>
         </div>

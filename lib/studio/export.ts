@@ -1,4 +1,5 @@
 import { Effect } from "effect";
+import { t } from "@/lib/i18n";
 import {
   cancelSidecarRequest,
   newRequestId,
@@ -26,28 +27,28 @@ export function renderExport(
 }
 
 const STAGE_LABELS: Record<string, string> = {
-  finalizing: "Writing the file…",
-  preparing: "Taking a copy of the compiled project…",
-  rendering: "Measuring the video…",
+  finalizing: t("Writing the file…"),
+  preparing: t("Taking a copy of the compiled project…"),
+  rendering: t("Measuring the video…"),
 };
 
 const STAGE_BRIEFS: Record<string, string> = {
-  finalizing: "Writing…",
-  preparing: "Preparing…",
-  rendering: "Measuring…",
+  finalizing: t("Writing…"),
+  preparing: t("Preparing…"),
+  rendering: t("Measuring…"),
 };
 
 export function exportStatus(event: ExportEvent | null): string | null {
   if (event === null) {
-    return "Starting the render…";
+    return t("Starting the render…");
   }
 
   if (event.type === "browser") {
-    return `Downloading the renderer’s browser — ${event.percent}%`;
+    return t("Downloading the renderer’s browser — {0}%", event.percent);
   }
 
   if (event.type === "stage") {
-    return STAGE_LABELS[event.stage] ?? "Working…";
+    return STAGE_LABELS[event.stage] ?? t("Working…");
   }
 
   if (event.type === "notice") {
@@ -55,20 +56,30 @@ export function exportStatus(event: ExportEvent | null): string | null {
   }
 
   if (event.total === 0) {
-    return "Measuring the video…";
+    return t("Measuring the video…");
   }
 
   if (event.rendered < event.total) {
-    return `Rendering — ${event.rendered}/${event.total} frames · ${event.percent}%`;
+    return t(
+      "Rendering — {0}/{1} frames · {2}%",
+      event.rendered,
+      event.total,
+      event.percent
+    );
   }
 
   if (event.encoded < event.total) {
-    return `Encoding — ${event.encoded}/${event.total} frames · ${event.percent}%`;
+    return t(
+      "Encoding — {0}/{1} frames · {2}%",
+      event.encoded,
+      event.total,
+      event.percent
+    );
   }
 
   return event.stage === "muxing"
-    ? "Combining the audio and the video…"
-    : "Finishing the file…";
+    ? t("Combining the audio and the video…")
+    : t("Finishing the file…");
 }
 
 export interface ExportBrief {
@@ -78,36 +89,45 @@ export interface ExportBrief {
 
 export function exportBrief(event: ExportEvent | null): ExportBrief {
   if (event === null) {
-    return { label: "Starting…", percent: null };
+    return { label: t("Starting…"), percent: null };
   }
 
   if (event.type === "browser") {
-    return { label: `Downloading · ${event.percent}%`, percent: event.percent };
+    return {
+      label: t("Downloading · {0}%", event.percent),
+      percent: event.percent,
+    };
   }
 
   if (event.type === "stage") {
-    return { label: STAGE_BRIEFS[event.stage] ?? "Working…", percent: null };
+    return { label: STAGE_BRIEFS[event.stage] ?? t("Working…"), percent: null };
   }
 
   if (event.type === "notice") {
-    return { label: "Rendering…", percent: null };
+    return { label: t("Rendering…"), percent: null };
   }
 
   if (event.total === 0) {
-    return { label: "Measuring…", percent: null };
+    return { label: t("Measuring…"), percent: null };
   }
 
   if (event.rendered < event.total) {
-    return { label: `Rendering · ${event.percent}%`, percent: event.percent };
+    return {
+      label: t("Rendering · {0}%", event.percent),
+      percent: event.percent,
+    };
   }
 
   if (event.encoded < event.total) {
-    return { label: `Encoding · ${event.percent}%`, percent: event.percent };
+    return {
+      label: t("Encoding · {0}%", event.percent),
+      percent: event.percent,
+    };
   }
 
   return event.stage === "muxing"
-    ? { label: "Combining…", percent: null }
-    : { label: "Finishing…", percent: null };
+    ? { label: t("Combining…"), percent: null }
+    : { label: t("Finishing…"), percent: null };
 }
 
 export function exportPercent(event: ExportEvent | null): number | null {

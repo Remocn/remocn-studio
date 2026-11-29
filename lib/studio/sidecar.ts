@@ -2,6 +2,7 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { Data, Effect, Exit, type Scope } from "effect";
 import { causeMessage, errorMessage } from "@/lib/error-message";
+import { t, translateMessage } from "@/lib/i18n";
 import {
   codecsFor,
   type Decoded,
@@ -30,7 +31,7 @@ export interface SidecarCall<M extends SidecarMethod> {
 }
 
 const fail = (cause: unknown) =>
-  new SidecarError({ message: errorMessage(cause) });
+  new SidecarError({ message: translateMessage(errorMessage(cause)) });
 
 const command = <A>(
   name: string,
@@ -52,7 +53,12 @@ function undecodable(method: string, data: unknown, reason: string): void {
   // The webview has no other log, and a dropped chunk is a protocol fault the
   // person cannot otherwise be told about.
   console.error(
-    `${method}: dropped a ${shape} chunk it could not decode — ${reason}`,
+    t(
+      "{0}: dropped a {1} chunk it could not decode — {2}",
+      method,
+      shape,
+      reason
+    ),
     data
   );
 }

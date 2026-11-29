@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { OpenTurn } from "@/hooks/use-open-turn";
 import type { PreviewControl } from "@/hooks/use-preview";
 import { useResultReady } from "@/hooks/use-result-ready";
+import { t } from "@/lib/i18n";
 import { useStudio, useStudioTurn } from "./studio-provider";
 
 /** A server URL alone does not mean the rebuilt composition has mounted. */
@@ -61,9 +62,9 @@ export function ChatResultLink({
 
   return (
     <div className="flex items-center gap-2 text-muted-foreground text-xs">
-      <span>Updated preview ready</span>
+      <span>{t("Updated preview ready")}</span>
       <Button onClick={open} size="xs" variant="ghost">
-        {target ? "View change" : "View preview"}
+        {target ? t("View change") : t("View preview")}
       </Button>
     </div>
   );

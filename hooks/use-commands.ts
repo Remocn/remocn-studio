@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import type { PreviewMode } from "@/hooks/use-docs";
+import { t } from "@/lib/i18n";
 import {
   type Command,
   SHORTCUTS,
@@ -51,13 +52,13 @@ export interface CommandSources {
   readonly toggleSnapshot: () => void;
 }
 
-const NO_PROJECT = "No project is open.";
-const PROJECT_GONE = "The project folder is not on disk anymore.";
-const NO_VIDEO = "Open a chat to reach its video.";
-const VIDEO_GONE = "Nothing in this project renders this video anymore.";
-const NO_TURN = "No turn is running.";
-const FIRST_VIDEO = "There is no video before this one.";
-const LAST_VIDEO = "There is no video after this one.";
+const NO_PROJECT = t("No project is open.");
+const PROJECT_GONE = t("The project folder is not on disk anymore.");
+const NO_VIDEO = t("Open a chat to reach its video.");
+const VIDEO_GONE = t("Nothing in this project renders this video anymore.");
+const NO_TURN = t("No turn is running.");
+const FIRST_VIDEO = t("There is no video before this one.");
+const LAST_VIDEO = t("There is no video after this one.");
 
 const NOOP = () => undefined;
 
@@ -111,7 +112,7 @@ function fileAndProjectCommands(sources: CommandSources): readonly Command[] {
   return [
     action(
       "new-chat",
-      "New Chat",
+      t("New Chat"),
       () => {
         if (openedVideoId !== null && newChatReason === null) {
           startSessionIn(openedVideoId);
@@ -122,27 +123,27 @@ function fileAndProjectCommands(sources: CommandSources): readonly Command[] {
         menu: "file",
       }
     ),
-    action("new-video", "New Video…", sources.openNewVideo, {
+    action("new-video", t("New Video…"), sources.openNewVideo, {
       enabled: enabledWhen(sources.canCreateVideo ? null : NO_PROJECT),
       menu: "file",
     }),
-    action("new-project", "New Project…", sources.openNewProject, {
+    action("new-project", t("New Project…"), sources.openNewProject, {
       menu: "file",
     }),
-    action("open-folder", "Open Folder…", sources.openFolder, {
+    action("open-folder", t("Open Folder…"), sources.openFolder, {
       menu: "file",
     }),
-    action("settings", "Settings…", sources.openSettings, { menu: "app" }),
+    action("settings", t("Settings…"), sources.openSettings, { menu: "app" }),
     projectRow(
       "project-settings",
-      "Project Settings…",
+      t("Project Settings…"),
       sources.openProjectSettings
     ),
-    projectRow("project-rename", "Rename…", sources.openRenameProject),
-    projectRow("project-locate", "Locate Folder…", sources.locateProject),
+    projectRow("project-rename", t("Rename…"), sources.openRenameProject),
+    projectRow("project-locate", t("Locate Folder…"), sources.locateProject),
     action(
       "project-reveal",
-      `Reveal in ${fileManagerName()}`,
+      t("Reveal in {0}", fileManagerName()),
       sources.revealProject,
       {
         enabled: enabledWhen(revealReasonOf(sources.openProject)),
@@ -152,7 +153,7 @@ function fileAndProjectCommands(sources: CommandSources): readonly Command[] {
     {
       ...projectRow(
         "project-remove",
-        "Remove from Studio…",
+        t("Remove from Studio…"),
         sources.openRemoveProject
       ),
       separatorBefore: true,
@@ -187,27 +188,27 @@ function viewCommands(sources: CommandSources): readonly Command[] {
   return [
     action(
       "sidebar",
-      isProjectsShown ? "Hide the project list" : "Show the project list",
+      isProjectsShown ? t("Hide the project list") : t("Show the project list"),
       toggleProjects,
       { menu: "view" }
     ),
     action(
       "preview",
-      isPreviewShown ? "Hide the preview" : "Show the preview",
+      isPreviewShown ? t("Hide the preview") : t("Show the preview"),
       togglePreview,
       { menu: "view" }
     ),
     {
-      ...paneRow("pane-projects", "projects", "Projects"),
+      ...paneRow("pane-projects", "projects", t("Projects")),
       separatorBefore: true,
     },
-    paneRow("pane-assets", "assets", "Assets"),
-    paneRow("pane-components", "components", "Components"),
-    paneRow("pane-shaders", "shaders", "Shaders"),
-    paneRow("pane-captions", "captions", "Captions"),
+    paneRow("pane-assets", "assets", t("Assets")),
+    paneRow("pane-components", "components", t("Components")),
+    paneRow("pane-shaders", "shaders", t("Shaders")),
+    paneRow("pane-captions", "captions", t("Captions")),
     action(
       "docs",
-      docsMode === "docs" ? "Switch to Preview" : "Switch to Docs",
+      docsMode === "docs" ? t("Switch to Preview") : t("Switch to Docs"),
       () => {
         if (!isPreviewShown) {
           togglePreview();
@@ -222,7 +223,7 @@ function viewCommands(sources: CommandSources): readonly Command[] {
     ),
     action(
       "restart-sidecar",
-      "Restart the studio's helper",
+      t("Restart the studio's helper"),
       sources.restartSidecar,
       { menu: "view", separatorBefore: true }
     ),
@@ -250,29 +251,29 @@ function videoCommands(sources: CommandSources): readonly Command[] {
   };
 
   return [
-    action("export", "Export…", sources.openExport, {
+    action("export", t("Export…"), sources.openExport, {
       enabled: enabledWhen(sources.exportUnavailable),
       menu: "video",
     }),
-    action("inspect", "Inspect", sources.toggleInspect, {
+    action("inspect", t("Inspect"), sources.toggleInspect, {
       enabled: enabledWhen(sources.inspectUnavailable),
       menu: "video",
     }),
-    action("snapshot", "Snapshot", sources.toggleSnapshot, {
+    action("snapshot", t("Snapshot"), sources.toggleSnapshot, {
       enabled: enabledWhen(sources.snapshotUnavailable),
       menu: "video",
     }),
-    action("stop-turn", "Stop the turn", sources.stopTurn, {
+    action("stop-turn", t("Stop the turn"), sources.stopTurn, {
       enabled: enabledWhen(sources.isTurnRunning ? null : NO_TURN),
       menu: "video",
       separatorBefore: true,
     }),
-    action("previous-video", "Previous video", walk(before), {
+    action("previous-video", t("Previous video"), walk(before), {
       enabled: enabledWhen(before === null ? FIRST_VIDEO : null),
       menu: "video",
       separatorBefore: true,
     }),
-    action("next-video", "Next video", walk(after), {
+    action("next-video", t("Next video"), walk(after), {
       enabled: enabledWhen(after === null ? LAST_VIDEO : null),
       menu: "video",
     }),
@@ -284,7 +285,7 @@ function navigationCommands(sources: CommandSources): readonly Command[] {
 
   const videos = groups.flatMap((group): readonly Command[] => [
     {
-      detail: "Video",
+      detail: t("Video"),
       enabled: true,
       group: "videos",
       id: `video:${group.video.id}`,

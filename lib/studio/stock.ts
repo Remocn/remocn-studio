@@ -1,4 +1,5 @@
 import { Effect } from "effect";
+import { t } from "@/lib/i18n";
 import {
   newRequestId,
   requestSidecar,
@@ -69,7 +70,9 @@ export function stockName(query: string, item: StockItem): string {
   const author = item.author.trim();
 
   if (asked.length === 0) {
-    return author.length === 0 ? item.name : `${labelOf(item)} by ${author}`;
+    return author.length === 0
+      ? item.name
+      : t("{0} by {1}", labelOf(item), author);
   }
 
   const named = author.length === 0 ? asked : `${asked} — ${author}`;
@@ -78,5 +81,5 @@ export function stockName(query: string, item: StockItem): string {
 }
 
 function labelOf(item: StockItem): string {
-  return item.kind === "photo" ? "Photo" : "Video";
+  return item.kind === "photo" ? t("Photo") : t("Video");
 }

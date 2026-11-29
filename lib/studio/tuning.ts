@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { relativeTo } from "@/lib/studio/activity";
 import type { TuningField, TuningTarget } from "@/lib/studio/preview";
 import type { TuningValue } from "@/shared/ipc";
@@ -262,7 +263,7 @@ export function subtitleOf(
   const inside =
     owner === null
       ? null
-      : `${chainLabel(target.componentName)} in ${titleOf(owner)}`;
+      : t("{0} in {1}", chainLabel(target.componentName), titleOf(owner));
   const where =
     target.where === null
       ? null

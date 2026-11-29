@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import { usePermissionCard } from "@/hooks/use-permission-card";
+import { t } from "@/lib/i18n";
 import { toolTarget } from "@/lib/studio/activity";
 import { type PermissionAction, planText } from "@/lib/studio/permission";
 import type { PendingPermission } from "@/lib/studio/turns";
@@ -50,7 +51,7 @@ export function PermissionCard({
 
         {card.gathered ? (
           <CheckboxGroup
-            aria-label="Requests on this card"
+            aria-label={t("Requests on this card")}
             className="mt-1 max-h-56 w-full gap-1.5 overflow-y-auto"
             onValueChange={card.onCheck}
             value={card.checked}

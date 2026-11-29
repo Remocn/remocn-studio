@@ -5,6 +5,7 @@ import { ClockIcon, XIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useDisclosure } from "@/hooks/use-disclosure";
 import type { Queue } from "@/hooks/use-queue";
+import { t } from "@/lib/i18n";
 import {
   type QueuedMessage,
   queuedCounts,
@@ -47,7 +48,7 @@ function QueueDockBlock({ queue }: { queue: Queue }) {
               <QueuedText message={message} />
             </button>
             <Button
-              aria-label={`Remove queued message ${index + 1}`}
+              aria-label={t("Remove queued message {0}", index + 1)}
               className="relative mt-1 shrink-0 text-muted-foreground after:absolute after:-inset-1"
               onClick={queue.onRemove}
               size="icon-xs"
@@ -74,11 +75,11 @@ function QueuedText({ message }: { message: QueuedMessage }) {
 }
 
 function summaryOf(count: number): string {
-  return count === 1 ? "Queue, 1 message" : `Queue, ${count} messages`;
+  return count === 1 ? t("Queue, 1 message") : t("Queue, {0} messages", count);
 }
 
 function editTitle(canEdit: boolean): string {
   return canEdit
-    ? "Put this message back in the composer"
-    : "Clear the composer to edit this message";
+    ? t("Put this message back in the composer")
+    : t("Clear the composer to edit this message");
 }

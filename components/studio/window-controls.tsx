@@ -3,6 +3,7 @@
 import { MinusIcon, SquareIcon, XIcon } from "lucide-react";
 import { usePlatform } from "@/hooks/use-platform";
 import { useWindowControls } from "@/hooks/use-window-controls";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const CONTROL =
@@ -25,7 +26,7 @@ export function WindowControls() {
       data-slot="window-controls"
     >
       <button
-        aria-label="Close"
+        aria-label={t("Close")}
         className={cn(CONTROL, "hover:bg-destructive hover:text-white")}
         onClick={controls.onClose}
         type="button"
@@ -33,7 +34,7 @@ export function WindowControls() {
         <XIcon />
       </button>
       <button
-        aria-label="Minimise"
+        aria-label={t("Minimise")}
         className={CONTROL}
         onClick={controls.onMinimize}
         type="button"
@@ -41,7 +42,7 @@ export function WindowControls() {
         <MinusIcon />
       </button>
       <button
-        aria-label="Maximise"
+        aria-label={t("Maximise")}
         className={CONTROL}
         onClick={controls.onToggleMaximize}
         type="button"

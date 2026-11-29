@@ -4,6 +4,7 @@ import { Effect, Fiber } from "effect";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { listFolder, listProjectFiles } from "@/lib/studio/files";
 import {
   isFolderQuery,
@@ -199,7 +200,9 @@ export function useMentions({
     !(wantsFolder || isLoading) &&
     items.length === 0 &&
     files?.truncated === true
-      ? "This project has more files than the list holds — type an absolute path to reach the rest."
+      ? t(
+          "This project has more files than the list holds — type an absolute path to reach the rest."
+        )
       : null;
 
   return useMemo(

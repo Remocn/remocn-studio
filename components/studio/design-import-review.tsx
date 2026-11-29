@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { NativeCheckbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
+import { t } from "@/lib/i18n";
 import type { ProjectBrand } from "@/shared/brand";
 import {
   type DesignImport,
@@ -26,9 +27,9 @@ type ImportChange = (
 const PATH_SEPARATOR = /[\\/]/;
 const FONT_ROLE_ORDER = ["display", "body", "mono"] as const;
 const FONT_ROLES = {
-  body: "Body text",
-  display: "Headings",
-  mono: "Code",
+  body: t("Body text"),
+  display: t("Headings"),
+  mono: t("Code"),
 } as const;
 
 export function DesignImportReview({
@@ -59,11 +60,13 @@ export function DesignImportReview({
   const invalid = selectionError(selection);
   return (
     <SettingsGroup
-      description="Choose what to add to your brand. Existing values stay unless you select a replacement."
-      title="Review design import"
+      description={t(
+        "Choose what to add to your brand. Existing values stay unless you select a replacement."
+      )}
+      title={t("Review design import")}
     >
       <fieldset className="@container grid min-w-0 gap-4" disabled={loading}>
-        <legend className="sr-only">Import selection</legend>
+        <legend className="sr-only">{t("Import selection")}</legend>
         <div className="flex flex-wrap items-center gap-3 rounded-lg bg-card p-3">
           <div className="min-w-0 flex-1 basis-48">
             <p className="break-words text-sm">
@@ -71,11 +74,12 @@ export function DesignImportReview({
                 "DESIGN.md"}
             </p>
             <p className="mt-0.5 text-muted-foreground text-xs tabular-nums">
-              {selection.colors.length} colors · {families.length} font families
+              {selection.colors.length} {t("colors ·")} {families.length}{" "}
+              {t("font families")}{" "}
             </p>
           </div>
           <Button onClick={onReplace} size="sm" type="button" variant="ghost">
-            {loading ? "Reading…" : "Replace file"}
+            {loading ? t("Reading…") : t("Replace file")}
           </Button>
         </div>
         {data.name ? (
@@ -91,7 +95,7 @@ export function DesignImportReview({
             />
             <span className="min-w-0 flex-1">
               <span className="block text-[11px] text-muted-foreground leading-5">
-                Brand name
+                {t("Brand name")}{" "}
               </span>
               <span className="mt-1 block break-words">{data.name}</span>
             </span>
@@ -104,13 +108,14 @@ export function DesignImportReview({
           {selection.colors.length ? (
             <div className="min-w-0">
               <div className="mb-2 flex items-center justify-between gap-3">
-                <span className="font-medium text-sm">Colors</span>
+                <span className="font-medium text-sm">{t("Colors")}</span>
                 <span className="text-[11px] text-muted-foreground tabular-nums leading-5">
-                  {colors.length} of {selection.colors.length} selected
+                  {colors.length} {t("of")} {selection.colors.length}{" "}
+                  {t("selected")}{" "}
                 </span>
               </div>
               <section
-                aria-label="Imported colors"
+                aria-label={t("Imported colors")}
                 className="max-h-80 overflow-y-auto overscroll-contain"
               >
                 {selection.colors.map((entry, index) => (
@@ -129,9 +134,9 @@ export function DesignImportReview({
           {families.length ? (
             <div className="min-w-0">
               <div className="mb-2 flex items-center justify-between gap-4">
-                <h4 className="font-medium text-sm">Typography</h4>
+                <h4 className="font-medium text-sm">{t("Typography")}</h4>
                 <span className="text-[11px] text-muted-foreground tabular-nums leading-5">
-                  {fonts.length} of 3 roles selected
+                  {fonts.length} {t("of 3 roles selected")}{" "}
                 </span>
               </div>
               <div className="grid gap-1">
@@ -167,7 +172,9 @@ export function DesignImportReview({
                         value={family}
                       >
                         <option value="">
-                          {previous ? "Keep current font" : "Do not import"}
+                          {previous
+                            ? t("Keep current font")
+                            : t("Do not import")}
                         </option>
                         {families.map((font) => (
                           <option key={font.family} value={font.family}>
@@ -184,8 +191,8 @@ export function DesignImportReview({
         </div>
         {families.length ? (
           <ImportDisclosure
-            description={`${data.fonts.length} text styles`}
-            title="Found in the document"
+            description={t("{0} text styles", data.fonts.length)}
+            title={t("Found in the document")}
           >
             <div className="grid gap-4">
               {families.map((font) => {
@@ -196,13 +203,14 @@ export function DesignImportReview({
                   <div className="grid gap-1" key={font.family}>
                     <p className="break-words text-sm">{font.family}</p>
                     <p className="text-muted-foreground text-xs">
-                      Weights:{" "}
+                      {t("Weights:")}{" "}
                       {[...new Set(matches.map((item) => item.weight))].join(
                         ", "
                       )}
                     </p>
                     <p className="break-words text-muted-foreground text-xs">
-                      Used for: {matches.map((item) => item.token).join(", ")}
+                      {t("Used for:")}{" "}
+                      {matches.map((item) => item.token).join(", ")}
                     </p>
                   </div>
                 );
@@ -213,10 +221,14 @@ export function DesignImportReview({
         <ImportDisclosure
           description={
             data.warnings.length
-              ? `${data.warnings.length} ${data.warnings.length === 1 ? "note" : "notes"} to review`
-              : "Original design guidance"
+              ? t(
+                  "{0} {1} to review",
+                  data.warnings.length,
+                  data.warnings.length === 1 ? "note" : "notes"
+                )
+              : t("Original design guidance")
           }
-          title="Document & notes"
+          title={t("Document & notes")}
         >
           {data.warnings.length ? (
             <ul className="mb-4 grid list-disc gap-2 ps-4 text-muted-foreground text-xs leading-relaxed">
@@ -231,9 +243,9 @@ export function DesignImportReview({
         </ImportDisclosure>
         <div className="grid gap-3">
           <p className="text-muted-foreground text-xs leading-relaxed">
-            The document will be attached as design guidance. Your explicit
-            brand settings take priority. Import adds changes to the draft; save
-            the project to keep them.
+            {t(
+              "The document will be attached as design guidance. Your explicit brand settings take priority. Import adds changes to the draft; save the project to keep them."
+            )}{" "}
           </p>
           {invalid ? (
             <p className="text-destructive text-sm" role="alert">
@@ -245,14 +257,14 @@ export function DesignImportReview({
               className="me-auto text-muted-foreground text-xs tabular-nums"
               role="status"
             >
-              {colors.length} colors · {fonts.length} font roles
+              {colors.length} {t("colors ·")} {fonts.length} {t("font roles")}{" "}
               {selection.name && data.name ? " · brand name" : ""}
             </p>
             <Button onClick={onCancel} size="sm" type="button" variant="ghost">
-              Cancel import
+              {t("Cancel import")}{" "}
             </Button>
             <Button disabled={!!invalid} onClick={onApply} type="button">
-              Import into draft
+              {t("Import into draft")}{" "}
             </Button>
           </div>
         </div>
@@ -266,12 +278,12 @@ function fontName(family: string) {
 }
 function fontChangeLabel(previous: string | undefined, selected: string) {
   if (!selected) {
-    return previous ? `Keeping ${fontName(previous)}` : "Not set";
+    return previous ? t("Keeping {0}", fontName(previous)) : t("Not set");
   }
   if (previous === selected) {
-    return "Already in use";
+    return t("Already in use");
   }
-  return previous ? `Replaces ${fontName(previous)}` : "New font";
+  return previous ? t("Replaces {0}", fontName(previous)) : t("New font");
 }
 
 function ImportDisclosure({
@@ -354,14 +366,14 @@ function ImportColorRow({
         </label>
         <Button
           aria-expanded={editing}
-          aria-label={`Edit role for ${entry.token}`}
+          aria-label={t("Edit role for {0}", entry.token)}
           className="h-7 px-1.5 text-[11px]"
           onClick={toggleEditing}
           size="sm"
           type="button"
           variant="secondary"
         >
-          {editing ? "Done" : "Edit"}
+          {editing ? t("Done") : t("Edit")}
         </Button>
       </div>
       {editing ? (
@@ -370,7 +382,7 @@ function ImportColorRow({
             className="text-muted-foreground text-xs"
             htmlFor={`import-color-${index}`}
           >
-            Import as
+            {t("Import as")}{" "}
           </label>
           <Input
             id={`import-color-${index}`}
@@ -379,7 +391,7 @@ function ImportColorRow({
             value={entry.role}
           />
           <p className="text-muted-foreground text-xs">
-            Select the color again after changing its role.
+            {t("Select the color again after changing its role.")}{" "}
           </p>
         </div>
       ) : null}
@@ -389,7 +401,7 @@ function ImportColorRow({
 
 function importChangeLabel(current: string | undefined, selected: boolean) {
   if (current) {
-    return `${selected ? "Replaces" : "Keeps"} ${current}`;
+    return `${selected ? t("Replaces") : t("Keeps")} ${current}`;
   }
-  return selected ? "New" : "Not imported";
+  return selected ? t("New") : t("Not imported");
 }

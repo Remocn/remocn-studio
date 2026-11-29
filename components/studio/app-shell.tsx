@@ -1,5 +1,5 @@
 "use client";
-import { memo, useCallback } from "react";
+import { memo, useCallback, useEffect } from "react";
 import {
   type Layout,
   type LayoutChangedMeta,
@@ -28,6 +28,7 @@ import {
 } from "@/hooks/use-sidebar-collapse";
 import { useSidebarPeek } from "@/hooks/use-sidebar-peek";
 import { useBoot } from "@/hooks/use-splash";
+import { locale, t } from "@/lib/i18n";
 import {
   CHAT_MIN_WIDTH,
   PREVIEW_MIN_WIDTH,
@@ -51,6 +52,9 @@ const SHELL_LAYOUT_ID = "shell";
 
 export function AppShell() {
   usePlatformAttribute();
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, []);
 
   return (
     <CrashBoundary>
@@ -378,12 +382,12 @@ function ShowPreviewButton() {
     >
       <Button
         aria-expanded={isPreviewShown}
-        aria-label="Show the preview"
+        aria-label={t("Show the preview")}
         onClick={togglePreview}
         size="sm"
       >
         <PanelRightOpenIcon data-icon="inline-start" />
-        Preview
+        {t("Preview")}{" "}
       </Button>
     </div>
   );
@@ -396,7 +400,9 @@ function WindowSidebarToggle() {
     <div className="absolute top-[6px] left-[92px] z-20 flex h-[46px] items-center">
       <Button
         aria-label={
-          isProjectsShown ? "Hide the project list" : "Show the project list"
+          isProjectsShown
+            ? t("Hide the project list")
+            : t("Show the project list")
         }
         disabled={settingsView.isOpen || isLibraryOpen}
         onClick={toggleProjects}

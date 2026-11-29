@@ -1,5 +1,6 @@
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { audiomapFrom } from "@/lib/studio/audiomap";
 import type { Audiomap } from "@/shared/audiomap";
 import type { AssetType } from "@/shared/library";
@@ -72,7 +73,7 @@ export function stillFor(
   }
 
   return Effect.fail(
-    new ThumbnailError({ message: `${name} is not media with a still.` })
+    new ThumbnailError({ message: t("{0} is not media with a still.", name) })
   );
 }
 
@@ -97,7 +98,11 @@ function bounded(
         cause instanceof ThumbnailError
           ? cause
           : new ThumbnailError({
-              message: `${name} did not decode within ${DECODE_TIMEOUT}.`,
+              message: t(
+                "{0} did not decode within {1}.",
+                name,
+                DECODE_TIMEOUT
+              ),
             })
       )
     )
@@ -117,7 +122,7 @@ async function grab(url: string, name: string): Promise<Still> {
   const painted = new Promise<void>((resolve, reject) => {
     video.onseeked = () => resolve();
     video.onerror = () =>
-      reject(new Error(`${name} could not be decoded by the app.`));
+      reject(new Error(t("{0} could not be decoded by the app.", name)));
     video.onloadeddata = () => {
       video.currentTime = firstFrameAt(video.duration);
     };
@@ -178,7 +183,7 @@ export function peaksFrom(samples: ArrayLike<number>, count: number): number[] {
 async function draw(url: string, name: string): Promise<Still> {
   const Context = window.AudioContext;
   if (Context === undefined) {
-    throw new Error("This window cannot decode sound.");
+    throw new Error(t("This window cannot decode sound."));
   }
 
   const bytes = await fetch(url).then((answer) => answer.arrayBuffer());
@@ -224,7 +229,7 @@ export function audiomapOf(
     try: async () => {
       const Context = window.AudioContext;
       if (Context === undefined) {
-        throw new Error("This window cannot decode sound.");
+        throw new Error(t("This window cannot decode sound."));
       }
 
       const bytes = await fetch(url).then((answer) => answer.arrayBuffer());
@@ -244,7 +249,11 @@ export function audiomapOf(
         cause instanceof ThumbnailError
           ? cause
           : new ThumbnailError({
-              message: `${name} did not decode within ${DECODE_TIMEOUT}.`,
+              message: t(
+                "{0} did not decode within {1}.",
+                name,
+                DECODE_TIMEOUT
+              ),
             })
       )
     )
@@ -258,7 +267,7 @@ function bars(peaks: readonly number[], name: string): File {
 
   const context = canvas.getContext("2d");
   if (context === null) {
-    throw new Error("This window has no 2d canvas to draw the sound on.");
+    throw new Error(t("This window has no 2d canvas to draw the sound on."));
   }
 
   // Baked into the picture, so the colour has to read on both themes rather
@@ -291,7 +300,7 @@ async function paint(video: HTMLVideoElement, name: string): Promise<File> {
   const size = thumbnailSize(video.videoWidth, video.videoHeight);
 
   if (size.width === 0) {
-    throw new Error(`${name} reported no picture to take a frame from.`);
+    throw new Error(t("{0} reported no picture to take a frame from.", name));
   }
 
   const canvas = document.createElement("canvas");
@@ -300,7 +309,7 @@ async function paint(video: HTMLVideoElement, name: string): Promise<File> {
 
   const context = canvas.getContext("2d");
   if (context === null) {
-    throw new Error("This window has no 2d canvas to draw the frame on.");
+    throw new Error(t("This window has no 2d canvas to draw the frame on."));
   }
 
   context.drawImage(video, 0, 0, size.width, size.height);
@@ -310,7 +319,7 @@ async function paint(video: HTMLVideoElement, name: string): Promise<File> {
   });
 
   if (blob === null) {
-    throw new Error(`The frame taken from ${name} could not be encoded.`);
+    throw new Error(t("The frame taken from {0} could not be encoded.", name));
   }
 
   return new File([blob], `${name}.png`, { type: "image/png" });

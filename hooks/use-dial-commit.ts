@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { t } from "@/lib/i18n";
 
 const EDIT_KEYS = new Set([
   "ArrowUp",
   "ArrowDown",
   "ArrowLeft",
   "ArrowRight",
-  "Home",
-  "End",
+  t("Home"),
+  t("End"),
   "PageUp",
   "PageDown",
   "Enter",

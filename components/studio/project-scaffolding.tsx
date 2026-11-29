@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useNow } from "@/hooks/use-now";
 import type { ScaffoldState } from "@/hooks/use-scaffold";
+import { t } from "@/lib/i18n";
 import { runningTime } from "@/lib/studio/time";
 import { cn } from "@/lib/utils";
 import { FailureDetails } from "./failure-text";
@@ -27,18 +28,18 @@ export function ProjectScaffolding() {
 }
 
 const DOING: Record<ScaffoldState["step"], string> = {
-  install: "Installing dependencies…",
-  template: "Copying the template…",
+  install: t("Installing dependencies…"),
+  template: t("Copying the template…"),
 };
 
 const FAILED: Record<ScaffoldState["step"], string> = {
-  install: "Could not install the dependencies.",
-  template: "Could not copy the template.",
+  install: t("Could not install the dependencies."),
+  template: t("Could not copy the template."),
 };
 
 const CANCELLED: Record<ScaffoldState["step"], string> = {
-  install: "The install was cancelled.",
-  template: "Setting up the project was cancelled.",
+  install: t("The install was cancelled."),
+  template: t("Setting up the project was cancelled."),
 };
 
 // Scaffolding belongs to the project, so it reports under the switcher rather
@@ -90,7 +91,7 @@ function Scaffolding({
         value={projectId}
         variant="outline"
       >
-        Try again
+        {t("Try again")}{" "}
       </Button>
     </div>
   );
@@ -124,7 +125,7 @@ function ScaffoldRunning({
         value={projectId}
         variant="ghost"
       >
-        Cancel
+        {t("Cancel")}{" "}
       </Button>
     </div>
   );

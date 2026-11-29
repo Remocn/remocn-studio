@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { PromptMedia } from "@/shared/ipc";
 import { mediaOf, unsendableImageOf } from "./attachments";
 
@@ -108,8 +109,15 @@ function picturesRefusal(
   const named = formats.join(", ");
 
   return count === 1
-    ? `${named} is not a picture the model can read, so it was left out — export it as JPEG or PNG.`
-    : `${count} of those (${named}) are not pictures the model can read, so they were left out — export them as JPEG or PNG.`;
+    ? t(
+        "{0} is not a picture the model can read, so it was left out — export it as JPEG or PNG.",
+        named
+      )
+    : t(
+        "{0} of those ({1}) are not pictures the model can read, so they were left out — export them as JPEG or PNG.",
+        count,
+        named
+      );
 }
 
 function unknownRefusal(count: number, destination: string): string | null {
@@ -118,6 +126,13 @@ function unknownRefusal(count: number, destination: string): string | null {
   }
 
   return count === 1
-    ? `That is not a picture, a video or a sound, so it did not go into ${destination}.`
-    : `${count} of those are not pictures, video or sound, so they did not go into ${destination}.`;
+    ? t(
+        "That is not a picture, a video or a sound, so it did not go into {0}.",
+        destination
+      )
+    : t(
+        "{0} of those are not pictures, video or sound, so they did not go into {1}.",
+        count,
+        destination
+      );
 }

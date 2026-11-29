@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/attachment";
 import { usePreviewImage } from "@/hooks/use-preview-image";
 import { useVideoPoster, type VideoPoster } from "@/hooks/use-video-poster";
+import { t } from "@/lib/i18n";
 import type { PromptMedia } from "@/shared/ipc";
 import { VideoThumbnail } from "./video-thumbnail";
 
@@ -89,7 +90,7 @@ function MediaCard({
         <AttachmentActions>
           {onKeep ? (
             <AttachmentAction
-              aria-label={`Save ${item.name} to the library`}
+              aria-label={t("Save {0} to the library", item.name)}
               className="relative after:absolute after:-inset-y-1"
               onClick={onKeep}
               value={String(index)}
@@ -100,7 +101,7 @@ function MediaCard({
           ) : null}
           {onRemove ? (
             <AttachmentAction
-              aria-label={`Remove ${item.name}`}
+              aria-label={t("Remove {0}", item.name)}
               className="relative after:absolute after:-inset-y-1"
               onClick={onRemove}
               value={String(index)}

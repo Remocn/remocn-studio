@@ -22,6 +22,7 @@ import {
   audioTime,
   useAudioPlayer,
 } from "@/hooks/use-audio-player";
+import { t, translateMessage } from "@/lib/i18n";
 import type { Asset } from "@/shared/library";
 import { stillFileOf } from "@/shared/library";
 import { AssetTypeIcon } from "./asset-type-icon";
@@ -84,11 +85,11 @@ export function SoundAssetView({
   const unavailable = player.url === null;
   return (
     <section
-      aria-label={`Sound asset: ${asset.name}`}
+      aria-label={t("Sound asset: {0}", asset.name)}
       className="min-w-0 rounded-xl bg-muted"
     >
       <audio
-        aria-label={`Listen to ${asset.name}`}
+        aria-label={t("Listen to {0}", asset.name)}
         onDurationChange={player.onMetadata}
         onEnded={player.onPause}
         onError={player.onError}
@@ -100,7 +101,7 @@ export function SoundAssetView({
         ref={player.ref}
         src={player.url ?? undefined}
       >
-        <track kind="captions" label="Audio" />
+        <track kind="captions" label={t("Audio")} />
       </audio>
       <div className="flex min-h-[76px] min-w-0 items-center gap-3 px-3 py-3">
         <AssetTypeIcon
@@ -115,7 +116,7 @@ export function SoundAssetView({
             </p>
           ) : (
             <button
-              aria-label={`${asset.name}, Audio`}
+              aria-label={t("{0}, Audio", asset.name)}
               className="truncate rounded-sm text-left text-sm outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
               onClick={onPick}
               title={asset.name}
@@ -131,7 +132,7 @@ export function SoundAssetView({
           </p>
         </div>
         <Button
-          aria-label={`${player.playing ? "Pause" : "Play"} ${asset.name}`}
+          aria-label={`${player.playing ? t("Pause") : t("Play")} ${asset.name}`}
           disabled={player.pending || unavailable}
           onClick={player.toggle}
           size="icon-sm"
@@ -141,27 +142,31 @@ export function SoundAssetView({
         </Button>
         <Popover>
           <PopoverTrigger
-            aria-label={`Audio controls for ${asset.name}`}
+            aria-label={t("Audio controls for {0}", asset.name)}
             render={<Button size="icon-sm" variant="ghost" />}
           >
             <MoreHorizontalIcon />
           </PopoverTrigger>
           <PopoverPopup
             align="end"
-            aria-label={`Audio controls for ${asset.name}`}
+            aria-label={t("Audio controls for {0}", asset.name)}
             className="w-72 max-w-[calc(100vw-32px)]"
           >
             <div className="flex flex-col gap-3">
               <label className="flex flex-col gap-1 text-xs">
                 <span className="flex justify-between tabular-nums">
-                  <span>Position</span>
+                  <span>{t("Position")}</span>
                   <span>
                     {audioTime(player.position)} / {audioTime(duration)}
                   </span>
                 </span>
                 <input
-                  aria-label={`Seek ${asset.name}`}
-                  aria-valuetext={`${audioTime(player.position)} of ${audioTime(duration)}`}
+                  aria-label={t("Seek {0}", asset.name)}
+                  aria-valuetext={t(
+                    "{0} of {1}",
+                    audioTime(player.position),
+                    audioTime(duration)
+                  )}
                   className="h-7 w-full accent-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-45"
                   disabled={player.duration <= 0 || player.unavailable}
                   max={player.duration || 1}
@@ -174,7 +179,7 @@ export function SoundAssetView({
               </label>
               <div className="flex items-center gap-2">
                 <Button
-                  aria-label={`${muted ? "Unmute" : "Mute"} ${asset.name}`}
+                  aria-label={`${muted ? t("Unmute") : t("Mute")} ${asset.name}`}
                   disabled={unavailable}
                   onClick={toggleMute}
                   size="icon-sm"
@@ -183,7 +188,7 @@ export function SoundAssetView({
                   {muted ? <VolumeXIcon /> : <Volume2Icon />}
                 </Button>
                 <input
-                  aria-label={`Volume for ${asset.name}`}
+                  aria-label={t("Volume for {0}", asset.name)}
                   aria-valuetext={`${Math.round((muted ? 0 : volume) * 100)}%`}
                   className="h-7 min-w-0 flex-1 accent-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-45"
                   disabled={unavailable}
@@ -196,7 +201,7 @@ export function SoundAssetView({
                 />
               </div>
               <label className="flex items-center justify-between gap-3 text-xs">
-                Playback speed
+                {t("Playback speed")}{" "}
                 <select
                   className="h-8 rounded-xl bg-control px-2 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-45"
                   disabled={unavailable}
@@ -217,7 +222,7 @@ export function SoundAssetView({
                   download
                   href={player.url}
                 >
-                  Download audio
+                  {t("Download audio")}{" "}
                 </a>
               )}
               {onRemove === undefined ? null : (
@@ -229,7 +234,7 @@ export function SoundAssetView({
                   variant="destructive-outline"
                 >
                   <Trash2Icon />
-                  Delete {asset.name}
+                  {t("Delete")} {asset.name}
                 </Button>
               )}
             </div>
@@ -238,7 +243,7 @@ export function SoundAssetView({
       </div>
       {player.error === null ? null : (
         <p className="px-3 pb-3 text-destructive text-xs" role="alert">
-          {player.error}
+          {translateMessage(player.error)}
         </p>
       )}
     </section>
@@ -254,9 +259,9 @@ function PlayState({ player }: { player: AudioPlayer }) {
 
 function soundKind({ source }: Asset) {
   if (source?.provider !== "elevenlabs") {
-    return "Audio";
+    return t("Audio");
   }
-  return "forceInstrumental" in source ? "Music" : "Sound effect";
+  return "forceInstrumental" in source ? t("Music") : t("Sound effect");
 }
 
 function SoundSource({ asset }: { asset: Asset }) {
@@ -271,7 +276,7 @@ function SoundSource({ asset }: { asset: Asset }) {
       <p className="break-words">
         {source.format} ·{" "}
         {source.durationSeconds === null
-          ? "Automatic duration"
+          ? t("Automatic duration")
           : `${source.durationSeconds} seconds`}
       </p>
     </div>

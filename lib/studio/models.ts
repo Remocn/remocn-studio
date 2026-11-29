@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import {
   SESSION_MODE_LABELS,
   SESSION_MODES,
@@ -48,7 +49,7 @@ export function runningMode(mode: SessionMode, model: string): RunningMode {
 }
 
 export function runningModeLabel(mode: RunningMode): string {
-  return mode === "default" ? "Default" : SESSION_MODE_LABELS[mode];
+  return mode === "default" ? t("Default") : t(SESSION_MODE_LABELS[mode]);
 }
 
 export interface ModeChoice {
@@ -65,7 +66,7 @@ export interface ModeChoices {
 }
 
 const MODES: readonly ModeChoice[] = SESSION_MODES.map((mode) => ({
-  label: SESSION_MODE_LABELS[mode],
+  label: t(SESSION_MODE_LABELS[mode]),
   value: mode,
 }));
 
@@ -94,10 +95,14 @@ export function modeChoices(
     hint:
       running === mode
         ? null
-        : `${name} does not offer ${SESSION_MODE_LABELS[mode]}`,
+        : t("{0} does not offer {1}", name, t(SESSION_MODE_LABELS[mode])),
     items: MODES.map((item) =>
       item.value === "auto"
-        ? { ...item, disabled: true, hint: `${name} does not offer this mode` }
+        ? {
+            ...item,
+            disabled: true,
+            hint: t("{0} does not offer this mode", name),
+          }
         : item
     ),
     running,
@@ -118,7 +123,7 @@ export function modeChoices(
 // 'gpt-6.1-sol' model is not supported when using Codex with a ChatGPT
 // account"* and 0.159.3 runs all three on the same login.
 export const CODEX_MODELS: readonly ModelChoice[] = [
-  { label: "Default", value: "" },
+  { label: t("Default"), value: "" },
   { label: "GPT-6.1 Sol", value: "gpt-6.1-sol" },
   { label: "GPT-6 Astra", value: "gpt-6-astra" },
   { label: "GPT-6 Sol", value: "gpt-6-sol" },
@@ -135,7 +140,7 @@ export const CODEX_MODELS: readonly ModelChoice[] = [
 // refused model fails the turn with the router's own sentence. "Default"
 // is `auto` — Copilot picks — and cannot drift.
 export const COPILOT_MODELS: readonly ModelChoice[] = [
-  { label: "Default", value: "" },
+  { label: t("Default"), value: "" },
   { label: "Claude Fable 5.1", value: "claude-fable-5.1" },
   { label: "Claude Opus 5.5", value: "claude-opus-5.5" },
   { label: "Claude Sonnet 5.5", value: "claude-sonnet-5.5" },
@@ -148,7 +153,7 @@ export const COPILOT_MODELS: readonly ModelChoice[] = [
 // Measured live with `grok models` against a grok.com login (grok 1.0.44):
 // 4.7 is the default, 4.7 Fast its quicker variant, 4.6 and 4.5 behind.
 export const GROK_MODELS: readonly ModelChoice[] = [
-  { label: "Default", value: "" },
+  { label: t("Default"), value: "" },
   { label: "Grok 4.7", value: "grok-4.7" },
   { label: "Grok 4.7 Fast", value: "grok-4.7-build-fast" },
   { label: "Grok 4.6", value: "grok-4.6" },
@@ -173,5 +178,5 @@ export function modelLabelOf(provider: AgentProvider, value: string): string {
   const found = PROVIDER_MODELS[provider].find(
     (choice) => choice.value === value
   );
-  return found?.label ?? (value.length > 0 ? value : "Default");
+  return found?.label ?? (value.length > 0 ? value : t("Default"));
 }

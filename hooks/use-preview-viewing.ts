@@ -9,12 +9,14 @@ import {
   useRef,
   useState,
 } from "react";
+import { t } from "@/lib/i18n";
 import { holdWindowFullScreen } from "@/lib/studio/shell";
 
 export const VIEWING_IDLE_MS = 2500;
 
-export const FULL_SCREEN_UNAVAILABLE =
-  "Full screen is unavailable, so the video fills the window.";
+export const FULL_SCREEN_UNAVAILABLE = t(
+  "Full screen is unavailable, so the video fills the window."
+);
 
 const TYPING =
   "input, textarea, select, button, a, [contenteditable]:not([contenteditable='false']), [role='slider'], [role='textbox'], [role='button'], [data-preview-editing]";

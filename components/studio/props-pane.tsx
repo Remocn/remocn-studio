@@ -36,6 +36,7 @@ import { type PreviewFrames, usePreviewFrame } from "@/hooks/use-preview";
 import { type PropGroups, usePropGroups } from "@/hooks/use-prop-groups";
 import { useTimeStrip } from "@/hooks/use-time-strip";
 import { useWheelScroll } from "@/hooks/use-wheel-scroll";
+import { t, translateMessage } from "@/lib/i18n";
 import { windowSeconds } from "@/lib/studio/easing";
 import type {
   PreviewWindow,
@@ -59,16 +60,16 @@ import { TuningRow } from "./tuning-controls";
 // A design tool's order: where the thing is, how it is composited, how it
 // reads, what it is painted with, then its own parameters and its timing.
 const GROUP_ORDER = [
-  "Transform",
-  "Layer",
-  "Typography",
-  "Fill",
-  "Stroke",
-  "Parameters",
-  "Entry",
-  "Exit",
-  "Effects",
-  "Timing",
+  t("Transform"),
+  t("Layer"),
+  t("Typography"),
+  t("Fill"),
+  t("Stroke"),
+  t("Parameters"),
+  t("Entry"),
+  t("Exit"),
+  t("Effects"),
+  t("Timing"),
 ];
 
 export function PropsPane() {
@@ -189,9 +190,12 @@ export function PropsPanel({
           {target.instances < 2 ? null : (
             <span
               className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums"
-              title={`One of ${target.instances} rendered from this call site`}
+              title={t(
+                "One of {0} rendered from this call site",
+                target.instances
+              )}
             >
-              {target.ordinal} of {target.instances}
+              {target.ordinal} {t("of")} {target.instances}
             </span>
           )}
         </div>
@@ -203,7 +207,7 @@ export function PropsPanel({
             <TooltipTrigger
               render={
                 <Button
-                  aria-label="Clear selection and restore original values"
+                  aria-label={t("Clear selection and restore original values")}
                   className="text-muted-foreground"
                   onClick={onCancel}
                   size="icon-sm"
@@ -214,7 +218,7 @@ export function PropsPanel({
               <XIcon />
             </TooltipTrigger>
             <TooltipContent side="bottom">
-              Clear selection and restore the original values
+              {t("Clear selection and restore the original values")}{" "}
             </TooltipContent>
           </Tooltip>
         </PaneActions>
@@ -230,7 +234,8 @@ export function PropsPanel({
 
         {target.instances < 2 ? null : (
           <p className="px-4 pb-2 text-muted-foreground text-xs">
-            Shared by {target.instances} · a change here moves all of them
+            {t("Shared by")} {target.instances}{" "}
+            {t("· a change here moves all of them")}{" "}
           </p>
         )}
 
@@ -257,7 +262,7 @@ export function PropsPanel({
               variant="ghost"
             >
               <RotateCcwIcon />
-              Reset all
+              {t("Reset all")}{" "}
             </Button>
           )}
         </div>
@@ -316,18 +321,18 @@ export function PropsPanel({
         <div className={cn(DOCK_INSET, "flex flex-col gap-2")}>
           {refusal === null || refusal.path !== null ? null : (
             <p className="text-destructive text-xs" role="alert">
-              {refusal.message}
+              {translateMessage(refusal.message)}
             </p>
           )}
 
           <InputGroup className={DOCK_SURFACE}>
             <InputGroupTextarea
               {...VERBATIM_INPUT}
-              aria-label="What should change about this element?"
+              aria-label={t("What should change about this element?")}
               className="max-h-32 flex-1 resize-none text-sm"
               onChange={comment.onChange}
               onKeyDown={comment.onKeyDown}
-              placeholder="What should change?"
+              placeholder={t("What should change?")}
               ref={comment.ref}
               rows={2}
               value={comment.value}
@@ -339,19 +344,19 @@ export function PropsPanel({
                   className="text-muted-foreground"
                   onClick={comment.keep}
                   size="xs"
-                  title="Ask the agent to put this in the asset library"
+                  title={t("Ask the agent to put this in the asset library")}
                   variant="ghost"
                 >
                   <LibraryBigIcon />
-                  Save to library
+                  {t("Save to library")}{" "}
                 </Button>
                 <div className="ms-auto flex items-center gap-1">
                   <Button onClick={onCancel} size="xs" variant="ghost">
-                    Cancel
+                    {t("Cancel")}{" "}
                   </Button>
                   <Button onClick={comment.submit} size="xs">
                     <CornerDownLeftIcon />
-                    {changes === 0 ? "Add" : `Add ${changes}`}
+                    {changes === 0 ? t("Add") : t("Add {0}", changes)}
                   </Button>
                 </div>
               </div>
@@ -404,17 +409,17 @@ function TextSection({
 
   return (
     <section className="px-4 py-3">
-      <h3 className="pb-2 font-medium text-foreground text-sm">Text</h3>
+      <h3 className="pb-2 font-medium text-foreground text-sm">{t("Text")}</h3>
       <Textarea
         {...VERBATIM_INPUT}
-        aria-label="Text"
+        aria-label={t("Text")}
         className="max-h-24 min-h-14 resize-none text-xs"
         onChange={write}
         rows={2}
         value={text.draft}
       />
       <p className="pt-1.5 text-2xs text-muted-foreground">
-        sent to the agent, not previewed
+        {t("sent to the agent, not previewed")}{" "}
       </p>
     </section>
   );
@@ -442,7 +447,7 @@ function TimeStripRow({
 
       {strip.span === null ? null : (
         <input
-          aria-label="Frame"
+          aria-label={t("Frame")}
           className="control-surface h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full accent-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
           max={strip.max}
           min={strip.min}
@@ -466,7 +471,7 @@ function TimeStripRow({
           }
         >
           <PlayIcon />
-          Replay
+          {t("Replay")}{" "}
         </TooltipTrigger>
         <TooltipContent side="bottom">{strip.tooltip}</TooltipContent>
       </Tooltip>
@@ -513,7 +518,7 @@ function TargetChain({
     // at this height a native scrollbar is most of the strip, and the cue is
     // the chip itself, clipped at the edge.
     <nav
-      aria-label="Which component to edit"
+      aria-label={t("Which component to edit")}
       className="scrollbar-none flex shrink-0 items-center gap-0.5 overflow-x-auto px-4 pb-2"
       ref={strip.ref}
     >

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { useShaderPalette } from "@/hooks/use-shader-palette";
+import { t } from "@/lib/i18n";
 
 export function ShaderPalette({
   label,
@@ -78,7 +79,7 @@ export function ShaderPalette({
     <div className="grid gap-2" ref={root}>
       <span className="dialkit-composite-label">{label}</span>
       <p className="text-muted-foreground text-xs">
-        Drag a color handle or use its arrow keys to reorder.
+        {t("Drag a color handle or use its arrow keys to reorder.")}{" "}
       </p>
       {palette.stops.map((item, index) => (
         <div
@@ -87,7 +88,7 @@ export function ShaderPalette({
           key={item.id}
         >
           <Button
-            aria-label={`Move color ${index + 1}`}
+            aria-label={t("Move color {0}", index + 1)}
             className="cursor-grab touch-none"
             onKeyDown={key}
             onPointerCancel={up}
@@ -116,7 +117,7 @@ export function ShaderPalette({
         size="xs"
         variant="outline"
       >
-        Add color
+        {t("Add color")}{" "}
       </Button>
     </div>
   );
@@ -158,13 +159,13 @@ function PaletteColor({
     <>
       <div className="min-w-0 flex-1">
         <ColorControl
-          label={`Color ${index + 1}`}
+          label={t("Color {0}", index + 1)}
           onChange={change}
           value={color}
         />
       </div>
       <Button
-        aria-label={`Remove color ${index + 1}`}
+        aria-label={t("Remove color {0}", index + 1)}
         disabled={!canRemove}
         onClick={removeColor}
         size="icon-xs"

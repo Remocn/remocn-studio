@@ -21,13 +21,14 @@ import {
 } from "@/hooks/use-preview-transport";
 import type { PreviewViewing } from "@/hooks/use-preview-viewing";
 import { useSeekScenes } from "@/hooks/use-seek-scenes";
+import { t, translateMessage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { DOCK_ACTIONS } from "./dock-layout";
 import { HintTooltip } from "./hint-tooltip";
 
 export function PreviewControls({
   transport,
-  playShortcut = "Space",
+  playShortcut = t("Space"),
   status,
   viewing,
 }: {
@@ -59,16 +60,16 @@ export function PreviewControls({
 
   return (
     <fieldset
-      aria-label="Playback controls"
+      aria-label={t("Playback controls")}
       className="@container flex min-w-0 shrink-0 flex-col gap-0.5"
     >
       <SeekBar transport={transport} />
       <div className={cn(DOCK_ACTIONS, "shrink-0 gap-1")}>
         <HintTooltip
-          label="Previous frame"
+          label={t("Previous frame")}
           render={
             <Button
-              aria-label="Previous frame"
+              aria-label={t("Previous frame")}
               className="size-8 text-muted-foreground sm:size-8"
               disabled={!ready || edge === "start"}
               onClick={previous}
@@ -82,10 +83,10 @@ export function PreviewControls({
           <StepBackIcon />
         </HintTooltip>
         <HintTooltip
-          label={playing ? "Pause" : "Play"}
+          label={playing ? t("Pause") : t("Play")}
           render={
             <Button
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? t("Pause") : t("Play")}
               className="size-8 sm:size-8"
               disabled={!ready}
               onClick={toggle}
@@ -99,10 +100,10 @@ export function PreviewControls({
           <PlaybackGlyph buffering={buffering} playing={playing} />
         </HintTooltip>
         <HintTooltip
-          label="Next frame"
+          label={t("Next frame")}
           render={
             <Button
-              aria-label="Next frame"
+              aria-label={t("Next frame")}
               className="size-8 text-muted-foreground sm:size-8"
               disabled={!ready || edge === "end"}
               onClick={next}
@@ -120,19 +121,19 @@ export function PreviewControls({
             <span
               className="truncate text-center text-destructive text-xs"
               role="alert"
-              title={error}
+              title={translateMessage(error)}
             >
-              {error}
+              {translateMessage(error)}
             </span>
           ) : (
             status
           )}
         </div>
         <HintTooltip
-          label="Playback speed"
+          label={t("Playback speed")}
           render={
             <Button
-              aria-label={`Playback speed ${rate}×`}
+              aria-label={t("Playback speed {0}×", rate)}
               className="@min-[28rem]:hidden h-8 min-w-10 px-1.5 font-medium text-muted-foreground text-xs tabular-nums sm:h-8"
               disabled={!ready}
               onClick={cycleRate}
@@ -154,7 +155,7 @@ export function PreviewControls({
           <PillSlider
             className="w-20"
             disabled={!ready}
-            label="Playback speed"
+            label={t("Playback speed")}
             marks={rateMarks}
             max={rates.length - 1}
             onChange={setRateStep}
@@ -163,10 +164,10 @@ export function PreviewControls({
           />
         </div>
         <HintTooltip
-          label={muted ? "Unmute" : "Mute"}
+          label={muted ? t("Unmute") : t("Mute")}
           render={
             <Button
-              aria-label={muted ? "Unmute" : "Mute"}
+              aria-label={muted ? t("Unmute") : t("Mute")}
               className="size-8 text-muted-foreground sm:size-8"
               disabled={!ready}
               onClick={toggleMute}
@@ -181,7 +182,7 @@ export function PreviewControls({
         <PillSlider
           className="@min-[28rem]:flex hidden w-20"
           disabled={!ready}
-          label="Volume"
+          label={t("Volume")}
           max={100}
           onChange={setVolume}
           value={volume}
@@ -189,11 +190,11 @@ export function PreviewControls({
         />
         {viewing === undefined ? null : (
           <HintTooltip
-            label={viewing.viewing ? "Exit full screen" : "Full screen"}
+            label={viewing.viewing ? t("Exit full screen") : t("Full screen")}
             render={
               <Button
                 aria-label={
-                  viewing.viewing ? "Exit full screen" : "Full screen"
+                  viewing.viewing ? t("Exit full screen") : t("Full screen")
                 }
                 className="size-8 text-muted-foreground sm:size-8"
                 disabled={!(viewing.viewing || viewing.canEnter)}
@@ -227,13 +228,13 @@ function SeekBar({ transport }: { transport: PreviewTransport }) {
     <>
       {sceneBar.segments.length === 0 ? null : (
         <nav
-          aria-label="Scenes"
+          aria-label={t("Scenes")}
           className="relative h-4"
           ref={sceneBar.measure}
         >
           {sceneBar.segments.map((segment) => (
             <button
-              aria-label={`Go to ${segment.name}`}
+              aria-label={t("Go to {0}", segment.name)}
               className={cn(
                 "absolute inset-y-0 truncate px-2 text-left text-muted-foreground text-xs outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:-outline-offset-2 disabled:pointer-events-none",
                 segment.id === sceneBar.current && "text-foreground"
@@ -254,14 +255,19 @@ function SeekBar({ transport }: { transport: PreviewTransport }) {
       <PlaybackSlider
         disabled={!ready || lastFrame === 0}
         end={ready ? duration : "--:--"}
-        label="Video position"
+        label={t("Video position")}
         marks={sceneBar.segments.slice(1).map((segment) => segment.left)}
         max={Math.max(1, lastFrame)}
         onChange={seekTo}
         start={ready ? position : "--:--"}
-        title={`Frame ${frame + 1} of ${lastFrame + 1}`}
+        title={t("Frame {0} of {1}", frame + 1, lastFrame + 1)}
         value={frame}
-        valueText={`${position}, frame ${frame + 1} of ${lastFrame + 1}`}
+        valueText={t(
+          "{0}, frame {1} of {2}",
+          position,
+          frame + 1,
+          lastFrame + 1
+        )}
       />
     </>
   );

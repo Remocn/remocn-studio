@@ -4,6 +4,7 @@ import type { Update } from "@tauri-apps/plugin-updater";
 import { Effect, Exit } from "effect";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import {
   advance,
   checkForUpdate,
@@ -17,11 +18,13 @@ import {
 } from "@/lib/studio/updates";
 import type { AppEnvironment, StudioBuild } from "@/shared/ipc";
 
-const CORE_PENDING = "Waiting for the Tauri core";
-const IS_DEVELOPMENT =
-  "This is a development build — it updates when you rebuild it";
-export const INSTALLED_ELSEWHERE =
-  "Your package manager installed this build, and it brings the updates";
+const CORE_PENDING = t("Waiting for the Tauri core");
+const IS_DEVELOPMENT = t(
+  "This is a development build — it updates when you rebuild it"
+);
+export const INSTALLED_ELSEWHERE = t(
+  "Your package manager installed this build, and it brings the updates"
+);
 
 export interface Updates {
   check: () => Promise<void>;

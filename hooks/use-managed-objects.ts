@@ -3,6 +3,7 @@
 import { Effect, Exit } from "effect";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { inlineTextField } from "@/lib/studio/inline-text";
 import {
   readManagedObjects,
@@ -195,7 +196,7 @@ export function useManagedObjects({
     geometry.current = null;
     if (gesture !== null) {
       send({
-        error: "The transform was cancelled.",
+        error: t("The transform was cancelled."),
         requestId: gesture.requestId,
         type: "studio.geometry.result",
       });
@@ -275,7 +276,7 @@ export function useManagedObjects({
       if (Exit.isFailure(result)) {
         owner.error =
           causeMessage(result.cause) ??
-          "The object's properties could not be loaded.";
+          t("The object's properties could not be loaded.");
       } else {
         owner.snapshot = result.value;
         owner.error = null;
@@ -560,7 +561,7 @@ export function useManagedObjects({
               if (Exit.isFailure(result)) {
                 draft.error =
                   causeMessage(result.cause) ??
-                  "This change could not be saved.";
+                  t("This change could not be saved.");
                 draft.saving = false;
               } else {
                 owner.epoch += 1;
@@ -578,7 +579,7 @@ export function useManagedObjects({
       ).then((result) => {
         owner.writing = false;
         if (Exit.isFailure(result)) {
-          owner.error = causeMessage(result.cause) ?? "Saving failed.";
+          owner.error = causeMessage(result.cause) ?? t("Saving failed.");
         }
         publish();
         if (owner.commitAgain) {
@@ -612,7 +613,7 @@ export function useManagedObjects({
     ) {
       geometryResult(
         message.requestId,
-        "Finish the current edit before transforming this object."
+        t("Finish the current edit before transforming this object.")
       );
       return;
     }
@@ -632,7 +633,7 @@ export function useManagedObjects({
     ) {
       geometryResult(
         message.requestId,
-        "This object does not declare editable geometry."
+        t("This object does not declare editable geometry.")
       );
       return;
     }
@@ -672,7 +673,7 @@ export function useManagedObjects({
     ) {
       geometryResult(
         message.requestId,
-        "The object changed during the gesture. Try again."
+        t("The object changed during the gesture. Try again.")
       );
       publish();
       return;
@@ -721,7 +722,7 @@ export function useManagedObjects({
     ) {
       textReply(
         message.requestId,
-        "Text editing is unavailable in this preview."
+        t("Text editing is unavailable in this preview.")
       );
       return;
     }
@@ -734,7 +735,7 @@ export function useManagedObjects({
     ) {
       textReply(
         message.requestId,
-        "Finish saving the current properties, then edit this text."
+        t("Finish saving the current properties, then edit this text.")
       );
       return;
     }
@@ -751,7 +752,7 @@ export function useManagedObjects({
     if (!(object && declared && match)) {
       textReply(
         message.requestId,
-        "Edit this text in Properties; its text field is not uniquely bound."
+        t("Edit this text in Properties; its text field is not uniquely bound.")
       );
       return;
     }
@@ -806,7 +807,9 @@ export function useManagedObjects({
     ) {
       textReply(
         message.requestId,
-        "Properties changed during editing. Copy your text, then reopen the field."
+        t(
+          "Properties changed during editing. Copy your text, then reopen the field."
+        )
       );
       return;
     }
@@ -993,7 +996,7 @@ export function useManagedObjects({
         owner.undoing = false;
         if (Exit.isFailure(result)) {
           const error =
-            causeMessage(result.cause) ?? "The change could not be undone.";
+            causeMessage(result.cause) ?? t("The change could not be undone.");
           owner.error = error;
           publish();
           return error;
@@ -1079,7 +1082,7 @@ export function useManagedObjects({
         return Promise.resolve(null);
       }
       if ([...owner.drafts.values()].some((draft) => draft.saving)) {
-        owner.error = "Wait for the change to finish saving, then delete.";
+        owner.error = t("Wait for the change to finish saving, then delete.");
         publish();
         return Promise.resolve(null);
       }
@@ -1124,7 +1127,7 @@ export function useManagedObjects({
         owner.removing = false;
         if (Exit.isFailure(result)) {
           const error =
-            causeMessage(result.cause) ?? "The object could not be deleted.";
+            causeMessage(result.cause) ?? t("The object could not be deleted.");
           send(unhideCommand(operation.id));
           if (wasSelected) {
             owner.selected = objectId;
@@ -1312,7 +1315,7 @@ function newSession(projectId: string, video: string): Session {
   };
 }
 
-const EDITING_REFUSAL = "Finish the current edit, then undo.";
+const EDITING_REFUSAL = t("Finish the current edit, then undo.");
 
 function undoRefusal(
   owner: Session,
@@ -1324,7 +1327,7 @@ function undoRefusal(
     from !== undefined &&
     (from.projectId !== owner.projectId || from.video !== owner.video)
   ) {
-    return "Open the video it was deleted from to undo this.";
+    return t("Open the video it was deleted from to undo this.");
   }
   if (owner.undoing || owner.removing) {
     return "";
@@ -1337,7 +1340,7 @@ function undoRefusal(
       (item) => item.undoOf === target.id
     )
   ) {
-    return "This change was already undone.";
+    return t("This change was already undone.");
   }
   return null;
 }
@@ -1487,7 +1490,7 @@ function geometryProblem(
     const field = declared.fields.find((entry) => entry.id === item.field);
     const problem = field
       ? fieldProblem(field, item.after)
-      : "This object does not declare editable geometry.";
+      : t("This object does not declare editable geometry.");
     if (problem !== null) {
       return problem;
     }

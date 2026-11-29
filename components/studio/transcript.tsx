@@ -6,6 +6,7 @@ import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import { Message, MessageContent } from "@/components/ui/message";
 import { MessageScrollerItem } from "@/components/ui/message-scroller";
 import { useTranscriptItems } from "@/hooks/use-transcript-items";
+import { t, translateMessage } from "@/lib/i18n";
 import { isDesignCheck } from "@/lib/studio/design-review";
 import {
   type LiveLine,
@@ -132,7 +133,7 @@ export function Transcript({
                 {technical.length > 0 ? (
                   <button
                     aria-expanded={expanded}
-                    aria-label="Show every step"
+                    aria-label={t("Show every step")}
                     className="rounded p-1 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
                     onClick={toggleExpanded}
                     type="button"
@@ -180,9 +181,9 @@ export function Transcript({
         <MessageScrollerItem>
           <div className="rounded-xl bg-destructive/10 px-3 py-2 text-destructive text-sm">
             <FailureText
-              fallback="The turn stopped because something went wrong."
+              fallback={t("The turn stopped because something went wrong.")}
               role="alert"
-              text={error}
+              text={translateMessage(error)}
             />
           </div>
         </MessageScrollerItem>

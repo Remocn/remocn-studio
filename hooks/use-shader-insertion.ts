@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import type { PreviewMessageOf } from "@/lib/studio/preview";
 import {
   insertShader,
@@ -91,7 +92,7 @@ export function useShaderInsertion({
   sidecar.current = { insert, status, targets };
   const [capabilities, setCapabilities] = useState<ShaderTargets>({
     adaptation: false,
-    reason: "Open a video to add a shader.",
+    reason: t("Open a video to add a shader."),
     targets: [],
   });
   const [preparationError, setPreparationError] = useState<string | null>(null);
@@ -136,7 +137,9 @@ export function useShaderInsertion({
           setRecovery({
             error:
               causeMessage(result.cause) ??
-              "Could not check the previous shader insertion. Retry before exporting.",
+              t(
+                "Could not check the previous shader insertion. Retry before exporting."
+              ),
             id,
           });
           return;
@@ -162,7 +165,7 @@ export function useShaderInsertion({
       const token = sequence.current;
       setCapabilities({
         adaptation: false,
-        reason: "Checking the scene…",
+        reason: t("Checking the scene…"),
         targets: [],
       });
       const result = await Effect.runPromiseExit(
@@ -189,7 +192,7 @@ export function useShaderInsertion({
       setCapabilities({
         adaptation: false,
         reason:
-          causeMessage(result.cause) ?? "The shader target is unavailable.",
+          causeMessage(result.cause) ?? t("The shader target is unavailable."),
         targets: [],
       });
     },
@@ -319,7 +322,7 @@ export function useShaderInsertion({
             ...initial,
             error:
               causeMessage(result.cause) ??
-              "Insertion was cancelled. Retry or check its saved state.",
+              t("Insertion was cancelled. Retry or check its saved state."),
             phase: "failed",
             result: saved,
             uncertain:
@@ -365,8 +368,8 @@ export function useShaderInsertion({
       adaptation: false,
       reason:
         projectId && video
-          ? "Waiting for the preview's shader targets."
-          : "Open a video to add a shader.",
+          ? t("Waiting for the preview's shader targets.")
+          : t("Open a video to add a shader."),
       targets: [],
     });
     if (!(scope && projectId && video)) {
@@ -401,7 +404,7 @@ export function useShaderInsertion({
     generation.current = null;
     setCapabilities({
       adaptation: false,
-      reason: "Checking this video's shader support…",
+      reason: t("Checking this video's shader support…"),
       targets: [],
     });
     refresh();
@@ -448,8 +451,9 @@ export function useShaderInsertion({
           if (owner?.phase === "preview") {
             publish({
               ...owner,
-              error:
-                "The shader is saved, but its preview has not confirmed rendering. Retry the preview or Undo.",
+              error: t(
+                "The shader is saved, but its preview has not confirmed rendering. Retry the preview or Undo."
+              ),
               phase: "failed",
             });
           }
@@ -484,23 +488,24 @@ export function useShaderInsertion({
   if (!target && unavailable === null) {
     unavailable =
       eligible.length > 1
-        ? "Choose a scene for this shader."
-        : "No supported shader scene is active at this frame.";
+        ? t("Choose a scene for this shader.")
+        : t("No supported shader scene is active at this frame.");
   }
   if (busy) {
-    unavailable = "A shader is being added.";
+    unavailable = t("A shader is being added.");
   }
   if (blockExport && !busy) {
-    unavailable =
-      "Resolve the previous shader insertion before adding another.";
+    unavailable = t(
+      "Resolve the previous shader insertion before adding another."
+    );
   }
   if (!enabled) {
-    unavailable = "Finish the current edit before adding a shader.";
+    unavailable = t("Finish the current edit before adding a shader.");
   }
 
   if (preparing) {
     unavailable =
-      capabilities.preparation?.message ?? "Starting shader preparation…";
+      capabilities.preparation?.message ?? t("Starting shader preparation…");
   }
 
   const onPick = useCallback(
@@ -588,8 +593,9 @@ export function useShaderInsertion({
       if (Exit.isFailure(result) || result.value === null) {
         publish({
           ...owner,
-          error:
-            "Cancellation is still being reconciled. Retry to check whether the shader was saved.",
+          error: t(
+            "Cancellation is still being reconciled. Retry to check whether the shader was saved."
+          ),
           phase: "failed",
           uncertain: true,
         });
@@ -607,7 +613,7 @@ export function useShaderInsertion({
       } else {
         publish({
           ...owner,
-          error: "Insertion was cancelled before saving. Retry to add it.",
+          error: t("Insertion was cancelled before saving. Retry to add it."),
           phase: "failed",
           uncertain: false,
         });
@@ -645,13 +651,17 @@ export function useShaderInsertion({
     }
     if (!prepare) {
       setPreparationError(
-        "A configured agent is required. Select an available provider in the chat and retry."
+        t(
+          "A configured agent is required. Select an available provider in the chat and retry."
+        )
       );
       return;
     }
     if (!prepare(capabilities.preparationRevision)) {
       setPreparationError(
-        "Preparation could not start. Finish the current turn and check the selected agent, then retry."
+        t(
+          "Preparation could not start. Finish the current turn and check the selected agent, then retry."
+        )
       );
       return;
     }
@@ -684,7 +694,9 @@ export function useShaderInsertion({
     const timer = window.setTimeout(() => {
       setPreparationStarting(false);
       setPreparationError(
-        "Preparation has not started. Check the chat for the agent's error and retry."
+        t(
+          "Preparation has not started. Check the chat for the agent's error and retry."
+        )
       );
       refresh(lastReport.current ?? undefined);
     }, 15_000);
@@ -754,7 +766,9 @@ function recoveredState(
       error:
         recovered.state === "failed"
           ? recovered.message
-          : "Shader preparation was interrupted. Retry to finish this insertion.",
+          : t(
+              "Shader preparation was interrupted. Retry to finish this insertion."
+            ),
       phase: "failed",
       progress: null,
       request: recovered.request,

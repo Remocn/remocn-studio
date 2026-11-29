@@ -2,9 +2,10 @@
 
 import type { ChangeEvent } from "react";
 import { useCallback, useMemo } from "react";
+import { t } from "@/lib/i18n";
 import type { PreviewWindow } from "@/lib/studio/preview";
 
-export const NO_WINDOW = "This element has no timed window";
+export const NO_WINDOW = t("This element has no timed window");
 
 export interface TimeStrip {
   canReplay: boolean;
@@ -50,13 +51,13 @@ export function useTimeStrip({
       onSeek: seek,
       replay: onReplay,
       span,
-      tooltip: canReplay ? "Play this element's own window" : NO_WINDOW,
+      tooltip: canReplay ? t("Play this element's own window") : NO_WINDOW,
     };
   }, [frame, onReplay, seek, span]);
 }
 
 function labelOf(frame: number, span: PreviewWindow | null): string {
   return span === null
-    ? `frame ${frame}`
-    : `frame ${frame} · enters ${span.from}–${span.until}`;
+    ? t("frame {0}", frame)
+    : t("frame {0} · enters {1}–{2}", frame, span.from, span.until);
 }

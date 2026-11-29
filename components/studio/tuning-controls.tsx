@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/number-field";
 import { Textarea } from "@/components/ui/textarea";
 import { useScrubEdit } from "@/hooks/use-scrub-edit";
+import { t } from "@/lib/i18n";
 import {
   axisSliderOf,
   type DialSliderSpec,
@@ -110,7 +111,7 @@ export function TuningRow({
         action={
           changed ? (
             <Button
-              aria-label={`Reset ${field.label}`}
+              aria-label={t("Reset {0}", field.label)}
               className="relative size-5 text-muted-foreground opacity-0 pointer-coarse:opacity-100 transition-opacity after:absolute after:-inset-2 focus-visible:opacity-100 group-hover/row:opacity-100"
               onClick={() => onReset([field.path])}
               size="icon-xs"
@@ -139,10 +140,11 @@ export function TuningRow({
       {animated === true ? (
         <p className="flex items-center gap-1.5 px-3 pt-1 text-2xs text-muted-foreground">
           <span className="shrink-0 rounded-sm bg-muted px-1 py-px font-medium text-2xs">
-            Animated
+            {t("Animated")}{" "}
           </span>
-          a change here moves the value at this frame; the animation keeps
-          running
+          {t(
+            "a change here moves the value at this frame; the animation keeps running"
+          )}{" "}
         </p>
       ) : null}
 
@@ -787,14 +789,14 @@ function EasingControl({
 
         {kind === "enum" ? (
           <DialSelectControl
-            label="Curve"
+            label={t("Curve")}
             onChange={(option) => onChange(field.path, option)}
             options={[...field.options]}
             value={String(field.value)}
           />
         ) : (
           <DialSelectControl
-            label="Preset"
+            label={t("Preset")}
             onChange={(option) => {
               const preset = presetByLabel(option);
               if (preset !== null) {
@@ -806,7 +808,7 @@ function EasingControl({
               value: preset.label,
             }))}
             value={
-              (bezier === null ? null : matchPresetLabel(bezier)) ?? "Custom"
+              (bezier === null ? null : matchPresetLabel(bezier)) ?? t("Custom")
             }
           />
         )}
@@ -830,7 +832,9 @@ function EasingControl({
         )}
 
         <p className="text-2xs text-muted-foreground">
-          A curve only shows while the element moves. Replay to watch it.
+          {t(
+            "A curve only shows while the element moves. Replay to watch it."
+          )}{" "}
         </p>
 
         {editable ? (
@@ -896,7 +900,7 @@ function ArrayControl({
           <ArrayItemControl
             action={
               <Button
-                aria-label={`Remove ${field.label} ${index + 1}`}
+                aria-label={t("Remove {0} {1}", field.label, index + 1)}
                 className="relative size-5 text-muted-foreground after:absolute after:-inset-2"
                 disabled={!canRemove}
                 onClick={() =>
@@ -929,7 +933,7 @@ function ArrayControl({
       <div className={ROW}>
         <span />
         <Button
-          aria-label={`Add ${field.label}`}
+          aria-label={t("Add {0}", field.label)}
           className="h-7 justify-start px-2 text-muted-foreground"
           disabled={!canAdd || field.newItemDefault === null}
           onClick={() =>
@@ -941,7 +945,7 @@ function ArrayControl({
           variant="ghost"
         >
           <PlusIcon />
-          Add
+          {t("Add")}{" "}
         </Button>
         <span />
       </div>

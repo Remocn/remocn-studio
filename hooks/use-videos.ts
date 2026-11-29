@@ -4,6 +4,7 @@ import { Effect, Exit } from "effect";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toastManager } from "@/components/ui/toast";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import type { VideoFormat } from "@/lib/studio/formats";
 import { sizeOf } from "@/lib/studio/formats";
 import {
@@ -172,8 +173,8 @@ export function useVideos(projectId: string | null): StudioVideos {
     // `missing` only clears when the bundle names it, which is the next
     // compile — saying it worked here would be a claim we cannot make yet.
     toastManager.add({
-      description: "It appears in the preview once the project rebuilds.",
-      title: "Registered in the project",
+      description: t("It appears in the preview once the project rebuilds."),
+      title: t("Registered in the project"),
     });
     return true;
   }, []);
@@ -209,9 +210,9 @@ export function useVideos(projectId: string | null): StudioVideos {
       setActiveId((current) => (current === videoId ? null : current));
 
       toastManager.add({
-        actionProps: { children: "Undo", onClick: () => restore(videoId) },
+        actionProps: { children: t("Undo"), onClick: () => restore(videoId) },
         description: name,
-        title: "Video deleted",
+        title: t("Video deleted"),
       });
 
       return exit.value;

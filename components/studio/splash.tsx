@@ -1,5 +1,6 @@
 import type { AnimationEventHandler } from "react";
 import { useSplash } from "@/hooks/use-splash";
+import { t } from "@/lib/i18n";
 import type { SplashPhase } from "@/lib/studio/splash";
 import { GLYPH } from "./logo-mark";
 
@@ -30,7 +31,7 @@ export function SplashScreen({
 
   return (
     <div
-      aria-label="Loading Remocn Studio"
+      aria-label={t("Loading Remocn Studio")}
       className="splash-surface fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-background text-foreground"
       data-reduced-motion={isReduced}
       data-splash={phase}

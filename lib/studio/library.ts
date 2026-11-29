@@ -1,4 +1,5 @@
 import { Effect } from "effect";
+import { t } from "@/lib/i18n";
 import {
   newRequestId,
   requestSidecar,
@@ -8,11 +9,13 @@ import type { Audiomap } from "@/shared/audiomap";
 import type { PromptMedia } from "@/shared/ipc";
 import type { Asset, AssetDraft } from "@/shared/library";
 
-export const SAVE_ELEMENT_PROMPT =
-  "Save this to the asset library so I can reuse it in other videos — work out which files it needs and save them together under a name I would recognise.";
+export const SAVE_ELEMENT_PROMPT = t(
+  "Save this to the asset library so I can reuse it in other videos — work out which files it needs and save them together under a name I would recognise."
+);
 
-export const SAVE_SCENE_PROMPT =
-  "Save the animation we just worked on to the asset library so I can reuse it in other videos — work out which files it needs and save them together under a name I would recognise.";
+export const SAVE_SCENE_PROMPT = t(
+  "Save the animation we just worked on to the asset library so I can reuse it in other videos — work out which files it needs and save them together under a name I would recognise."
+);
 
 export const listAssets: Effect.Effect<readonly Asset[], SidecarError> =
   Effect.gen(function* () {

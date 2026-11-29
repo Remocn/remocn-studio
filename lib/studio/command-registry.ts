@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { currentPlatform, type Platform } from "@/lib/studio/platform";
 
 export type CommandGroup = "actions" | "projects" | "videos";
@@ -76,25 +77,25 @@ export const SHORTCUTS: Readonly<Record<ShortcutId, ShortcutEntry>> = {
 };
 
 export const SHORTCUT_TITLES: Readonly<Record<ShortcutId, string>> = {
-  docs: "Switch between Preview and Docs",
-  export: "Export",
-  inspect: "Inspect",
-  "new-chat": "New Chat",
-  "new-project": "New Project",
-  "new-video": "New Video",
-  "next-video": "Next video",
-  "open-folder": "Open Folder",
-  palette: "Open the command palette",
-  "pane-assets": "Sidebar: Assets",
-  "pane-components": "Sidebar: Components",
-  "pane-projects": "Sidebar: Projects",
-  preview: "Show or hide the preview",
-  "previous-video": "Previous video",
-  "restart-sidecar": "Restart the studio's helper",
-  settings: "Settings",
-  sidebar: "Show or hide the project list",
-  snapshot: "Snapshot",
-  "stop-turn": "Stop the running turn",
+  docs: t("Switch between Preview and Docs"),
+  export: t("Export"),
+  inspect: t("Inspect"),
+  "new-chat": t("New Chat"),
+  "new-project": t("New Project"),
+  "new-video": t("New Video"),
+  "next-video": t("Next video"),
+  "open-folder": t("Open Folder"),
+  palette: t("Open the command palette"),
+  "pane-assets": t("Sidebar: Assets"),
+  "pane-components": t("Sidebar: Components"),
+  "pane-projects": t("Sidebar: Projects"),
+  preview: t("Show or hide the preview"),
+  "previous-video": t("Previous video"),
+  "restart-sidecar": t("Restart the studio's helper"),
+  settings: t("Settings"),
+  sidebar: t("Show or hide the project list"),
+  snapshot: t("Snapshot"),
+  "stop-turn": t("Stop the running turn"),
 };
 
 export interface HotkeyGroup {
@@ -103,10 +104,10 @@ export interface HotkeyGroup {
 }
 
 export const HOTKEY_GROUPS: readonly HotkeyGroup[] = [
-  { ids: ["palette", "settings"], title: "Studio" },
+  { ids: ["palette", "settings"], title: t("Studio") },
   {
     ids: ["new-chat", "new-video", "new-project", "open-folder"],
-    title: "Project",
+    title: t("Project"),
   },
   {
     ids: [
@@ -118,7 +119,7 @@ export const HOTKEY_GROUPS: readonly HotkeyGroup[] = [
       "docs",
       "restart-sidecar",
     ],
-    title: "View",
+    title: t("View"),
   },
   {
     ids: [
@@ -129,7 +130,7 @@ export const HOTKEY_GROUPS: readonly HotkeyGroup[] = [
       "previous-video",
       "next-video",
     ],
-    title: "Video",
+    title: t("Video"),
   },
 ];
 
@@ -227,10 +228,10 @@ export function formatShortcut(
 }
 
 const ACCELERATOR_KEYS: Readonly<Record<string, string>> = {
-  ArrowDown: "Down",
-  ArrowLeft: "Left",
-  ArrowRight: "Right",
-  ArrowUp: "Up",
+  ArrowDown: t("Down"),
+  ArrowLeft: t("Left"),
+  ArrowRight: t("Right"),
+  ArrowUp: t("Up"),
 };
 
 export function acceleratorOf(shortcut: Shortcut): string {
@@ -283,7 +284,7 @@ export function duplicateShortcuts(
     const label = formatShortcut(command.shortcut, "mac");
     const other = seen.get(label);
     if (other !== undefined) {
-      clashes.push(`${label}: ${other} and ${command.id}`);
+      clashes.push(t("{0}: {1} and {2}", label, other, command.id));
     }
     seen.set(label, command.id);
   }

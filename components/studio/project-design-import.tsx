@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useAsyncAction } from "@/hooks/use-async-action";
 import { errorMessage } from "@/lib/error-message";
+import { t, translateMessage } from "@/lib/i18n";
 import { importProjectDesign } from "@/lib/studio/projects";
 import type { ProjectBrand } from "@/shared/brand";
 import {
@@ -81,7 +82,7 @@ export function ProjectDesignImport({
           (await open({
             filters: [{ extensions: ["md"], name: "Markdown" }],
             multiple: false,
-            title: "Import DESIGN.md",
+            title: t("Import DESIGN.md"),
           }));
         if (!selected) {
           return;
@@ -164,7 +165,7 @@ export function ProjectDesignImport({
       ref={container}
       tabIndex={-1}
     >
-      <legend className="sr-only">Design import</legend>
+      <legend className="sr-only">{t("Design import")}</legend>
       {pending ? (
         <DesignImportReview
           current={value}
@@ -188,7 +189,7 @@ export function ProjectDesignImport({
       )}
       {error || localError ? (
         <p className="text-destructive text-sm" role="alert">
-          {error ?? localError}
+          {translateMessage(error ?? localError)}
         </p>
       ) : null}
     </fieldset>

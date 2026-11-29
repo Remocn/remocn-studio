@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { PreviewWindow, TuningField } from "@/lib/studio/preview";
 import type { TuningValue } from "@/shared/ipc";
 
@@ -84,16 +85,16 @@ function buildLookup(): ReadonlyMap<string, Bezier> {
 const LOOKUP = buildLookup();
 
 export const BEZIER_PRESETS: readonly { label: string; value: Bezier }[] = [
-  { label: "Linear", value: [0, 0, 1, 1] },
-  { label: "Ease", value: [0.25, 0.1, 0.25, 1] },
-  { label: "Ease In", value: [0.42, 0, 1, 1] },
-  { label: "Ease Out", value: [0, 0, 0.58, 1] },
-  { label: "Ease In & Out", value: [0.42, 0, 0.58, 1] },
-  { label: "Cubic In", value: [0.55, 0.055, 0.675, 0.19] },
-  { label: "Cubic Out", value: [0.215, 0.61, 0.355, 1] },
-  { label: "Cubic In & Out", value: [0.645, 0.045, 0.355, 1] },
-  { label: "Expo Out", value: [0.19, 1, 0.22, 1] },
-  { label: "Back Out", value: [0.175, 0.885, 0.32, 1.275] },
+  { label: t("Linear"), value: [0, 0, 1, 1] },
+  { label: t("Ease"), value: [0.25, 0.1, 0.25, 1] },
+  { label: t("Ease In"), value: [0.42, 0, 1, 1] },
+  { label: t("Ease Out"), value: [0, 0, 0.58, 1] },
+  { label: t("Ease In & Out"), value: [0.42, 0, 0.58, 1] },
+  { label: t("Cubic In"), value: [0.55, 0.055, 0.675, 0.19] },
+  { label: t("Cubic Out"), value: [0.215, 0.61, 0.355, 1] },
+  { label: t("Cubic In & Out"), value: [0.645, 0.045, 0.355, 1] },
+  { label: t("Expo Out"), value: [0.19, 1, 0.22, 1] },
+  { label: t("Back Out"), value: [0.175, 0.885, 0.32, 1.275] },
 ];
 
 export function easingNameToBezier(name: string): Bezier | null {

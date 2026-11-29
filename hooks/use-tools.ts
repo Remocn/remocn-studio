@@ -15,6 +15,7 @@ import {
   useShaderInsertion,
 } from "@/hooks/use-shader-insertion";
 import { type Snapshot, useSnapshot } from "@/hooks/use-snapshot";
+import { t } from "@/lib/i18n";
 
 type Tool = "snapshot" | null;
 
@@ -208,27 +209,29 @@ function unavailableOf(state: {
   projectPath?: string;
 }): string | null {
   if (!state.isShown) {
-    return "The preview pane is hidden.";
+    return t("The preview pane is hidden.");
   }
   // Moving to Docs disarms whatever was armed, down the same path a rebuild
   // takes: the tools point at pixels that are no longer on screen.
   if (state.isDocs) {
-    return "The pane is showing the documents.";
+    return t("The pane is showing the documents.");
   }
   if (state.openedProjectId === null) {
-    return "Open a project to work on its preview.";
+    return t("Open a project to work on its preview.");
   }
   if (state.isMissing) {
-    return "The project folder is not on disk anymore.";
+    return t("The project folder is not on disk anymore.");
   }
   if (state.isWaiting) {
-    return "Answer the approval request first.";
+    return t("Answer the approval request first.");
   }
   if (!state.isServing) {
-    return "The preview is not running yet.";
+    return t("The preview is not running yet.");
   }
   if (state.openedProjectId !== state.previewProjectId) {
-    return "The preview is showing another project, not the one this chat belongs to.";
+    return t(
+      "The preview is showing another project, not the one this chat belongs to."
+    );
   }
   return null;
 }

@@ -1,6 +1,7 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Data, Effect } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { currentPlatform, type Platform } from "@/lib/studio/platform";
 
 export class FeedbackError extends Data.TaggedError("FeedbackError")<{
@@ -20,14 +21,14 @@ export function feedbackMailto(
   diagnostics: FeedbackDiagnostics,
   platform: Platform = currentPlatform()
 ): string {
-  const subject = encodeURIComponent("Remocn Studio feedback");
+  const subject = encodeURIComponent(t("Remocn Studio feedback"));
   const body = encodeURIComponent(
     [
-      "What happened, or what would make the studio better?",
+      t("What happened, or what would make the studio better?"),
       "",
       "",
       "",
-      "Screenshots help — attach them to this email before sending.",
+      t("Screenshots help — attach them to this email before sending."),
       "",
       "---",
       ...diagnosticLines(diagnostics, platform),
@@ -49,11 +50,11 @@ function diagnosticLines(
     lines.push(
       platform === "mac"
         ? `macOS ${diagnostics.os}`
-        : `System: ${diagnostics.os}`
+        : t("System: {0}", diagnostics.os)
     );
   }
   if (diagnostics.provider !== null) {
-    lines.push(`Agent: ${diagnostics.provider}`);
+    lines.push(t("Agent: {0}", diagnostics.provider));
   }
   return lines;
 }

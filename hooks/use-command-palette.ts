@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { t } from "@/lib/i18n";
 import {
   type Command,
   matchCommands,
@@ -34,10 +35,10 @@ export interface CommandPalette {
 export const PALETTE_ID = "palette";
 
 const LABELS: Readonly<Record<PaletteGroupId, string>> = {
-  actions: "Actions",
-  projects: "Projects",
-  recent: "Recent",
-  videos: "Videos",
+  actions: t("Actions"),
+  projects: t("Projects"),
+  recent: t("Recent"),
+  videos: t("Videos"),
 };
 
 export function useCommandPalette(
@@ -80,7 +81,7 @@ export function useCommandPalette(
         id: PALETTE_ID,
         run: toggle,
         shortcut: SHORTCUTS.palette,
-        title: "Search commands",
+        title: t("Search commands"),
       },
       ...base,
     ],

@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { ChevronRightIcon } from "@/components/icons";
 import { useDisclosure } from "@/hooks/use-disclosure";
+import { t } from "@/lib/i18n";
 import {
   activityTarget,
   targetText,
@@ -38,7 +39,7 @@ export function ActivityLine({
   const failure =
     entry.state === "failed" && !hideFailure
       ? (toolFailure(entry.result) ??
-        "The tool did not complete. No diagnostic output was returned.")
+        t("The tool did not complete. No diagnostic output was returned."))
       : null;
 
   if (review !== null) {

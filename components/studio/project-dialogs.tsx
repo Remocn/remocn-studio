@@ -23,6 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { ProjectMenu } from "@/hooks/use-project-menu";
+import { t } from "@/lib/i18n";
 import type { Project } from "@/shared/ipc";
 
 // The project's actions live in the native Project menu now; what stays in the
@@ -44,7 +45,7 @@ export function ProjectDialogs({
       <Dialog onOpenChange={menu.setRenaming} open={menu.isRenaming}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Rename project</DialogTitle>
+            <DialogTitle>{t("Rename project")}</DialogTitle>
             <DialogDescription className="break-words">
               {project.path}
             </DialogDescription>
@@ -52,7 +53,7 @@ export function ProjectDialogs({
 
           <form className="contents" onSubmit={menu.onRenameSubmit}>
             <DialogPanel className="flex flex-col gap-2">
-              <Label htmlFor={`rename-${project.id}`}>Name</Label>
+              <Label htmlFor={`rename-${project.id}`}>{t("Name")}</Label>
               <Input
                 autoFocus
                 id={`rename-${project.id}`}
@@ -63,10 +64,10 @@ export function ProjectDialogs({
 
             <DialogFooter>
               <DialogClose render={<Button type="button" variant="outline" />}>
-                Cancel
+                {t("Cancel")}{" "}
               </DialogClose>
               <Button disabled={!menu.canRename} type="submit">
-                Rename
+                {t("Rename")}{" "}
               </Button>
             </DialogFooter>
           </form>
@@ -76,21 +77,24 @@ export function ProjectDialogs({
       <AlertDialog onOpenChange={menu.setRemoving} open={menu.isRemoving}>
         <AlertDialogPopup>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove {project.name}?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("Remove")} {project.name}?
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Its sessions and their transcripts go with it. The folder on disk
-              is left exactly as it is.
+              {t(
+                "Its sessions and their transcripts go with it. The folder on disk is left exactly as it is."
+              )}{" "}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogClose render={<Button variant="outline" />}>
-              Cancel
+              {t("Cancel")}{" "}
             </AlertDialogClose>
             <AlertDialogClose
               onClick={menu.confirmRemove}
               render={<Button variant="destructive" />}
             >
-              Remove
+              {t("Remove")}{" "}
             </AlertDialogClose>
           </AlertDialogFooter>
         </AlertDialogPopup>

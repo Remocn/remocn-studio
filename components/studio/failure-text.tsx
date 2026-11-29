@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/collapsible";
 import { useCopyCommand } from "@/hooks/use-copy-command";
 import { useWordedFailure } from "@/hooks/use-worded-failure";
+import { t, translateMessage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function FailureText({
@@ -35,7 +36,7 @@ export function FailureText({
       )}
     >
       <p className={cn("break-words", className)} role={role}>
-        {failure.sentence}
+        {translateMessage(failure.sentence)}
       </p>
       {failure.details === null ? null : (
         <FailureDetails
@@ -68,7 +69,7 @@ export function FailureDetails({
           aria-hidden="true"
           className="size-3 transition-transform group-data-panel-open/details:rotate-90"
         />
-        Details
+        {t("Details")}{" "}
       </CollapsibleTrigger>
       <CollapsiblePanel className="w-full">
         <div className="flex min-w-0 flex-col gap-1 text-left">
@@ -86,7 +87,7 @@ export function FailureDetails({
             variant="ghost"
           >
             <CopyIcon data-icon="inline-start" />
-            {copied === details ? "Copied" : "Copy details"}
+            {copied === details ? t("Copied") : t("Copy details")}
           </Button>
         </div>
       </CollapsiblePanel>

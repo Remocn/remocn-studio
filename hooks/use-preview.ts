@@ -9,6 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { t } from "@/lib/i18n";
 import { previewFailure, previewRecovery } from "@/lib/studio/failures";
 import {
   type MessageType,
@@ -331,25 +332,37 @@ function hintOf(message: PreviewComposition | null): string | null {
   }
 
   if (message.compositionId === null) {
-    return "This project registers no videos.";
+    return t("This project registers no videos.");
   }
 
   // Naming the video the pane asked for is the whole point of this branch:
   // playing a neighbour instead would read as the wrong video rendering.
   if (message.reason === "missing") {
-    return `Nothing in this project renders ${message.compositionId}. Ask the agent to register it, or open a video that is in the code.`;
+    return t(
+      "Nothing in this project renders {0}. Ask the agent to register it, or open a video that is in the code.",
+      message.compositionId
+    );
   }
 
   if (message.unmeasured) {
-    return `${message.compositionId} computes its metadata, which the preview cannot resolve yet.`;
+    return t(
+      "{0} computes its metadata, which the preview cannot resolve yet.",
+      message.compositionId
+    );
   }
 
   if (message.reason === "folder") {
-    return `Playing ${message.compositionId}, matched from the folder you opened.`;
+    return t(
+      "Playing {0}, matched from the folder you opened.",
+      message.compositionId
+    );
   }
 
   if (message.reason === "first") {
-    return `No video was asked for, so ${message.compositionId} is playing.`;
+    return t(
+      "No video was asked for, so {0} is playing.",
+      message.compositionId
+    );
   }
 
   return null;

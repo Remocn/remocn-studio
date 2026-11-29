@@ -2,12 +2,13 @@
 
 import { FolderIcon, ImageIcon, VideoIcon } from "@/components/icons";
 import type { AssetScope, AssetsScope } from "@/hooks/use-assets-scope";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const SCOPE_LABELS: Record<AssetScope, string> = {
-  library: "Library",
-  photo: "Photos",
-  video: "Videos",
+  library: t("Library"),
+  photo: t("Photos"),
+  video: t("Videos"),
 };
 
 const SCOPE_ICONS = {
@@ -25,7 +26,7 @@ export function AssetsScopeSwitch({
   vertical?: boolean;
 }) {
   return (
-    <nav aria-label="Asset sources" className={vertical ? "" : "px-1"}>
+    <nav aria-label={t("Asset sources")} className={vertical ? "" : "px-1"}>
       <div
         className={
           vertical

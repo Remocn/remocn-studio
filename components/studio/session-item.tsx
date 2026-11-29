@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { DotmSquare1 } from "@/components/ui/dotm-square-1";
 import { useChatRowMenu } from "@/hooks/use-row-menus";
+import { t } from "@/lib/i18n";
 import { type SessionRow, sessionMeta } from "@/lib/studio/groups";
 import { relativeTime } from "@/lib/studio/time";
 import { cn } from "@/lib/utils";
@@ -141,7 +142,7 @@ function RowShell({
 
       {busy ? null : (
         <Button
-          aria-label={`Delete ${session.title}`}
+          aria-label={t("Delete {0}", session.title)}
           className={cn(
             "absolute top-1 right-1 z-10 opacity-0 pointer-coarse:opacity-100 focus-visible:opacity-100 group-hover/session:opacity-100",
             compact && "top-0.5"
@@ -231,17 +232,21 @@ function statusLabel(row: SessionRow): string | null {
   const { session, status, unread } = row;
 
   if (status === "running") {
-    return `${session.title} is running`;
+    return t("{0} is running", session.title);
   }
   if (status === "waiting") {
-    return `${session.title} is waiting for an answer`;
+    return t("{0} is waiting for an answer", session.title);
   }
   if (status === "failed") {
-    return `${session.title} failed`;
+    return t("{0} failed", session.title);
   }
   if (row.completed) {
-    return `${session.title} completed successfully${unread ? " — unread" : ""}`;
+    return t(
+      "{0} completed successfully{1}",
+      session.title,
+      unread ? t(" — unread") : ""
+    );
   }
 
-  return unread ? `${session.title} has news` : null;
+  return unread ? t("{0} has news", session.title) : null;
 }

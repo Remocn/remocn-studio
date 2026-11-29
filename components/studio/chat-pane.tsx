@@ -36,6 +36,7 @@ import type { NewVideo } from "@/hooks/use-new-video";
 import { useNow } from "@/hooks/use-now";
 import type { OpenTurn } from "@/hooks/use-open-turn";
 import type { Queue } from "@/hooks/use-queue";
+import { t } from "@/lib/i18n";
 import { documentsByStage } from "@/lib/studio/documents";
 import type { StudioSettings } from "@/lib/studio/settings";
 import { currentTasks } from "@/lib/studio/tasks";
@@ -117,7 +118,7 @@ export function ChatPane() {
                 <TooltipTrigger
                   render={
                     <Button
-                      aria-label="Hide the chat"
+                      aria-label={t("Hide the chat")}
                       className="text-muted-foreground"
                       onClick={toggleChat}
                       size="icon-sm"
@@ -127,7 +128,9 @@ export function ChatPane() {
                 >
                   <PanelLeftCloseIcon />
                 </TooltipTrigger>
-                <TooltipContent side="bottom">Hide the chat</TooltipContent>
+                <TooltipContent side="bottom">
+                  {t("Hide the chat")}
+                </TooltipContent>
               </Tooltip>
             </PaneActions>
           )}
@@ -174,9 +177,9 @@ function titleOf(
   session: HistorySession | null
 ): string {
   if (project === null) {
-    return "Chat";
+    return t("Chat");
   }
-  return session?.title ?? "New chat";
+  return session?.title ?? t("New chat");
 }
 
 function LoadingTranscript() {
@@ -184,7 +187,7 @@ function LoadingTranscript() {
     <PaneBody>
       <div
         aria-busy="true"
-        aria-label="Loading the chat"
+        aria-label={t("Loading the chat")}
         className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-6"
         role="status"
       >
@@ -271,7 +274,7 @@ function Conversation({
         <MessageScrollerProvider>
           <MessageScroller>
             <MessageScrollerViewport
-              aria-label={isCreating ? "New video" : "Conversation"}
+              aria-label={isCreating ? t("New video") : t("Conversation")}
             >
               <MessageScrollerContent
                 className={cn(
@@ -311,7 +314,7 @@ function Conversation({
       {isCreating ? null : (
         <>
           <section
-            aria-label="Action required"
+            aria-label={t("Action required")}
             className="max-h-[min(35%,18rem)] shrink-0 overflow-y-auto"
           >
             {turn.permission === null ? null : (
@@ -329,10 +332,10 @@ function Conversation({
               <AboveComposer>
                 <NoticeCard className="flex-row items-center justify-between gap-3">
                   <p className="min-w-0 break-all text-muted-foreground text-xs">
-                    {cwd} is not on disk anymore.
+                    {cwd} {t("is not on disk anymore.")}{" "}
                   </p>
                   <Button onClick={onLocate} size="sm" variant="outline">
-                    Locate…
+                    {t("Locate…")}{" "}
                   </Button>
                 </NoticeCard>
               </AboveComposer>
@@ -465,7 +468,7 @@ function ConversationBody({
         role="status"
       >
         <Spinner className="size-3.5" />
-        Reading your projects…
+        {t("Reading your projects…")}{" "}
       </div>
     );
   }
@@ -498,11 +501,11 @@ function ProjectsFailed({
     <Empty className="items-start border-none text-left">
       <EmptyHeader className="max-w-none items-start text-left">
         <EmptyTitle className="text-balance text-2xl">
-          The project list could not be read
+          {t("The project list could not be read")}{" "}
         </EmptyTitle>
         <EmptyDescription>
           <FailureText
-            fallback="Something went wrong while reading it."
+            fallback={t("Something went wrong while reading it.")}
             role="alert"
             text={message}
           />
@@ -510,7 +513,7 @@ function ProjectsFailed({
       </EmptyHeader>
       <EmptyContent className="items-start">
         <Button onClick={onRetry} size="sm" variant="outline">
-          Try again
+          {t("Try again")}{" "}
         </Button>
       </EmptyContent>
     </Empty>
@@ -547,13 +550,15 @@ function ChatEmptyState({
           <LogoMark className="size-8 text-foreground" />
         </EmptyMedia>
         <EmptyTitle className="text-balance text-2xl">
-          What should we make?
+          {t("What should we make?")}{" "}
         </EmptyTitle>
         {/* The panes are resizable, so this block is the app's only prose
             that reflows to arbitrary widths — `pretty` is what keeps a lone
             word off the last line as the divider moves. */}
         <EmptyDescription className="text-pretty">
-          Describe the video you want to create, or what you want to change.
+          {t(
+            "Describe the video you want to create, or what you want to change."
+          )}{" "}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="max-w-full items-start">

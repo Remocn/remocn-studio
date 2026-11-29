@@ -4,6 +4,7 @@ import { Duration, Effect, Exit } from "effect";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toastManager } from "@/components/ui/toast";
 import { causeMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { restoreCode } from "@/lib/studio/code-removal";
 import {
   type ContextAction,
@@ -17,16 +18,21 @@ import { type PreviewControl, usePreviewMessage } from "./use-preview";
 
 const UNDO_WINDOW = "10 seconds";
 
-export const SCENE_REASON =
-  "A scene cannot be deleted: its place on the timeline lives in the code.";
-export const OFF_SCREEN_REASON =
-  "Move to a frame where this object is on screen to delete it.";
-export const SAVING_REASON =
-  "Wait for the change to finish saving, then delete.";
-export const TURN_REASON =
-  "The agent is editing this video. Delete it when the turn ends.";
-export const UPGRADED =
-  "This video now uses the studio's v6 runtime so its objects can be deleted.";
+export const SCENE_REASON = t(
+  "A scene cannot be deleted: its place on the timeline lives in the code."
+);
+export const OFF_SCREEN_REASON = t(
+  "Move to a frame where this object is on screen to delete it."
+);
+export const SAVING_REASON = t(
+  "Wait for the change to finish saving, then delete."
+);
+export const TURN_REASON = t(
+  "The agent is editing this video. Delete it when the turn ends."
+);
+export const UPGRADED = t(
+  "This video now uses the studio's v6 runtime so its objects can be deleted."
+);
 
 export interface DeletionTarget {
   label: string;
@@ -79,7 +85,7 @@ function toast(undoWindow: Duration.Input) {
     toastManager.add({
       ...(notice.undo === undefined
         ? {}
-        : { actionProps: { children: "Undo", onClick: notice.undo } }),
+        : { actionProps: { children: t("Undo"), onClick: notice.undo } }),
       ...(notice.description === undefined
         ? {}
         : { description: notice.description }),
@@ -103,7 +109,7 @@ export function managedTarget(
   if (managed === undefined || !managed.enabled || object === undefined) {
     return null;
   }
-  const refused = (reason: string) => ({ label: "Delete", reason });
+  const refused = (reason: string) => ({ label: t("Delete"), reason });
   if (object.definition === SCENE_DEFINITION) {
     return refused(SCENE_REASON);
   }
@@ -113,7 +119,7 @@ export function managedTarget(
   if (managed.busy) {
     return refused(SAVING_REASON);
   }
-  return { label: "Delete", reason: null };
+  return { label: t("Delete"), reason: null };
 }
 
 export function useDeletion({
@@ -166,7 +172,8 @@ export function useDeletion({
       return null;
     }
     return {
-      label: removal.count > 1 ? `Delete all ${removal.count}` : "Delete",
+      label:
+        removal.count > 1 ? t("Delete all {0}", removal.count) : t("Delete"),
       reason: removal.reason ?? (isTurnRunning ? TURN_REASON : null),
     };
   }, [isTurnRunning, removal, selectedId, targetFor]);
@@ -187,7 +194,8 @@ export function useDeletion({
         if (Exit.isFailure(exit)) {
           notify({
             title:
-              causeMessage(exit.cause) ?? "The deletion could not be undone.",
+              causeMessage(exit.cause) ??
+              t("The deletion could not be undone."),
             type: "error",
           });
         }
@@ -217,7 +225,7 @@ export function useDeletion({
       const { operation } = outcome;
       notify({
         ...(outcome.upgraded === null ? {} : { description: UPGRADED }),
-        title: `Deleted “${outcome.label}”`,
+        title: t("Deleted “{0}”", outcome.label),
         undo: () => {
           managed?.undoOperation(operation, outcome.from).then(refused);
         },
@@ -242,7 +250,7 @@ export function useDeletion({
       };
       journal().push(entry);
       notify({
-        title: `Deleted “${outcome.label}”`,
+        title: t("Deleted “{0}”", outcome.label),
         undo: () => restoreEntry(entry),
       });
     },

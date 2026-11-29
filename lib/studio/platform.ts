@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 export type Platform = "linux" | "mac" | "windows";
 
 const MAC_AGENT = /mac|iphone|ipad|ipod|darwin/i;
@@ -48,7 +49,7 @@ export function fileManagerName(
     return "Finder";
   }
 
-  return platform === "windows" ? "File Explorer" : "Files";
+  return platform === "windows" ? t("File Explorer") : t("Files");
 }
 
 // Linux terminals keep Ctrl+V for the shell, so a paste there takes Shift.
@@ -56,22 +57,28 @@ export function terminalPasteHint(
   platform: Platform = currentPlatform()
 ): string {
   if (platform === "mac") {
-    return "⌘V, then Enter";
+    return t("⌘V, then Enter");
   }
 
   return platform === "linux"
-    ? "Ctrl+Shift+V, then Enter"
-    : "Ctrl+V, then Enter";
+    ? t("Ctrl+Shift+V, then Enter")
+    : t("Ctrl+V, then Enter");
 }
 
 export function terminalOpenHint(
   platform: Platform = currentPlatform()
 ): string {
   return platform === "mac"
-    ? "Copies the command and opens an empty Terminal window. Nothing runs until you paste it and press Enter."
-    : "Copies the command and opens an empty window of your terminal. Nothing runs until you paste it and press Enter.";
+    ? t(
+        "Copies the command and opens an empty Terminal window. Nothing runs until you paste it and press Enter."
+      )
+    : t(
+        "Copies the command and opens an empty window of your terminal. Nothing runs until you paste it and press Enter."
+      );
 }
 
 export function keyringName(platform: Platform = currentPlatform()): string {
-  return platform === "mac" ? "this Mac’s keychain" : "your system keyring";
+  return platform === "mac"
+    ? t("this Mac’s keychain")
+    : t("your system keyring");
 }

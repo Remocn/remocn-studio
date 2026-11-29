@@ -4,12 +4,13 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type * as React from "react";
 import { ChevronRight, MoreHorizontal } from "@/components/icons";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Breadcrumb({
   ...props
 }: React.ComponentProps<"nav">): React.ReactElement {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
+  return <nav aria-label={t("Breadcrumb")} data-slot="breadcrumb" {...props} />;
 }
 
 export function BreadcrumbList({
@@ -103,7 +104,7 @@ export function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontal className="size-4" />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{t("More")}</span>
     </span>
   );
 }

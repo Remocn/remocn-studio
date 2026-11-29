@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { AssetOffer } from "@/hooks/use-asset-offer";
 import { usePresence } from "@/hooks/use-presence";
+import { t } from "@/lib/i18n";
 import { MediaRow } from "./media-row";
 import { AboveComposer, NoticeCard } from "./notice-card";
 
@@ -27,8 +28,9 @@ export function AssetOfferCard({ offer: current }: { offer: AssetOffer }) {
             className="size-4 shrink-0 text-muted-foreground"
           />
           <p className="min-w-0 text-sm">
-            Keep {count === 1 ? "this file" : `these ${count} files`} in the
-            asset library?
+            {t("Keep")}{" "}
+            {count === 1 ? "this file" : t("these {0} files", count)}{" "}
+            {t("in the asset library?")}{" "}
           </p>
         </div>
 
@@ -41,11 +43,11 @@ export function AssetOfferCard({ offer: current }: { offer: AssetOffer }) {
             size="sm"
             variant="ghost"
           >
-            No thanks
+            {t("No thanks")}{" "}
           </Button>
           <Button disabled={offer.isSaving} onClick={offer.onSave} size="sm">
             {offer.isSaving ? <Spinner className="size-3.5" /> : null}
-            Save to library
+            {t("Save to library")}{" "}
           </Button>
         </div>
       </NoticeCard>

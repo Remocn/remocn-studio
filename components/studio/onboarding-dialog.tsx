@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Onboarding } from "@/hooks/use-onboarding";
 import { useOnboardingStill } from "@/hooks/use-onboarding-still";
 import { useSaveErrorToast } from "@/hooks/use-save-error-toast";
+import { t } from "@/lib/i18n";
 import {
   ONBOARDING_CHAPTERS,
   type OnboardingChapter,
@@ -61,7 +62,7 @@ export function OnboardingOverview({
         data-motion={onboarding.motion}
         onKeyDownCapture={onboarding.onKeyDownCapture}
       >
-        <DialogTitle className="sr-only">Explore Studio</DialogTitle>
+        <DialogTitle className="sr-only">{t("Explore Studio")}</DialogTitle>
         <div className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           {shown && onCover ? <Cover /> : null}
           {shown && !onCover ? (
@@ -70,7 +71,7 @@ export function OnboardingOverview({
         </div>
         <footer className="relative flex shrink-0 flex-wrap items-center justify-between gap-3 bg-popover px-5 pb-6 sm:px-8">
           <nav
-            aria-label="Studio features"
+            aria-label={t("Studio features")}
             className="flex items-center gap-1.5"
           >
             {ONBOARDING_CHAPTERS.map((item, position) => (
@@ -104,11 +105,11 @@ export function OnboardingOverview({
               size="sm"
               variant="ghost"
             >
-              Skip
+              {t("Skip")}{" "}
             </Button>
             {onCover ? null : (
               <Button
-                aria-label="Previous chapter"
+                aria-label={t("Previous chapter")}
                 className="size-8"
                 onClick={onboarding.previous}
                 size="icon-sm"
@@ -122,9 +123,9 @@ export function OnboardingOverview({
               onClick={onCover ? onboarding.start : onboarding.next}
               size="sm"
             >
-              {onCover ? "Take the tour" : null}
-              {!onCover && last ? "Done" : null}
-              {onCover || last ? null : "Next"}
+              {onCover ? t("Take the tour") : null}
+              {!onCover && last ? t("Done") : null}
+              {onCover || last ? null : t("Next")}
               {!onCover && last ? <CheckIcon /> : <ArrowRightIcon />}
             </Button>
           </div>
@@ -137,19 +138,20 @@ export function OnboardingOverview({
 function Cover() {
   return (
     <section
-      aria-label="Welcome"
+      aria-label={t("Welcome")}
       className="grid min-h-full @[900px]:grid-cols-[320px_minmax(0,1fr)] items-center gap-6 px-5 pt-12 pb-7 sm:px-8"
     >
       <div className="flex flex-col gap-4">
         <p className="font-medium text-muted-foreground text-xs leading-[18px]">
-          Welcome
+          {t("Welcome")}{" "}
         </p>
         <h2 className="text-balance font-heading font-semibold text-[28px] leading-[34px]">
-          Welcome to Remocn Studio
+          {t("Welcome to Remocn Studio")}{" "}
         </h2>
         <p className="text-pretty text-muted-foreground text-sm leading-5">
-          Six things that make it more than a chat. A minute, and you can skip
-          any of it.
+          {t(
+            "Six things that make it more than a chat. A minute, and you can skip any of it."
+          )}{" "}
         </p>
       </div>
       <div
@@ -186,7 +188,7 @@ function Chapter({
     >
       <div className="flex flex-col gap-4">
         <p className="font-medium text-muted-foreground text-xs tabular-nums leading-[18px]">
-          {index + 1} of {ONBOARDING_CHAPTERS.length} · {chapter.label}
+          {index + 1} {t("of")} {ONBOARDING_CHAPTERS.length} · {chapter.label}
         </p>
         <h2 className="text-balance font-heading font-semibold text-[28px] leading-[34px]">
           {chapter.title}
@@ -207,7 +209,7 @@ export function ChapterStill({ chapter }: { chapter: OnboardingChapter }) {
       {/* biome-ignore lint/performance/noImgElement: a bundled file in a static export, which next/image adds nothing to */}
       {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: onError is the browser reporting a dead path, not an interaction */}
       <img
-        alt={`${chapter.label} in Studio`}
+        alt={t("{0} in Studio", chapter.label)}
         className="aspect-[1990/1080] w-full object-contain"
         height={1080}
         key={still.attempt}
@@ -220,9 +222,9 @@ export function ChapterStill({ chapter }: { chapter: OnboardingChapter }) {
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 p-4 text-center text-white"
           role="alert"
         >
-          <p className="text-sm">This picture couldn’t load.</p>
+          <p className="text-sm">{t("This picture couldn’t load.")}</p>
           <Button onClick={still.retry} size="sm" variant="secondary">
-            <RotateCcwIcon /> Try again
+            <RotateCcwIcon /> {t("Try again")}{" "}
           </Button>
         </div>
       ) : null}

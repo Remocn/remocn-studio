@@ -8,6 +8,7 @@ import {
   WrenchIcon,
 } from "@/components/icons";
 import { useDisclosure } from "@/hooks/use-disclosure";
+import { t, translateMessage } from "@/lib/i18n";
 import {
   type FindingGroup,
   groupFindings,
@@ -20,20 +21,23 @@ import { ActivityDetail } from "./activity-detail";
 const CATEGORIES = [
   {
     Icon: WrenchIcon,
-    label: "improvement",
+    plural: "{0} improvements",
     severity: "error",
+    singular: "{0} improvement",
     tone: "text-warning-foreground",
   },
   {
     Icon: InfoIcon,
-    label: "caution",
+    plural: "{0} cautions",
     severity: "warning",
+    singular: "{0} caution",
     tone: "text-warning-foreground",
   },
   {
     Icon: InfoIcon,
-    label: "observation",
+    plural: "{0} observations",
     severity: "info",
+    singular: "{0} observation",
     tone: "text-foreground/75",
   },
 ] as const;
@@ -62,7 +66,7 @@ export function DesignReview({
 
   return (
     <section
-      aria-label={`Video review: ${review.composition}`}
+      aria-label={t("Video review: {0}", review.composition)}
       className="min-w-0 overflow-hidden rounded-xl bg-secondary text-card-foreground text-xs"
     >
       <div className="space-y-4 px-4 py-3">
@@ -73,7 +77,7 @@ export function DesignReview({
               className="mt-0.5 size-4 shrink-0 text-foreground/75"
             />
             <h3 className="min-w-0 font-medium text-sm leading-snug">
-              Video review
+              {t("Video review")}{" "}
             </h3>
           </div>
           <span
@@ -89,14 +93,16 @@ export function DesignReview({
         {findings.length === 0 ? (
           <p className="text-pretty text-sm leading-relaxed">
             {limited
-              ? "No findings returned before the review stopped or became stale."
-              : "No findings in the checked frames."}
+              ? t(
+                  "No findings returned before the review stopped or became stale."
+                )
+              : t("No findings in the checked frames.")}
           </p>
         ) : (
           <div className="space-y-4">
             {groups
               .filter((group) => group.items.length > 0)
-              .map(({ severity, label, Icon, tone, items }) => (
+              .map(({ severity, singular, plural, Icon, tone, items }) => (
                 <div className="space-y-1" key={severity}>
                   <p
                     className={cn(
@@ -105,7 +111,9 @@ export function DesignReview({
                     )}
                   >
                     <Icon aria-hidden="true" className="size-3.5 shrink-0" />
-                    <span>{`${items.length} ${label}${items.length === 1 ? "" : "s"}`}</span>
+                    <span>
+                      {t(items.length === 1 ? singular : plural, items.length)}
+                    </span>
                   </p>
                   <ul className="space-y-1">
                     {items
@@ -119,7 +127,7 @@ export function DesignReview({
           </div>
         )}
         {limited ? (
-          <Disclosure label="Review limitations">
+          <Disclosure label={t("Review limitations")}>
             <div className="space-y-2 text-foreground/75 leading-relaxed">
               {review.readiness?.coverage?.limitations.map((text) => (
                 <p className="wrap-break-word" key={text}>
@@ -139,8 +147,8 @@ export function DesignReview({
             type="button"
           >
             {disclosure.isOpen
-              ? "Show fewer findings"
-              : `Show all ${findings.length} findings`}
+              ? t("Show fewer findings")
+              : t("Show all {0} findings", findings.length)}
             <ChevronRightIcon
               aria-hidden="true"
               className={cn(
@@ -150,7 +158,7 @@ export function DesignReview({
             />
           </button>
         ) : null}
-        <Disclosure label="Technical report">
+        <Disclosure label={t("Technical report")}>
           <ActivityDetail detail={{ kind: "text", text: raw }} />
         </Disclosure>
       </footer>
@@ -185,7 +193,7 @@ function Finding({ finding }: { finding: FindingGroup }) {
       <details className="group/finding">
         <summary className="-mx-2 flex cursor-pointer list-none items-start gap-3 rounded-md px-2 py-2 text-sm leading-relaxed outline-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
           <span className="wrap-break-word min-w-0 flex-1 text-pretty group-open/finding:font-medium">
-            {finding.message}
+            {translateMessage(finding.message)}
             {finding.occurrences > 1 ? (
               <span className="ms-2 whitespace-nowrap text-foreground/75 text-xs tabular-nums">{`(${finding.occurrences} occurrences)`}</span>
             ) : null}
@@ -199,7 +207,7 @@ function Finding({ finding }: { finding: FindingGroup }) {
           {finding.fix ? (
             <div className="space-y-1">
               <p className="font-medium text-foreground/75 text-xs">
-                Suggested change
+                {t("Suggested change")}{" "}
               </p>
               <p className="text-pretty text-foreground/85 text-sm">
                 {finding.fix}
@@ -209,11 +217,13 @@ function Finding({ finding }: { finding: FindingGroup }) {
           {finding.frames.length > 0 || finding.selector ? (
             <div className="space-y-1 text-foreground/75 text-xs">
               {finding.frames.length > 0 ? (
-                <p className="tabular-nums">{`Frames ${finding.frames.join(", ")}`}</p>
+                <p className="tabular-nums">
+                  {t("Frames {0}", finding.frames.join(", "))}
+                </p>
               ) : null}
               {finding.selector ? (
                 <p>
-                  <span className="me-2">Element</span>
+                  <span className="me-2">{t("Element")}</span>
                   <bdi className="font-mono">{finding.selector}</bdi>
                 </p>
               ) : null}

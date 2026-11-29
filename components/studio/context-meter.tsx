@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { t } from "@/lib/i18n";
 import { contextReading } from "@/lib/studio/context";
 import { cn } from "@/lib/utils";
 import type { ContextUsage } from "@/shared/ipc";
@@ -27,7 +28,7 @@ export function ContextMeter({ usage }: { usage: ContextUsage }) {
         }
       >
         <svg className="size-4 -rotate-90" role="img" viewBox="0 0 16 16">
-          <title>{`Context used: ${reading.percent}%`}</title>
+          <title>{t("Context used: {0}%", reading.percent)}</title>
           <circle
             className="stroke-border"
             cx="8"
@@ -55,7 +56,7 @@ export function ContextMeter({ usage }: { usage: ContextUsage }) {
         </svg>
       </TooltipTrigger>
       <TooltipContent>
-        {`${reading.used} tokens used · ${reading.remaining} left`}
+        {t("{0} tokens used · {1} left", reading.used, reading.remaining)}
       </TooltipContent>
     </Tooltip>
   );

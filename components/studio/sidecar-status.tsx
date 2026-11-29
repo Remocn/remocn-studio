@@ -11,16 +11,17 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useRevealInFinder } from "@/hooks/use-reveal-in-finder";
 import { type Sidecar, useSidecar } from "@/hooks/use-sidecar";
+import { t, translateMessage } from "@/lib/i18n";
 import { SidecarStreamTest } from "./sidecar-stream-test";
 
 type Phase = Sidecar["phase"];
 
 const LABELS: Record<Phase, string> = {
-  down: "Helper stopped",
-  ready: "Helper",
-  restarting: "Helper restarting",
-  starting: "Helper starting",
-  unknown: "Helper",
+  down: t("Helper stopped"),
+  ready: t("Helper"),
+  restarting: t("Helper restarting"),
+  starting: t("Helper starting"),
+  unknown: t("Helper"),
 };
 
 const DOTS: Record<Phase, string> = {
@@ -64,9 +65,9 @@ export function SidecarStatus() {
         </div>
 
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-          <dt className="text-muted-foreground">Process</dt>
+          <dt className="text-muted-foreground">{t("Process")}</dt>
           <dd className="font-mono">{sidecar.status?.pid ?? "—"}</dd>
-          <dt className="text-muted-foreground">Log</dt>
+          <dt className="text-muted-foreground">{t("Log")}</dt>
           <dd className="truncate font-mono" title={logPath ?? undefined}>
             {logPath ?? "—"}
           </dd>
@@ -75,7 +76,7 @@ export function SidecarStatus() {
         <div className="flex items-center gap-1">
           <Button onClick={sidecar.restart} size="xs" variant="outline">
             <RotateCwIcon data-icon="inline-start" />
-            Restart
+            {t("Restart")}{" "}
           </Button>
           <Button
             disabled={!canReveal}
@@ -84,12 +85,14 @@ export function SidecarStatus() {
             variant="ghost"
           >
             <ScrollTextIcon data-icon="inline-start" />
-            Reveal log
+            {t("Reveal log")}{" "}
           </Button>
         </div>
 
         {sidecar.restartError ? (
-          <p className="text-destructive text-xs">{sidecar.restartError}</p>
+          <p className="text-destructive text-xs">
+            {translateMessage(sidecar.restartError)}
+          </p>
         ) : null}
 
         <Separator />
@@ -104,22 +107,26 @@ function describe(sidecar: Sidecar): string {
   const { status } = sidecar;
 
   if (status === null) {
-    return "Waiting for the Tauri core";
+    return t("Waiting for the Tauri core");
   }
 
   if (status.detail !== null) {
     return status.attempt > 1
-      ? `${status.detail} Attempt ${status.attempt} of 4`
-      : status.detail;
+      ? t(
+          "{0} Attempt {1} of 4",
+          translateMessage(status.detail),
+          status.attempt
+        )
+      : translateMessage(status.detail);
   }
 
   switch (status.phase) {
     case "ready":
-      return "Running, and answering requests";
+      return t("Running, and answering requests");
     case "starting":
       return status.attempt > 1
-        ? `Starting, attempt ${status.attempt} of 4`
-        : "Starting";
+        ? t("Starting, attempt {0} of 4", status.attempt)
+        : t("Starting");
     default:
       return "";
   }

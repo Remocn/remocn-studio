@@ -4,6 +4,7 @@ import { Effect } from "effect";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useCallback, useMemo } from "react";
 import type { VideoMenu } from "@/hooks/use-video-menu";
+import { t } from "@/lib/i18n";
 import {
   type ContextAction,
   popupContextMenu,
@@ -48,25 +49,25 @@ export function useVideoRowMenu(video: Video, menu: VideoMenu): RowMenu {
       event.preventDefault();
       const press = presser(event.currentTarget.closest("[data-video-row]"));
       show([
-        { id: "open", run: press("open"), text: "Open" },
+        { id: "open", run: press("open"), text: t("Open") },
         {
           enabled: !missing,
           id: "new-chat",
           run: press("new-chat"),
-          text: "New Chat",
+          text: t("New Chat"),
         },
         {
           id: "rename",
           run: openRename,
           separatorBefore: true,
-          text: "Rename…",
+          text: t("Rename…"),
         },
         ...(missing
           ? [
               {
                 id: "register",
                 run: register,
-                text: "Register in this project",
+                text: t("Register in this project"),
               },
             ]
           : []),
@@ -74,7 +75,7 @@ export function useVideoRowMenu(video: Video, menu: VideoMenu): RowMenu {
           id: "delete",
           run: openRemove,
           separatorBefore: true,
-          text: "Delete Video…",
+          text: t("Delete Video…"),
         },
       ]);
     },
@@ -108,13 +109,13 @@ export function useChatRowMenu(canDelete: boolean): RowMenu {
       event.preventDefault();
       const press = presser(event.currentTarget.closest("[data-chat-row]"));
       show([
-        { id: "open", run: press("open"), text: "Open" },
+        { id: "open", run: press("open"), text: t("Open") },
         {
           enabled: canDelete,
           id: "delete",
           run: press("delete"),
           separatorBefore: true,
-          text: "Delete Chat",
+          text: t("Delete Chat"),
         },
       ]);
     },

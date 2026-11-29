@@ -5,6 +5,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { Data, Effect, type Scope } from "effect";
 import { errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { IMAGE_EXTENSIONS, PLAYABLE_EXTENSIONS } from "./attachments";
 
 export class ShellError extends Data.TaggedError("ShellError")<{
@@ -24,11 +25,11 @@ export function pickFolder(
 }
 
 export function pickImages(): Effect.Effect<string[], ShellError> {
-  return picked("Attach images", "Images", IMAGE_EXTENSIONS);
+  return picked(t("Attach images"), t("Images"), IMAGE_EXTENSIONS);
 }
 
 export function pickPlayable(): Effect.Effect<string[], ShellError> {
-  return picked("Attach video or audio", "Video and audio", [
+  return picked(t("Attach video or audio"), t("Video and audio"), [
     ...PLAYABLE_EXTENSIONS,
   ]);
 }
@@ -45,7 +46,7 @@ export function pickSourceAsset(): Effect.Effect<string | null, ShellError> {
           },
         ],
         multiple: false,
-        title: "Choose the original brand asset",
+        title: t("Choose the original brand asset"),
       }),
   });
 }

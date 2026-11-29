@@ -4,6 +4,7 @@ import {
   useTruncatedLines,
   useTruncatedText,
 } from "@/hooks/use-truncated-lines";
+import { t } from "@/lib/i18n";
 import type { ToolDetail } from "@/lib/studio/activity";
 import type { DiffLine, DiffLineKind } from "@/lib/studio/diff";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,7 @@ function DiffLines({ lines }: { lines: DiffLine[] }) {
   return (
     <Frame>
       <div
-        aria-label="Diff"
+        aria-label={t("Diff")}
         className="overflow-x-auto py-1 outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
         role="region"
         tabIndex={0}
@@ -84,7 +85,7 @@ function CommandOutput({
       </div>
       {visible.shown.length > 0 ? (
         <pre
-          aria-label="Command output"
+          aria-label={t("Command output")}
           className="overflow-x-auto px-2 py-1 text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
           role="region"
           tabIndex={0}
@@ -103,7 +104,7 @@ function OutputText({ text }: { text: string }) {
   return (
     <Frame>
       <pre
-        aria-label="Tool output"
+        aria-label={t("Tool output")}
         className="overflow-x-auto px-2 py-1 text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
         role="region"
         tabIndex={0}
@@ -146,7 +147,7 @@ function MoreLines({
       onClick={onExpand}
       type="button"
     >
-      {`Show ${hidden} more ${hidden === 1 ? "line" : "lines"}`}
+      {t("Show {0} more {1}", hidden, hidden === 1 ? "line" : "lines")}
     </button>
   );
 }

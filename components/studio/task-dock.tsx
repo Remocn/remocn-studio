@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { useTaskDock } from "@/hooks/use-task-dock";
+import { t } from "@/lib/i18n";
 import {
   pipelineLabel,
   pipelineProgress,
@@ -131,7 +132,7 @@ function planLabel(
     return running.activeForm ?? running.subject;
   }
 
-  return glyph === "finished" ? "All done" : "Plan";
+  return glyph === "finished" ? t("All done") : t("Plan");
 }
 
 const STAGE_TEXT: Record<PipelineStatus, string> = {
@@ -241,7 +242,7 @@ function StageRow({
         "cursor-pointer outline-none transition-colors duration-fast ease-out hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:-outline-offset-2"
       )}
       onClick={onOpen}
-      title={`Read ${nameOf(document)}`}
+      title={t("Read {0}", nameOf(document))}
       type="button"
       value={document}
     >

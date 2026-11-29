@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { NewVideo } from "@/hooks/use-new-video";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { FormatPicker } from "./format-picker";
 import { Scrim } from "./scrim";
@@ -31,18 +32,21 @@ export function NewVideoWizard({
             variant="ghost"
           >
             <ChevronLeftIcon data-icon="inline-start" />
-            Back
+            {t("Back")}{" "}
           </Button>
 
           <div className="flex flex-col gap-1">
             <h3 className="text-balance font-semibold text-xl leading-7 tracking-[-0.03em]">
-              New video
+              {t("New video")}{" "}
             </h3>
             <p className="text-pretty text-muted-foreground text-sm/relaxed">
               {project === null
-                ? "It lives in this project, beside the videos already here."
-                : `It lives in ${project}, beside the videos already there.`}{" "}
-              Rename it whenever you like.
+                ? t("It lives in this project, beside the videos already here.")
+                : t(
+                    "It lives in {0}, beside the videos already there.",
+                    project
+                  )}{" "}
+              {t("Rename it whenever you like.")}{" "}
             </p>
           </div>
         </div>
@@ -52,7 +56,7 @@ export function NewVideoWizard({
           onSubmit={control.onSubmit}
         >
           <div className="flex min-w-0 flex-col gap-2">
-            <Label htmlFor="new-video-name">Name</Label>
+            <Label htmlFor="new-video-name">{t("Name")}</Label>
             <Input
               autoComplete="off"
               autoFocus
@@ -60,7 +64,7 @@ export function NewVideoWizard({
               data-lpignore="true"
               id="new-video-name"
               onChange={control.onNameChange}
-              placeholder="Opening title"
+              placeholder={t("Opening title")}
               value={control.name}
             />
           </div>
@@ -74,7 +78,7 @@ export function NewVideoWizard({
 
           <div className="flex justify-end">
             <Button disabled={!control.canCreate} type="submit">
-              Create
+              {t("Create")}{" "}
             </Button>
           </div>
         </form>

@@ -9,6 +9,7 @@ import {
   MoreHorizontalIcon,
 } from "@/components/icons";
 import { type Button, buttonVariants } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Pagination({
@@ -17,7 +18,7 @@ export function Pagination({
 }: React.ComponentProps<"nav">): React.ReactElement {
   return (
     <nav
-      aria-label="pagination"
+      aria-label={t("Pagination")}
       className={cn("mx-auto flex w-full justify-center", className)}
       data-slot="pagination"
       {...props}
@@ -84,13 +85,13 @@ export function PaginationPrevious({
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={t("Go to previous page")}
       className={cn("max-sm:aspect-square max-sm:p-0", className)}
       size="default"
       {...props}
     >
       <ChevronLeftIcon className="sm:-ms-1" />
-      <span className="max-sm:hidden">Previous</span>
+      <span className="max-sm:hidden">{t("Previous")}</span>
     </PaginationLink>
   );
 }
@@ -101,12 +102,12 @@ export function PaginationNext({
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={t("Go to next page")}
       className={cn("max-sm:aspect-square max-sm:p-0", className)}
       size="default"
       {...props}
     >
-      <span className="max-sm:hidden">Next</span>
+      <span className="max-sm:hidden">{t("Next")}</span>
       <ChevronRightIcon className="sm:-me-1" />
     </PaginationLink>
   );
@@ -124,7 +125,7 @@ export function PaginationEllipsis({
       {...props}
     >
       <MoreHorizontalIcon className="size-5 sm:size-4" />
-      <span className="sr-only">More pages</span>
+      <span className="sr-only">{t("More pages")}</span>
     </span>
   );
 }

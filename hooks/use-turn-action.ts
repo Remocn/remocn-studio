@@ -3,6 +3,7 @@
 import { Effect, Exit } from "effect";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { causeMessage, errorMessage } from "@/lib/error-message";
+import { t } from "@/lib/i18n";
 import { type TurnAction, TurnActionError } from "@/lib/studio/turn-actions";
 import type { OpenTurn } from "./use-open-turn";
 
@@ -46,8 +47,9 @@ export function useTurnAction(
             ) {
               return Effect.fail(
                 new TurnActionError({
-                  message:
-                    "The chat changed. Try this action again in the intended video.",
+                  message: t(
+                    "The chat changed. Try this action again in the intended video."
+                  ),
                 })
               );
             }
@@ -63,8 +65,9 @@ export function useTurnAction(
                   ? Effect.void
                   : Effect.fail(
                       new TurnActionError({
-                        message:
-                          "The request could not be sent. Check that this video is available and try again.",
+                        message: t(
+                          "The request could not be sent. Check that this video is available and try again."
+                        ),
                       })
                     )
               )

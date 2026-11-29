@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { TuningField } from "@/lib/studio/preview";
 
 /**
@@ -125,7 +126,7 @@ function prefixOf(path: string): string {
 
 function labelOf(prefix: string): string {
   if (prefix.length === 0) {
-    return "Spring";
+    return t("Spring");
   }
 
   const words = prefix
