@@ -22,8 +22,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useCodexModels } from "@/hooks/use-codex-models";
 import type { ProviderAccounts } from "@/hooks/use-provider-accounts";
-import { modelLabelOf, PROVIDER_MODELS } from "@/lib/studio/models";
+import {
+  type ModelChoice,
+  modelLabelOf,
+  PROVIDER_MODELS,
+} from "@/lib/studio/models";
 import { providerStatus } from "@/lib/studio/setup";
 import type { EnvironmentCheck } from "@/shared/ipc";
 import {
@@ -51,10 +56,28 @@ export function ModelMenu({
   onSignIn: (provider: AgentProvider) => void;
   provider: AgentProvider;
 }) {
-  const label = modelLabelOf(provider, models[provider]);
+  const codex = useCodexModels();
+  const defaultModel = codex.catalog?.defaultModel;
+  const defaultLabel = defaultModel
+    ? `Default (${codex.catalog?.models.find((choice) => choice.value === defaultModel)?.label ?? defaultModel})`
+    : "Default";
+  const codexChoices: readonly ModelChoice[] =
+    codex.catalog === null
+      ? PROVIDER_MODELS.codex
+      : [{ label: defaultLabel, value: "" }, ...codex.catalog.models];
+  const selected = models.codex;
+  const choices =
+    selected && !codexChoices.some((choice) => choice.value === selected)
+      ? [...codexChoices, { label: selected, value: selected }]
+      : codexChoices;
+  const label =
+    provider === "codex"
+      ? (choices.find((choice) => choice.value === selected)?.label ??
+        modelLabelOf(provider, selected))
+      : modelLabelOf(provider, models[provider]);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu onOpenChange={codex.onOpenChange}>
       <DropdownMenuTrigger
         render={
           <Button
@@ -77,13 +100,18 @@ export function ModelMenu({
             <ProviderGroup
               accounts={accounts}
               candidate={candidate}
+              choices={
+                candidate === "codex" ? choices : PROVIDER_MODELS[candidate]
+              }
               disabled={groupDisabled(
                 candidate,
                 provider,
                 canPickProvider,
                 accounts
               )}
+              error={candidate === "codex" ? codex.error : null}
               key={candidate}
+              loading={candidate === "codex" && codex.loading}
               locked={candidate !== provider && !canPickProvider}
               onPick={onPick}
               onSignIn={onSignIn}
@@ -102,16 +130,22 @@ export const LOCKED_REASON =
 function ProviderGroup({
   accounts,
   candidate,
+  choices,
   disabled,
   locked,
+  loading,
+  error,
   onPick,
   onSignIn,
   value,
 }: {
   accounts: ProviderAccounts;
   candidate: AgentProvider;
+  choices: readonly ModelChoice[];
   disabled: boolean;
   locked: boolean;
+  loading: boolean;
+  error: string | null;
   onPick: (provider: AgentProvider, value: string) => void;
   onSignIn: (provider: AgentProvider) => void;
   value: string;
@@ -172,9 +206,20 @@ function ProviderGroup({
           </TooltipContent>
         </Tooltip>
       )}
-      <DropdownMenuSubContent>
+      <DropdownMenuSubContent className="max-h-80 overflow-y-auto">
+        {loading ? (
+          <DropdownMenuLabel>Loading models…</DropdownMenuLabel>
+        ) : null}
+        {error === null ? null : (
+          <DropdownMenuLabel
+            className="max-w-72 whitespace-normal"
+            title={error}
+          >
+            Could not refresh Codex models.
+          </DropdownMenuLabel>
+        )}
         <DropdownMenuRadioGroup onValueChange={pick} value={value}>
-          {PROVIDER_MODELS[candidate].map((choice) => (
+          {choices.map((choice) => (
             <DropdownMenuRadioItem
               closeOnClick
               key={choice.value}
