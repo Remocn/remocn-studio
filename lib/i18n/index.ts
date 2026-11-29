@@ -18,8 +18,11 @@ export function isLanguagePreference(
 }
 
 export function languagePreference(): LanguagePreference {
+  if (typeof window === "undefined") {
+    return "system";
+  }
   try {
-    const value = localStorage.getItem(STORAGE_KEY);
+    const value = window.localStorage.getItem(STORAGE_KEY);
     return value !== null && isLanguagePreference(value) ? value : "system";
   } catch {
     return "system";
@@ -27,11 +30,18 @@ export function languagePreference(): LanguagePreference {
 }
 
 function resolveLocale(): Locale {
+  // Some model helpers are also loaded by the Bun sidecar. Bun exposes a
+  // navigator without browser language settings; service messages stay English
+  // and are translated only when the webview displays them.
+  if (typeof window === "undefined") {
+    return "en";
+  }
   const preference = languagePreference();
   if (preference !== "system") {
     return preference;
   }
   return typeof navigator !== "undefined" &&
+    typeof navigator.language === "string" &&
     navigator.language.toLowerCase().startsWith("zh")
     ? "zh-CN"
     : "en";
@@ -44,7 +54,7 @@ export const initialLanguagePreference = languagePreference();
 export const locale: Locale = resolveLocale();
 
 export function saveLanguagePreference(preference: LanguagePreference): void {
-  localStorage.setItem(STORAGE_KEY, preference);
+  window.localStorage.setItem(STORAGE_KEY, preference);
 }
 
 /** English source messages are the fallback and stable translation keys.

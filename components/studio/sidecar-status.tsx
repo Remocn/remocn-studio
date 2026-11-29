@@ -11,7 +11,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useRevealInFinder } from "@/hooks/use-reveal-in-finder";
 import { type Sidecar, useSidecar } from "@/hooks/use-sidecar";
-import { t } from "@/lib/i18n";
+import { t, translateMessage } from "@/lib/i18n";
 import { SidecarStreamTest } from "./sidecar-stream-test";
 
 type Phase = Sidecar["phase"];
@@ -90,7 +90,9 @@ export function SidecarStatus() {
         </div>
 
         {sidecar.restartError ? (
-          <p className="text-destructive text-xs">{sidecar.restartError}</p>
+          <p className="text-destructive text-xs">
+            {translateMessage(sidecar.restartError)}
+          </p>
         ) : null}
 
         <Separator />
@@ -110,8 +112,12 @@ function describe(sidecar: Sidecar): string {
 
   if (status.detail !== null) {
     return status.attempt > 1
-      ? t("{0} Attempt {1} of 4", status.detail, status.attempt)
-      : status.detail;
+      ? t(
+          "{0} Attempt {1} of 4",
+          translateMessage(status.detail),
+          status.attempt
+        )
+      : translateMessage(status.detail);
   }
 
   switch (status.phase) {

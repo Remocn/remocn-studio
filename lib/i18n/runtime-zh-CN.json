@@ -1,4 +1,5 @@
 {
+  "the studio's helper stopped with exit code {0}": "工作室后台助手已停止，退出码为 {0}",
   "A contract needs a positive duration, render window and 1–2048 cues": "约定需要正数时长、渲染范围以及 1–2048 个提示点",
   "A deliberate ending or a completed fade/tail.": "有意的结尾或完整的淡出与尾音。",
   "A GIF carries no audio.": "GIF 不包含音频。",
